@@ -183,6 +183,28 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
  nav.tabs .tab{flex-direction:row;gap:8px;padding:9px}
 }
 
+/* v0.3 painted badges, safety badges & filter modes */
+.tile .sbadge{position:absolute;right:5px;bottom:5px;width:44px;height:44px;filter:drop-shadow(0 1px 2px rgba(30,20,10,.45))}
+.sbadges{display:flex;flex-wrap:wrap;gap:4px;padding:1px 2px 0}
+.sbadge-w{display:inline-flex;align-items:center;gap:3px;border-radius:3px;border:1.2px solid var(--c);color:var(--c);font:700 9.5px/1.45 var(--fbody);letter-spacing:.04em;text-transform:uppercase;padding:0 5px;background:color-mix(in srgb,var(--c) 10%,var(--panel))}
+.sbadge-w svg{width:11px;height:11px;flex:0 0 auto}
+.sbadge-w.red{--c:var(--deadly)}
+.sbadge-w.amber{--c:var(--ochre)}
+.sbadge-w.ok{--c:var(--pine)}
+.shead{display:flex;align-items:center;gap:12px;margin:2px 0 4px}
+.shead .sbadge{width:76px;height:76px;flex:0 0 auto}
+.shead h2{font-size:27px;line-height:1.05}
+.shead .sci{margin-top:2px}
+.safeline{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 6px}
+.pair{margin-top:5px!important;padding-top:5px;border-top:1px dashed var(--berry)}
+.modes{display:flex;align-items:center;gap:6px;margin:0 0 6px;flex-wrap:wrap}
+.modes .ml{font:italic 14px var(--fhead);color:var(--ink2);margin-right:2px}
+.mode{border:1.2px solid var(--ink2);border-radius:3px;background:var(--paper2);color:var(--ink);font:15px var(--fhead);padding:3px 11px;box-shadow:1px 1px 0 rgba(54,38,26,.14)}
+.mode.on{background:var(--rust);border-color:var(--ink);color:#fbf1dc}
+.sbadges{padding-right:44px}
+.stamp{left:8px;right:auto;bottom:auto;top:8px}
+.sbadges{padding-right:44px}
+.stamp{left:8px;right:auto;bottom:auto;top:8px}
 </style>
 </head>
 <body>
@@ -237,9 +259,10 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 </header>
 <main>
 <section class="view" id="v-guide" aria-label="Field guide">
-  <div class="plate"><img src="img/florabanner.webp" alt="Watercolor of a basket of berries, fiddleheads, spruce tips and a jar of jam on a cedar table"><div class="cap"><b>Ketchikan Plant &amp; Berry Guide</b><span>16 Southeast Alaska wild plants &amp; berries · spring tips to fall rose hips</span></div></div>
+  <div class="plate"><img src="img/florabanner.webp" alt="Watercolor of a basket of berries, fiddleheads, spruce tips and a jar of jam on a cedar table"><div class="cap"><b>Ketchikan Plant &amp; Berry Guide</b><span>22 Southeast Alaska wild plants &amp; berries · spring tips to fall rose hips</span></div></div>
   <input class="search" id="q" type="search" placeholder="Search plants, berries, habitat…" aria-label="Search plants">
-  <div class="chips" id="filters" role="group" aria-label="Season filter"></div>
+  <div class="modes" id="modes" role="group" aria-label="Filter by"><span class="ml">Filter by</span><button class="mode on" data-mode="season" aria-pressed="true">Season</button><button class="mode" data-mode="now" aria-pressed="false">In season now</button><button class="mode" data-mode="habitat" aria-pressed="false">Habitat</button><button class="mode" data-mode="safety" aria-pressed="false">Safety</button></div>
+  <div class="chips" id="filters" role="group" aria-label="Season, habitat & safety filter"></div>
   <div class="fam"><h2>Field Guide</h2><span id="guideCount"></span></div>
   <div class="grid" id="grid"></div>
   <div class="sec dz"><h4><svg><use href="#i-safety"/></svg>Foraging safety</h4><p>This guide is an aid, not a guarantee. Never eat a wild plant or berry unless it has been identified with certainty. Watch for poisonous lookalikes such as false hellebore and baneberry.</p></div>
@@ -298,7 +321,7 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
   <div class="jpage">
     <h2>About <span data-app-name>FloraDex</span></h2>
     <p><b data-app-name>FloraDex</b> is a <b>placeholder working title</b> for Elizabeth’s Southeast Alaska Wild Plant &amp; Berry Foraging field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the bird watching &amp; migration guide.</p>
-    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this prototype (v0.1)</h4><ul><li>16 Ketchikan wild plants and berries with photos, identification and harvest notes</li><li>Season filters and a month-by-month foraging window calendar</li><li>Lookalike safety box on every entry</li><li>Strawberry Hills kitchen tie-ins, prep-ahead checklists and an offline foraging log</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.3)</h4><ul><li>22 Ketchikan wild plants and berries with photos, painted botanical badges, identification and harvest notes</li><li>Lookalike safety badges on cards and entries</li><li>Season, “In season now”, habitat and safety filters and a month-by-month foraging window calendar</li><li>Lookalike safety box on every entry</li><li>Strawberry Hills kitchen tie-ins, prep-ahead checklists and an offline foraging log</li></ul></div>
     <div class="sec"><h4><svg><use href="#i-fiddle"/></svg>Coming later</h4><ul><li>Camera photo ID helper</li><li>Season reminders before each foraging window opens</li><li>Links from the book’s seasonal Field Notes and recipe pages via QR codes</li></ul></div>
     <div class="sec dz"><h4><svg><use href="#i-safety"/></svg>Safety note</h4><p>Field notes and apps are aids, not guarantees. Never eat a wild mushroom, plant, or berry unless it has been identified with certainty. Harvest respectfully and only where permitted.</p></div>
     <p class="note">Windows are typical for the Ketchikan area and shift with weather from year to year.</p>
@@ -320,8 +343,8 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 /* ===== APP NAME (placeholder working title) =====
    Elizabeth has not chosen the final name yet. To rename the app everywhere,
    change "name" below (and set workingTitle to false once the name is final). */
-const APP_CONFIG = { name: "FloraDex", workingTitle: true, subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.1", storageKey: "floradex" };
-const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"};
+const APP_CONFIG = { name: "FloraDex", workingTitle: true, subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.3", storageKey: "floradex" };
+const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "cloud": "Denis Barthel, CC BY-SA 3.0, via Wikimedia Commons", "goose": "Cwmhiraeth, CC BY-SA 3.0, via Wikimedia Commons", "yarrow": "Thayne Tuason, CC BY-SA 4.0, via Wikimedia Commons", "dock": "Matt Lavin, CC BY-SA 2.0, via Wikimedia Commons", "bunch": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "thimble": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"};
 
 const PLANTS = [
  {id:"fiddle", n:"Ostrich Fern Fiddleheads", s:"Matteuccia struthiopteris", m:[0,0,1,3,3,1,0,0,0,0,0,0], se:["spring"], use:"edible", part:"Young coiled fronds (fiddleheads)", hab:"Moist floodplains, stream edges, and damp open woods.", fid:"Tight coils covered in papery brown scales, growing in a crown. The mature frond has a deep groove on the smooth, straw-colored stalk.", look:"False hellebore (Veratrum) shoots are pleated like a folded fan with strong parallel ribs and are highly poisonous. Bracken fiddleheads are fuzzy, lack the papery scales, and are not recommended. Harvest only tightly closed coils and always cook them thoroughly.", kitchen:"Sautéed fiddleheads with butter & garlic; pickled fiddleheads (Jars, Pickles & Preserves)", prep:"Basket or paper bag, knife or scissors, gloves for brushy spots.", spots:["Creek-side flats","Low wet woods"]},
@@ -339,7 +362,13 @@ const PLANTS = [
  {id:"seabean", n:"Beach Asparagus (Sea Beans)", s:"Salicornia / Sarcocornia pacifica", m:[0,0,0,1,3,3,3,2,1,0,0,0], se:["spring","summer"], use:"edible", part:"Tender green stem tips", hab:"Salt marshes, tidal flats, and upper beaches.", fid:"Leafless, jointed, succulent green stems that look like tiny cactus fingers, growing in mats in salty mud. Turns reddish in fall.", look:"Harvest from clean water away from harbors, marinas, and runoff. Rinse well; the plant is naturally salty.", kitchen:"Pickled beach asparagus; steamed sea beans with butter", prep:"Scissors, buckets, tide table — gather on a low tide, and check local harvest closures.", spots:["Salt marshes","Upper beaches"]},
  {id:"nettle", n:"Stinging Nettle", s:"Urtica dioica", m:[0,0,1,3,3,2,1,0,0,0,0,0], se:["spring","summer"], use:"edible", part:"Young top leaves (spring)", hab:"Disturbed ground, stream banks, old garden sites, and rich moist soil.", fid:"Opposite, sharply toothed, heart-shaped to lance leaves with pointed tips, covered in stinging hairs. Drooping green flower clusters in summer.", look:"Wear gloves! Pick only young tops in spring. Cooking, drying, or blending removes the sting.", kitchen:"Nettle soup; nettles in egg dishes like quiche or strata; dried nettle tea", prep:"Gloves, scissors, bags, drying rack.", spots:["Stream banks","Old garden sites"]},
  {id:"labtea", n:"Labrador Tea", s:"Rhododendron groenlandicum", m:[1,1,1,2,2,2,2,2,2,2,1,1], se:["spring","summer","fall","winter"], use:"caution", part:"Leaves (tea, in moderation)", hab:"Muskegs, bogs, and open wet forest.", fid:"Evergreen shrub with leathery leaves that curl under at the edges and have rusty-orange wool underneath. Clusters of small white flowers in early summer.", look:"Bog laurel (Kalmia) grows in the same bogs and is poisonous: its leaves are smooth and hairless underneath, often in pairs or whorls of three. Only use leaves with the rusty wool underneath, and drink sparingly.", kitchen:"Labrador tea (light infusion)", prep:"Small bags, drying basket, labels.", spots:["Muskegs","Bogs"]},
- {id:"skunk", n:"Skunk Cabbage", s:"Lysichiton americanus", m:[0,0,2,3,3,2,1,0,0,0,0,0], se:["spring","summer"], use:"caution", part:"Not recommended as food", hab:"Swamps, wet forest, stream edges, and ditches; one of the first plants up in spring.", fid:"Bright yellow hood (spathe) around a club-like flower spike in early spring, followed by huge glossy leaves, sometimes over a meter long.", look:"CAUTION: raw skunk cabbage contains calcium oxalate crystals that burn the mouth and throat. It is not a casual edible. False hellebore and skunk cabbage leaves can look similar early on — both are toxic. Admire it, don’t eat it.", kitchen:"No kitchen tie-in — listed for identification and safety.", prep:"Camera and notebook only.", spots:["Roadside ditches"]}
+ {id:"skunk", n:"Skunk Cabbage", s:"Lysichiton americanus", m:[0,0,2,3,3,2,1,0,0,0,0,0], se:["spring","summer"], use:"caution", part:"Not recommended as food", hab:"Swamps, wet forest, stream edges, and ditches; one of the first plants up in spring.", fid:"Bright yellow hood (spathe) around a club-like flower spike in early spring, followed by huge glossy leaves, sometimes over a meter long.", look:"CAUTION: raw skunk cabbage contains calcium oxalate crystals that burn the mouth and throat. It is not a casual edible. False hellebore and skunk cabbage leaves can look similar early on — both are toxic. Admire it, don’t eat it.", kitchen:"No kitchen tie-in — listed for identification and safety.", prep:"Camera and notebook only.", spots:["Roadside ditches"]},
+ {id:"cloud", n:"Cloudberry", s:"Rubus chamaemorus", m:[0,0,0,0,0,1,2,3,3,1,0,0], se:["summer","fall"], use:"edible", part:"Ripe amber-gold berries", hab:"Sphagnum moss in muskegs and peat bogs.", fid:"Low plant with single, round, shallowly lobed and wrinkled leaves. Each stem carries one white flower, then one raspberry-like berry that ripens from red to soft amber-gold.", look:"Unripe berries are hard and red; wait until they turn amber and pull away easily. Nagoonberry also grows in muskegs but has three leaflets and dark magenta berries. Never eat a berry you cannot identify with certainty.", kitchen:"Cloudberry jam; cloudberry sauce for pancakes; cloudberry fool with cream", prep:"Small shallow containers so the soft berries don’t crush, rubber boots for muskeg.", spots:["Muskegs","Peat bogs"]},
+ {id:"goose", n:"Goosetongue (Sea Plantain)", s:"Plantago maritima", m:[0,0,1,3,3,3,2,1,0,0,0,0], se:["spring","summer"], use:"edible", part:"Young, tender leaves in spring and early summer", hab:"Rocky shorelines, upper beaches, and salt marsh edges.", fid:"A dense tuft of narrow, fleshy, grass-like leaves with faint parallel veins, plus slender stalks topped with a spike of tiny flowers.", look:"Seaside arrowgrass (Triglochin maritima) grows in the same salt marshes and is poisonous. Its leaves are thicker and more rounded, and crushed leaves can smell a bit like cilantro. Pick only plants you know for certain, and harvest away from harbors and runoff.", kitchen:"Steamed or sautéed goosetongue with butter; pickled goosetongue; goosetongue in egg dishes", prep:"Scissors, a basket, and a rinse bowl; harvest on a clean, outgoing tide.", spots:["Rocky shorelines","Salt marsh edges"]},
+ {id:"yarrow", n:"Yarrow", s:"Achillea millefolium", m:[0,0,0,1,2,3,3,3,2,1,0,0], se:["spring","summer","fall"], use:"caution", part:"Young leaves and flower tops (traditional tea and seasoning)", hab:"Roadsides, meadows, shorelines, and open clearings.", fid:"Feathery, finely divided leaves that look like soft fern fronds, with flat-topped clusters of small white flowers. The leaves smell strong and herbal when crushed.", look:"Poison hemlock and water hemlock also carry white umbrella-shaped flower clusters and are deadly. Yarrow leaves are feathery and fern-like, and its flower clusters are flat. If a white-flowered plant has smooth, parsley-like leaves or purple-blotched stems, leave it alone.", kitchen:"Light yarrow leaf tea; a small pinch of young leaves as a savory herb", prep:"Small scissors and paper bags for drying; learn the hemlock lookalikes first.", spots:["Roadsides & clearings","Shorelines"]},
+ {id:"dock", n:"Western Dock", s:"Rumex occidentalis", m:[0,0,0,1,3,3,2,1,1,0,0,0], se:["spring","summer"], use:"caution", part:"Young spring leaves", hab:"Wet meadows, streambanks, ditches, lake edges, and upper beaches.", fid:"Large, smooth, lance-shaped leaves with wavy edges, often with a reddish midrib, growing from a basal clump. Tall stems later carry dense reddish-brown seed clusters.", look:"Dock contains oxalic acid, so eat only small amounts and cook young leaves. Curly dock and other docks look similar and are used the same way, but never confuse young dock leaves with lily-of-the-valley or false hellebore leaves in spring.", kitchen:"Cooked dock greens (like spinach); dock in soups and egg dishes", prep:"Basket or paper bag, knife; cook leaves rather than eating large amounts raw.", spots:["Stream edges","Wet meadows","Roadsides & clearings"]},
+ {id:"bunch", n:"Bunchberry", s:"Cornus unalaschkensis", m:[0,0,0,0,0,0,1,3,3,1,0,0], se:["summer","fall"], use:"edible", part:"Ripe red berry clusters", hab:"Mossy forest floor, old logs, and forest edges.", fid:"A low groundcover with a whorl of 4–6 oval leaves whose veins curve toward the tip. Four white bracts look like petals, followed by a tight cluster of bright red berries.", look:"Generally easy to know by the whorled, curved-veined leaves. The berries are edible but bland and seedy. Avoid any red berry on a plant you cannot identify with certainty.", kitchen:"Bunchberry jam stretched with other berries; mixed wild berry preserves", prep:"Small containers; berries keep best combined with tarter berries.", spots:["Rainforest trails","Forest edges","Ward Lake trails"]},
+ {id:"thimble", n:"Thimbleberry", s:"Rubus parviflorus", m:[0,0,0,0,0,0,2,3,2,0,0,0], se:["summer"], use:"edible", part:"Ripe red berries", hab:"Forest edges, roadsides, clearings, and shorelines.", fid:"Large, soft, maple-shaped leaves with no prickles, white flowers, and soft, shallow, raspberry-like red berries that collapse into a thimble shape when picked.", look:"A salmonberry relative, but salmonberry has prickly stems, three leaflets, and orange to red berries. Avoid any berry you cannot identify with certainty.", kitchen:"Thimbleberry jam; thimbleberry sauce; fresh thimbleberries with cream", prep:"Shallow containers, because the soft berries crush easily.", spots:["Forest edges","Roadsides & clearings","Shorelines"]}
 ];
 const LOOKALIKES = {
  hellebore:{n:"False Hellebore", s:"Veratrum viride", img:"img/hellebore.webp", note:"Highly poisonous. Young shoots are pleated like a folded fan with strong parallel ribs."},
@@ -351,7 +380,11 @@ const SEASON_PREP = {
  fall:{title:"Fall Prep · before highbush cranberries & rose hips", when:"Get ready in August–September", items:["Ready jelly strainer or jelly bag","Stock jars, lids, and sugar","Find thick gloves and pruners for rose hips","Prepare drying racks or dehydrator","Check first-frost timing for sweeter highbush cranberries","Label and date last year’s jars to use first"]},
  winter:{title:"Winter Prep · planning season", when:"Get ready in November–February", items:["Inventory frozen berries and jams","Sort and label seed packets","Back up foraging log and photos","Repair baskets, gloves, and boots","Mark next spring’s fiddlehead and spruce tip spots on a map","Plan next year’s ShroomDex, bird, and plant outings"]}
 };
-const SPOTS = ["Stream edges","Forest edges","Rainforest trails","Ward Lake trails","Muskegs & bogs","Shoreline spruce","Salt marshes & beaches","Roadsides & clearings","Home yard","Other (type below)"];
+/* v0.3 extras: habitat group, lookalike safety level, and Strawberry Hills kitchen pairing */
+const PLANT_EXTRA = {"fiddle": {"hg": "stream", "safe": "danger", "warn": ["False hellebore"], "pair": "Sautéed fiddleheads with garlic butter, served beside salmon or halibut"}, "spruce": {"hg": "forest", "safe": "caution", "warn": ["Pacific yew"], "pair": "Spruce tip syrup over yogurt, ice cream, or pancakes"}, "salmonberry": {"hg": "forest", "safe": "low", "warn": [], "pair": "Salmonberry jam on fresh biscuits or toast"}, "blueberry": {"hg": "forest", "safe": "danger", "warn": ["Baneberry"], "pair": "Blueberry cobbler or muffins from freezer berries"}, "huckle": {"hg": "forest", "safe": "danger", "warn": ["Baneberry"], "pair": "Red huckleberry sauce with roast chicken or game"}, "bogcran": {"hg": "muskeg", "safe": "low", "warn": [], "pair": "Bog cranberry sauce with holiday turkey or roast"}, "hbcran": {"hg": "forest", "safe": "danger", "warn": ["Baneberry"], "pair": "Highbush cranberry jelly with turkey or biscuits"}, "nagoon": {"hg": "muskeg", "safe": "low", "warn": [], "pair": "Nagoonberry jam on scones, a small-batch treasure"}, "rose": {"hg": "shore", "safe": "low", "warn": [], "pair": "Rose hip tea or jelly with breakfast toast"}, "devilsclub": {"hg": "forest", "safe": "caution", "warn": ["Devil’s club spines"], "pair": "Peeled shoots pickled or sautéed, with gloves for the spines"}, "fireweed": {"hg": "meadow", "safe": "low", "warn": [], "pair": "Fireweed jelly on biscuits or stirred into tea"}, "hemlock": {"hg": "forest", "safe": "caution", "warn": ["Pacific yew"], "pair": "Hemlock tip tea or syrup for a woodland soda"}, "seabean": {"hg": "shore", "safe": "caution", "warn": ["Clean-water harvest"], "pair": "Pickled beach asparagus on a seafood board"}, "nettle": {"hg": "meadow", "safe": "caution", "warn": ["Stinging hairs"], "pair": "Nettle soup or nettle quiche with fresh eggs"}, "labtea": {"hg": "muskeg", "safe": "danger", "warn": ["Bog laurel"], "pair": "A light Labrador tea infusion, used sparingly"}, "skunk": {"hg": "stream", "safe": "danger", "warn": ["Calcium oxalate — not for eating"], "pair": "No kitchen use — identification and safety only"}, "cloud": {"hg": "muskeg", "safe": "low", "warn": [], "pair": "Cloudberry fool or sauce over pound cake"}, "goose": {"hg": "shore", "safe": "danger", "warn": ["Seaside arrowgrass"], "pair": "Sautéed goosetongue with butter alongside grilled fish"}, "yarrow": {"hg": "meadow", "safe": "danger", "warn": ["Poison hemlock", "Water hemlock"], "pair": "A light yarrow tea, or a pinch of leaves in savory dishes"}, "dock": {"hg": "stream", "safe": "caution", "warn": ["Oxalic acid"], "pair": "Cooked dock greens with eggs, like creamed spinach"}, "bunch": {"hg": "forest", "safe": "low", "warn": [], "pair": "Mixed wild berry jam with bunchberries and blueberries"}, "thimble": {"hg": "forest", "safe": "low", "warn": [], "pair": "Thimbleberry jam or fresh berries with cream"}};
+PLANTS.forEach(p=>Object.assign(p, PLANT_EXTRA[p.id]||{}));
+
+const SPOTS = ["Stream edges","Rocky shorelines","Wet meadows","Forest edges","Rainforest trails","Ward Lake trails","Muskegs & bogs","Shoreline spruce","Salt marshes & beaches","Roadsides & clearings","Home yard","Other (type below)"];
 
 
 const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -407,6 +440,146 @@ function initCommon(){
 }
 
 
+/* v0.3 painted botanical badges */
+const INK = "#3b2a1a";
+const S1 = ' stroke="'+INK+'" stroke-width="1.4" stroke-linejoin="round"';
+function leaf(x,y,rot,len,wid,col,vein){
+  return '<g transform="translate('+x+' '+y+') rotate('+rot+')"><path d="M0 0 Q'+wid+' '+(-len*.45)+' 0 '+(-len)+' Q'+(-wid)+' '+(-len*.45)+' 0 0 Z" fill="'+col+'"'+S1+'/><path d="M0 -2 L0 '+(-len+3)+'" stroke="'+(vein||"#2f4a26")+'" stroke-width=".9"/><path d="M0 '+(-len*.35)+' l'+(wid*.6)+' '+(-len*.18)+' M0 '+(-len*.35)+' l'+(-wid*.6)+' '+(-len*.18)+' M0 '+(-len*.6)+' l'+(wid*.5)+' '+(-len*.16)+' M0 '+(-len*.6)+' l'+(-wid*.5)+' '+(-len*.16)+'" stroke="'+(vein||"#2f4a26")+'" stroke-width=".7"/></g>';
+}
+function serratedLeaf(x,y,rot,len,wid,col){
+  let d='M0 0'; const n=6;
+  for(let i=0;i<n;i++){ const t=(i+.5)/n, t2=(i+1)/n; d+=' L'+(wid*Math.sin(Math.PI*t)*1.15)+' '+(-len*t)+' L'+(wid*Math.sin(Math.PI*t2)*.85)+' '+(-len*t2); }
+  for(let i=n-1;i>=0;i--){ const t=(i+.5)/n, t2=i/n; d+=' L'+(-wid*Math.sin(Math.PI*t)*1.15)+' '+(-len*t)+' L'+(-wid*Math.sin(Math.PI*t2)*.85)+' '+(-len*t2); }
+  d+=' Z';
+  return '<g transform="translate('+x+' '+y+') rotate('+rot+')"><path d="'+d+'" fill="'+col+'"'+S1+'/><path d="M0 -1 L0 '+(-len+2)+'" stroke="#2f4a26" stroke-width=".9"/></g>';
+}
+function mapleLeaf(x,y,rot,s,col){
+  return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+s+')"><path d="M0 0 L-4 -10 L-16 -12 L-10 -18 L-20 -26 L-10 -26 L-12 -38 L-4 -30 L0 -42 L4 -30 L12 -38 L10 -26 L20 -26 L10 -18 L16 -12 L4 -10 Z" fill="'+col+'"'+S1+'/><path d="M0 -2 L0 -38 M0 -18 L-14 -26 M0 -18 L14 -26 M0 -14 L-10 -12 M0 -14 L10 -12" stroke="#2f4a26" stroke-width=".8"/></g>';
+}
+function trifoliate(x,y,rot,s,col,shape){
+  let one;
+  if(shape==="heart") one = '<path d="M0 0 Q-14 -10 -8 -22 Q-2 -28 0 -20 Q2 -28 8 -22 Q14 -10 0 0 Z" fill="'+col+'"'+S1+'/>';
+  else if(shape==="round") one = '<ellipse cx="0" cy="-13" rx="9" ry="12" fill="'+col+'"'+S1+'/>';
+  else one = '<path d="M0 0 Q-9 -12 -4 -26 Q0 -30 4 -26 Q9 -12 0 0 Z" fill="'+col+'"'+S1+'/>';
+  return '<g transform="translate('+x+' '+y+') rotate('+rot+') scale('+s+')"><g transform="rotate(-45)">'+(shape==="heart"?one.replace('Q-14','Q-14'):one)+'</g><g transform="rotate(45)">'+one+'</g>'+one+'<path d="M0 0 L0 -12" stroke="#3f5a2a" stroke-width="1"/></g>';
+}
+function raspberry(x,y,s,col,hi){
+  let c='';
+  const pts=[[0,-10],[-7,-6],[7,-6],[-11,0],[0,-2],[11,0],[-7,6],[7,6],[0,10],[-3,-12],[4,-12]];
+  pts.forEach(([a,b])=>{ c+='<circle cx="'+a+'" cy="'+b+'" r="4.2" fill="'+col+'" stroke="'+INK+'" stroke-width=".7"/><circle cx="'+(a-1.2)+'" cy="'+(b-1.2)+'" r="1.2" fill="'+(hi||"#fff")+'" opacity=".55"/>'; });
+  return '<g transform="translate('+x+' '+y+') scale('+s+')">'+c+'</g>';
+}
+function berryCluster(x,y,s,col,pts,hi){
+  return '<g transform="translate('+x+' '+y+') scale('+s+')">'+pts.map(([a,b,r])=>'<circle cx="'+a+'" cy="'+b+'" r="'+(r||6)+'" fill="'+col+'" stroke="'+INK+'" stroke-width="1"/><circle cx="'+(a-r*.3||a-1.8)+'" cy="'+(b-(r||6)*.35)+'" r="'+((r||6)*.28)+'" fill="'+(hi||"#fff")+'" opacity=".6"/>').join("")+'</g>';
+}
+function stem(d,col,w){ return '<path d="'+d+'" stroke="'+(col||"#4f6b34")+'" stroke-width="'+(w||2.4)+'" fill="none" stroke-linecap="round"/>'; }
+function needles(x,y,rot,len,col,n){
+  let s=''; for(let i=0;i<n;i++){ const t=i/(n-1); const yy=-len*t; s+='<path d="M0 '+yy+' L'+(-8-4*Math.sin(t*3))+' '+(yy-6)+' M0 '+yy+' L'+(8+4*Math.sin(t*3))+' '+(yy-6)+'" stroke="'+col+'" stroke-width="1.6" stroke-linecap="round"/>'; }
+  return '<g transform="translate('+x+' '+y+') rotate('+rot+')"><path d="M0 0 L0 '+(-len)+'" stroke="#6b4a2a" stroke-width="2.2"/>'+s+'</g>';
+}
+const ground = '<path d="M14 86 Q50 80 86 86" stroke="#7a6242" stroke-width="2" fill="none" opacity=".6"/>';
+
+const PLANT_ART = {
+ fiddle: () => ground + '<path d="M30 86 Q40 84 50 86 T72 86" stroke="#5a7a3a" stroke-width="3" fill="none"/>'
+   + '<path d="M40 86 Q38 60 46 50" stroke="#b9c98a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M40 86 Q38 60 46 50" stroke="'+INK+'" stroke-width="1" fill="none" opacity=".5"/>'
+   + '<path d="M46 50 Q44 34 56 32 Q66 32 64 42 Q62 48 56 46 Q52 44 55 40" stroke="#8fae5a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M46 50 Q44 34 56 32 Q66 32 64 42 Q62 48 56 46 Q52 44 55 40" stroke="'+INK+'" stroke-width="1" fill="none" opacity=".6"/>'
+   + '<path d="M60 86 Q62 66 56 58" stroke="#c3cf95" stroke-width="4.5" fill="none" stroke-linecap="round"/>'
+   + '<path d="M56 58 Q58 46 50 46 Q44 47 47 53" stroke="#8fae5a" stroke-width="5" fill="none" stroke-linecap="round"/>'
+   + '<path d="M38 70 l5 -2 M39 62 l5 -1 M60 72 l-4 -2" stroke="#8a6238" stroke-width="2.2" stroke-linecap="round"/><path d="M52 36 l2 3 M60 36 l-1 3" stroke="#8a6238" stroke-width="1.6"/>',
+ spruce: () => needles(50,90,-8,70,"#3f6b3e",9)
+   + '<g transform="translate(44 40) rotate(-30)"><path d="M0 0 Q-8 -14 0 -30 Q8 -14 0 0 Z" fill="#a9d46a" stroke="'+INK+'" stroke-width="1.2"/><path d="M0 -3 L0 -27" stroke="#6f9a3e" stroke-width=".8"/></g>'
+   + '<g transform="translate(56 36) rotate(25)"><path d="M0 0 Q-8 -14 0 -30 Q8 -14 0 0 Z" fill="#b6dc76" stroke="'+INK+'" stroke-width="1.2"/><path d="M0 -3 L0 -27" stroke="#6f9a3e" stroke-width=".8"/></g>'
+   + '<path d="M46 42 q4 -4 8 0" stroke="#a8753e" stroke-width="2" fill="none"/>',
+ salmonberry: () => stem("M50 92 Q48 60 52 30") + leaf(48,66,-60,30,13,"#5f8a3e") + leaf(50,62,55,32,14,"#6b9747") + leaf(52,40,-20,26,12,"#5f8a3e")
+   + '<g transform="translate(50 50)"><path d="M-10 4 L-16 -4 M10 4 L16 -4 M0 8 L0 -2" stroke="#6b4a6a" stroke-width="1.2"/></g>'
+   + raspberry(50,56,1.15,"#e08a2a","#ffe0a0")
+   + '<path d="M40 44 Q50 36 60 44" stroke="#b5547a" stroke-width="0" fill="none"/>',
+ blueberry: () => stem("M50 92 Q46 64 54 28","#7a4a2a",2.6) + leaf(50,70,-55,26,11,"#5c8442") + leaf(52,60,60,28,12,"#67914a") + leaf(52,44,-40,24,10,"#5c8442") + leaf(54,40,45,22,10,"#67914a")
+   + berryCluster(46,62,1,"#3c4f8f",[[0,0,6.5],[-10,6,6],[9,7,6.5],[-2,14,6]],"#9fb0e6"),
+ huckle: () => stem("M50 92 Q52 60 48 26","#6b7a3a",2.4) + leaf(50,72,-60,24,10,"#7aa04e") + leaf(50,66,58,26,11,"#86aa58") + leaf(49,46,-50,22,10,"#7aa04e") + leaf(49,42,50,22,10,"#86aa58")
+   + '<path d="M50 58 Q40 62 36 68 M50 50 Q60 54 64 60" stroke="#6b7a3a" stroke-width="1.2" fill="none"/>'
+   + berryCluster(36,72,1,"#c8323a",[[0,0,6]],"#ff9a8a") + berryCluster(64,64,1,"#c8323a",[[0,0,6]],"#ff9a8a"),
+ bogcran: () => '<path d="M10 70 Q30 60 50 68 T90 64 L90 92 L10 92 Z" fill="#8a9a5a" opacity=".55"/>'
+   + stem("M14 66 Q34 56 52 64 T88 58","#7a4a32",2)
+   + [[22,62],[32,56],[44,62],[56,62],[66,58],[78,58],[28,68],[50,72],[70,68]].map(([x,y],i)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="4.5" ry="2.6" transform="rotate('+(i%2?30:-25)+' '+x+' '+y+')" fill="#4f6b34" stroke="'+INK+'" stroke-width=".7"/>').join("")
+   + berryCluster(40,50,1,"#b3242e",[[0,0,8],[12,-4,7]],"#ff8a80") + berryCluster(66,46,1,"#a8202a",[[0,0,7.5]],"#ff8a80"),
+ hbcran: () => stem("M50 92 Q50 60 50 30","#6b4a2e",2.6) + leaf(50,72,-65,24,10,"#6e8f42") + leaf(50,70,65,24,10,"#7a9a4a") + leaf(50,40,-40,20,9,"#6e8f42")
+   + berryCluster(50,56,1,"#c4282e",[[0,0,7],[-11,4,6.5],[11,4,6.5],[-6,13,6.5],[6,13,6.5],[0,7,7]],"#ff9a8a")
+   + '<path d="M36 30 Q44 24 50 30 Q56 24 64 30" stroke="#6e8f42" stroke-width="0" fill="none"/>',
+ nagoon: () => ground + stem("M50 88 L50 50","#6b7a3a",2) + trifoliate(50,62,0,1.1,"#5f8a3e","oval")
+   + '<g transform="translate(50 44)"><path d="M0 6 L-10 -2 M0 6 L10 -2 M0 6 L0 -6 M0 6 L-6 4 M0 6 L6 4" stroke="#7a9a4a" stroke-width="2.4" stroke-linecap="round"/></g>'
+   + raspberry(50,36,0.8,"#b8245a","#ffb0d0"),
+ rose: () => stem("M50 92 Q50 60 50 30","#5a6b34",2.6) + '<path d="M50 76 l-4 -3 M50 62 l4 -3 M50 48 l-4 -3" stroke="#8a6a3a" stroke-width="1.6"/>'
+   + '<g transform="translate(50 60)">' + [-1,1].map(s=>[0,1,2].map(i=>'<ellipse cx="'+(s*(8+i*9))+'" cy="'+(-i*4)+'" rx="6" ry="3.6" transform="rotate('+(s*-20)+' '+(s*(8+i*9))+' '+(-i*4)+')" fill="#5f8a3e" stroke="'+INK+'" stroke-width=".8"/>').join("")).join("") + '</g>'
+   + '<path d="M42 52 Q40 38 50 36 Q60 38 58 52 Q56 60 50 60 Q44 60 42 52 Z" fill="#c8322a" stroke="'+INK+'" stroke-width="1.3"/><path d="M46 40 Q50 38 54 40" stroke="#7a1d1d" stroke-width="1.4" fill="none"/><path d="M47 36 l-2 -4 M50 35 l0 -5 M53 36 l2 -4" stroke="#5a3a20" stroke-width="1.2"/>'
+   + '<path d="M40 30 Q38 22 46 22 Q50 18 54 22 Q62 22 60 30 Q50 34 40 30 Z" fill="#e58ab0" stroke="'+INK+'" stroke-width="1.1" opacity=".0"/>',
+ devilsclub: () => stem("M50 92 L50 30","#8a9a5a",5) + '<g stroke="#e8e0c0" stroke-width="1.1">' + [40,48,56,64,72,80].map((y,i)=>'<path d="M46 '+y+' l-6 -3 M54 '+(y+3)+' l6 -3 M47 '+(y+5)+' l-5 2"/>').join("") + '</g>'
+   + mapleLeaf(50,56,-50,0.9,"#4f7a36") + mapleLeaf(50,56,50,0.9,"#5a8840") + mapleLeaf(50,40,0,1.05,"#548038")
+   + berryCluster(50,26,1,"#c4282e",[[0,0,3.4],[-5,3,3.2],[5,3,3.2],[-3,8,3.2],[3,8,3.2],[0,4,3.4]],"#ff9a8a"),
+ fireweed: () => stem("M50 92 Q50 56 50 14","#6b7a3a",2.6)
+   + leaf(50,80,-70,26,5,"#5f8a3e") + leaf(50,76,70,26,5,"#6b9747") + leaf(50,62,-65,24,5,"#5f8a3e") + leaf(50,58,65,24,5,"#6b9747")
+   + [[50,46],[44,38],[56,38],[46,28],[54,28],[50,20],[50,12]].map(([x,y],i)=>'<g transform="translate('+x+' '+y+')">'+[0,72,144,216,288].map(a=>'<ellipse cx="0" cy="-4.5" rx="2.8" ry="4.5" transform="rotate('+a+')" fill="#d5569a" stroke="#8e2f64" stroke-width=".6"/>').join("")+'<circle r="1.4" fill="#f6d0e6"/></g>').join("")
+   + '<path d="M50 56 l-4 8 M50 52 l4 8" stroke="#8a6a7a" stroke-width="1.4"/>',
+ hemlock: () => '<path d="M50 14 Q46 30 52 50" stroke="#6b4a2a" stroke-width="2.4" fill="none"/>'
+   + '<g transform="translate(50 26) rotate(160)">' + needles(0,0,0,60,"#3d6636",10).replace(/<path d="M0 0 L0[^>]*>/,'') + '</g>'
+   + '<g transform="translate(50 22) rotate(200)">'+needles(0,0,0,56,"#46723d",9).replace(/<path d="M0 0 L0[^>]*>/,'')+'</g>'
+   + '<path d="M50 14 Q60 20 66 34" stroke="#6b4a2a" stroke-width="1.6" fill="none"/><path d="M64 34 Q60 40 64 48 Q70 42 68 34 Z" fill="#8a6238" stroke="'+INK+'" stroke-width="1"/><path d="M62 38 L68 40 M62 42 L68 44" stroke="#5a3a20" stroke-width=".8"/>'
+   + '<path d="M50 16 Q52 12 56 8" stroke="#9fd07a" stroke-width="3" stroke-linecap="round"/>',
+ seabean: () => '<path d="M8 88 Q30 82 52 88 T94 86" stroke="#b9a57a" stroke-width="3" fill="none"/>'
+   + [30,42,52,62,72].map((x,i)=>{ const h=50+(i%3)*10; let s='<g transform="translate('+x+' 86) rotate('+((i-2)*6)+')">'; for(let k=0;k<6;k++){ const y=-6-k*(h/6); s+='<path d="M-4 '+y+' Q0 '+(y-3)+' 4 '+y+' L4 '+(y-h/6+1)+' Q0 '+(y-h/6-2)+' -4 '+(y-h/6+1)+' Z" fill="'+(k>3&&i%2?"#b5503a":"#5f8a4a")+'" stroke="'+INK+'" stroke-width=".8"/>'; } s+='</g>'; return s; }).join(""),
+ nettle: () => stem("M50 92 L50 20","#5f7a3a",2.8)
+   + serratedLeaf(50,78,-60,30,9,"#3f6b34") + serratedLeaf(50,78,60,30,9,"#47753a") + serratedLeaf(50,58,-55,28,9,"#3f6b34") + serratedLeaf(50,58,55,28,9,"#47753a") + serratedLeaf(50,38,-30,22,8,"#3f6b34") + serratedLeaf(50,38,30,22,8,"#47753a")
+   + '<g stroke="#d8e8b0" stroke-width=".9">' + '<path d="M40 66 l-2 -3 M36 60 l-2 -3 M60 66 l2 -3 M64 60 l2 -3 M42 48 l-2 -3 M58 48 l2 -3"/>' + '</g>'
+   + '<path d="M50 62 Q40 66 36 72 M50 62 Q60 66 64 72" stroke="#a8c07a" stroke-width="1.6" fill="none" stroke-dasharray="1.5 1.5"/>',
+ labtea: () => stem("M50 92 Q50 64 50 36","#6b4a2e",2.6)
+   + leaf(50,80,-70,30,6,"#4a6634","#2f4a26") + leaf(50,76,70,30,6,"#55723a") + leaf(50,62,-60,28,6,"#4a6634") + leaf(50,58,60,28,6,"#55723a")
+   + '<g transform="translate(50 30)">' + [[-10,2],[-4,-4],[4,-4],[10,2],[0,4],[-6,8],[6,8]].map(([x,y])=>'<g transform="translate('+x+' '+y+')"><circle r="4" fill="#f6f1e4" stroke="'+INK+'" stroke-width=".8"/><circle r="1.2" fill="#d9c36a"/></g>').join("") + '</g>',
+ skunk: () => ground + '<path d="M40 88 Q44 70 48 62" stroke="#c9c27a" stroke-width="4" fill="none"/>'
+   + '<path d="M44 66 Q30 50 40 24 Q50 8 62 22 Q72 40 58 64 Q50 70 44 66 Z" fill="#e8d44a" stroke="'+INK+'" stroke-width="1.4"/><path d="M50 64 Q48 40 52 20" stroke="#c9b030" stroke-width="1.2" fill="none"/>'
+   + '<path d="M52 60 Q56 40 54 26" stroke="#e8dca0" stroke-width="5" stroke-linecap="round"/><g fill="#b8a040">' + [30,35,40,45,50,55].map(y=>'<circle cx="54" cy="'+y+'" r="1.1"/>').join("") + '</g>'
+   + leaf(30,88,-20,50,18,"#3f6b34") + leaf(72,88,18,52,18,"#47753a"),
+ cloud: () => ground + stem("M50 88 L50 50","#6b7a3a",2) 
+   + '<g transform="translate(50 70)"><path d="M0 0 Q-26 -4 -22 -18 Q-14 -26 -6 -18 Q-2 -30 8 -24 Q22 -26 22 -12 Q18 -2 0 0 Z" fill="#5f8a3e"'+S1+'/><path d="M0 -2 L-14 -16 M0 -2 L0 -24 M0 -2 L14 -16 M-8 -8 L-18 -8 M8 -8 L18 -10" stroke="#2f4a26" stroke-width=".8"/></g>'
+   + '<g transform="translate(50 46)"><path d="M-12 6 L-16 -2 M12 6 L16 -2 M-6 8 L-8 -2 M6 8 L8 -2" stroke="#c8552a" stroke-width="1.6"/></g>'
+   + raspberry(50,40,1.1,"#e8872a","#ffd08a"),
+ goose: () => '<path d="M8 88 Q30 82 52 88 T94 86" stroke="#b9a57a" stroke-width="3" fill="none"/>'
+   + [-60,-40,-20,0,20,40,60].map((a,i)=>'<g transform="translate(50 86) rotate('+a+')"><path d="M0 0 Q-4 -30 0 -'+(58-(Math.abs(a)/3))+'" stroke="#4f7a46" stroke-width="3.2" fill="none" stroke-linecap="round"/></g>').join("")
+   + '<g transform="translate(60 88) rotate(8)"><path d="M0 0 L0 -70" stroke="#6b7a4a" stroke-width="1.6"/><path d="M0 -40 L0 -70" stroke="#8a7a4a" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="2 1.4"/></g>'
+   + '<g transform="translate(38 88) rotate(-6)"><path d="M0 0 L0 -64" stroke="#6b7a4a" stroke-width="1.6"/><path d="M0 -38 L0 -64" stroke="#8a7a4a" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="2 1.4"/></g>',
+ yarrow: () => stem("M50 92 L50 40","#6b7a4a",2.4)
+   + [80,70,60].map((y,i)=>'<g transform="translate(50 '+y+') rotate('+(i%2?60:-60)+')"><path d="M0 0 L0 -26" stroke="#5f8a3e" stroke-width="1.4"/>'+[4,8,12,16,20,24].map(t=>'<path d="M0 '+(-t)+' l-5 -3 M0 '+(-t)+' l5 -3 M0 '+(-t)+' l-3 -5 M0 '+(-t)+' l3 -5" stroke="#5f8a3e" stroke-width="1.1" stroke-linecap="round"/>').join("")+'</g>').join("")
+   + '<path d="M50 44 L36 36 M50 44 L64 36 M50 42 L50 34" stroke="#6b7a4a" stroke-width="1.6"/>'
+   + [[30,34],[38,30],[46,28],[54,28],[62,30],[70,34],[36,38],[44,36],[56,36],[64,38],[50,34]].map(([x,y])=>'<g transform="translate('+x+' '+y+')"><circle r="4.2" fill="#f6f1e4" stroke="#8a8470" stroke-width=".7"/><circle r="1.5" fill="#e2d49a"/></g>').join(""),
+ dock: () => ground + stem("M50 90 Q50 60 50 16","#7a8a4a",2.6)
+   + '<g transform="translate(50 84) rotate(-30)"><path d="M0 0 Q-16 -20 -6 -52 Q0 -58 6 -52 Q16 -20 0 0 Z" fill="#5f8a3e"'+S1+'/><path d="M0 -4 L0 -52 M0 -20 L-8 -30 M0 -20 L8 -30 M0 -34 L-6 -42 M0 -34 L6 -42" stroke="#c8503a" stroke-width=".9"/></g>'
+   + '<g transform="translate(50 86) rotate(35)"><path d="M0 0 Q-14 -18 -5 -44 Q0 -50 5 -44 Q14 -18 0 0 Z" fill="#6b9747"'+S1+'/><path d="M0 -4 L0 -44" stroke="#c8503a" stroke-width=".9"/></g>'
+   + '<path d="M50 60 L50 14" stroke="#8a4a32" stroke-width="2"/>'
+   + [18,24,30,36,42,48,54].map((y,i)=>'<ellipse cx="'+(46-(i%2)*2)+'" cy="'+y+'" rx="3.4" ry="2.4" fill="#9a4a32" stroke="'+INK+'" stroke-width=".6"/><ellipse cx="'+(54+(i%2)*2)+'" cy="'+(y+2)+'" rx="3.4" ry="2.4" fill="#a8543a" stroke="'+INK+'" stroke-width=".6"/>').join(""),
+ bunch: () => ground + stem("M50 88 L50 56","#6b4a3a",2)
+   + '<g transform="translate(50 62)">' + [[-150,-1],[150,1],[-100,0],[100,0],[-40,0],[40,0]].map(([a])=>'<g transform="rotate('+a+')">'+'<path d="M0 0 Q-12 -12 -4 -30 Q0 -34 4 -30 Q12 -12 0 0 Z" fill="#4f7a3a"'+S1+'/><path d="M0 -3 Q-2 -16 0 -30 M0 -12 Q-4 -16 -6 -20 M0 -12 Q4 -16 6 -20 M0 -20 Q-3 -23 -4 -26 M0 -20 Q3 -23 4 -26" stroke="#d8e0b0" stroke-width=".7" fill="none"/></g>').join("") + '</g>'
+   + '<g transform="translate(50 50)"><path d="M-10 0 L-14 -12 L-6 -6 L0 -18 L6 -6 L14 -12 L10 0 Z" fill="#f4efe4" stroke="'+INK+'" stroke-width="1"/></g>'
+   + berryCluster(50,40,1,"#c4282e",[[0,0,4.5],[-6,3,4],[6,3,4],[-2,7,4],[4,8,4]],"#ff9a8a"),
+ thimble: () => stem("M50 92 Q50 64 50 36","#6b7a3a",2.6) + mapleLeaf(50,80,-60,0.95,"#5f8a3e") + mapleLeaf(50,76,60,0.95,"#6b9747")
+   + '<g transform="translate(50 46)"><path d="M-14 4 L-20 -8 M14 4 L20 -8 M-6 8 L-8 -6 M6 8 L8 -6 M0 8 L0 -8" stroke="#7a9a4a" stroke-width="2"/></g>'
+   + '<g transform="translate(50 50)"><path d="M-13 2 Q-15 -8 -6 -10 Q0 -14 6 -10 Q15 -8 13 2 Q10 8 0 8 Q-10 8 -13 2 Z" fill="#c8304a" stroke="'+INK+'" stroke-width="1.2"/>'
+   + [-9,-4.5,0,4.5,9].map(x=>'<circle cx="'+x+'" cy="0" r="2.4" fill="#d8405a" stroke="#8e1d34" stroke-width=".5"/>').join("") + [-6.5,-2,2.5,7].map(x=>'<circle cx="'+x+'" cy="4" r="2.2" fill="#d8405a" stroke="#8e1d34" stroke-width=".5"/>').join("") + '</g>'
+};
+const plantBadge = id => badgeFrame((PLANT_ART[id]||PLANT_ART.blueberry)(), '<circle cx="50" cy="50" r="41" fill="#e9efd8" opacity=".3"/>');
+
+function badgeDefs(uid){
+  return '<defs><radialGradient id="bg'+uid+'" cx="50%" cy="40%" r="65%"><stop offset="0" stop-color="#fbf3df"/><stop offset=".7" stop-color="#efe0bd"/><stop offset="1" stop-color="#d6bf92"/></radialGradient>'
+   + '<clipPath id="bc'+uid+'"><circle cx="50" cy="50" r="41"/></clipPath>'
+   + '<filter id="bn'+uid+'"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2"/><feColorMatrix values="0 0 0 0 .36 0 0 0 0 .25 0 0 0 0 .12 0 0 0 .16 0"/></filter></defs>';
+}
+let _bid = 0;
+function badgeFrame(inner, tint){
+  const uid = "u"+(++_bid);
+  return '<svg class="sbadge" viewBox="0 0 100 100" aria-hidden="true">'+badgeDefs(uid)
+   + '<circle cx="50" cy="50" r="49" fill="#3b2a1a"/><circle cx="50" cy="50" r="45.5" fill="url(#bg'+uid+')" stroke="#3b2a1a" stroke-width="1.2"/>'
+   + '<g clip-path="url(#bc'+uid+')">'+(tint||'')+'<rect width="100" height="100" filter="url(#bn'+uid+')"/>'+inner+'</g>'
+   + '<circle cx="50" cy="50" r="41.5" fill="none" stroke="#6b4e2e" stroke-width=".9" stroke-dasharray="1 3" stroke-linecap="round"/></svg>';
+}
+
 const LOG_KEY = APP_CONFIG.storageKey + "-forage-log";
 const PREP_KEY = APP_CONFIG.storageKey + "-prep";
 const FILTERS = [
@@ -414,33 +587,66 @@ const FILTERS = [
  {id:"spring", label:"Spring", ic:"spring"},
  {id:"summer", label:"Summer", ic:"summer"},
  {id:"fall", label:"Fall", ic:"fall"},
- {id:"winter", label:"Winter", ic:"winter"},
- {id:"now", label:"In season now", ic:"season"}
+ {id:"winter", label:"Winter", ic:"winter"}
 ];
+const NOWF = [{id:"now", label:"In season in "+MONTHS[CUR], ic:"season"}];
+const HABITATS = [
+ {id:"all", label:"All habitats", ic:"leafbook"},
+ {id:"forest", label:"Forest & edges", ic:"habitat"},
+ {id:"muskeg", label:"Muskegs & bogs", ic:"berry"},
+ {id:"shore", label:"Shore & salt marsh", ic:"leaf"},
+ {id:"stream", label:"Streams & wet woods", ic:"spring"},
+ {id:"meadow", label:"Roadsides & meadows", ic:"summer"}
+];
+const SAFETY = [
+ {id:"all", label:"All plants", ic:"leafbook"},
+ {id:"danger", label:"Toxic lookalike risk", ic:"safety"},
+ {id:"caution", label:"Use with caution", ic:"safety"},
+ {id:"low", label:"Few lookalike worries", ic:"check"}
+];
+const SAFE_LABEL = {danger:"Toxic lookalike", caution:"Caution", low:"Check ID"};
 const USE = {edible:["Edible when identified","",""], caution:["Use with caution","cau","ochre"], toxic:["Not for eating","tox","deadly"]};
-let filter = "all", query = "";
+let filter = "all", query = "", fmode = "season", hab = "all", saf = "all";
 let calMonth = CUR;
 let prepSeason = SEASON_OF(CUR);
 const getLog = ()=>store(LOG_KEY, []);
+function safetyBadges(p, full){
+  const u = useOf(p);
+  const out = [];
+  const cls = p.safe==="danger" ? "red" : p.safe==="caution" ? "amber" : "ok";
+  if(u==="toxic") out.push('<span class="sbadge-w red">'+icon("safety")+'Not for eating</span>');
+  (p.warn||[]).forEach(w=>{ if(u==="toxic" && /not for eating/i.test(w)) return; out.push('<span class="sbadge-w '+cls+'">'+icon(p.safe==="low"?"check":"safety")+'⚠ '.replace("⚠ ","")+esc(w)+'</span>'); });
+  if(!out.length) out.push('<span class="sbadge-w ok">'+icon("check")+'Few lookalikes · still check ID</span>');
+  return out.join("");
+}
 const loggedIds = ()=>new Set(getLog().map(e=>e.plant));
 const useOf = p => p.id==="skunk" ? "toxic" : p.use;
 
 function matches(p){
-  if(filter==="now" && p.m[CUR]===0) return false;
-  if(filter!=="all" && filter!=="now" && !p.se.includes(filter)) return false;
+  if(fmode==="now" && p.m[CUR]===0) return false;
+  if(fmode==="season" && filter!=="all" && !p.se.includes(filter)) return false;
+  if(fmode==="habitat" && hab!=="all" && p.hg!==hab) return false;
+  if(fmode==="safety" && saf!=="all" && p.safe!==saf) return false;
   if(query){ const q=query.toLowerCase(); if(!(p.n+" "+p.s+" "+p.hab+" "+p.part).toLowerCase().includes(q)) return false; }
   return true;
 }
 function renderGuide(){
   const logged = loggedIds();
   const list = PLANTS.filter(matches);
-  $("#filters").innerHTML = FILTERS.map(f=>'<button class="chp'+(filter===f.id?" on":"")+(f.id==="now"?" now":"")+'" data-f="'+f.id+'" aria-pressed="'+(filter===f.id)+'">'+icon(f.ic)+esc(f.label)+'</button>').join("");
-  $$("#filters .chp").forEach(b=>b.onclick=()=>{filter=b.dataset.f; renderGuide();});
-  $("#guideCount").textContent = list.length+" of "+PLANTS.length+" plants" + (filter==="now"?" · "+MONTHS[CUR]:"");
+  $$("#modes .mode").forEach(b=>{ const on=b.dataset.mode===fmode; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); b.onclick=()=>{ fmode=b.dataset.mode; renderGuide(); }; });
+  const chips = fmode==="habitat" ? HABITATS : fmode==="safety" ? SAFETY : fmode==="now" ? NOWF : FILTERS;
+  const active = fmode==="habitat" ? hab : fmode==="safety" ? saf : fmode==="now" ? "now" : filter;
+  $("#filters").innerHTML = chips.map(f=>'<button class="chp'+(active===f.id?" on":"")+(f.id==="now"?" now":"")+'" data-f="'+f.id+'" aria-pressed="'+(active===f.id)+'">'+icon(f.ic)+esc(f.label)+'</button>').join("");
+  $$("#filters .chp").forEach(b=>b.onclick=()=>{ if(fmode==="habitat") hab=b.dataset.f; else if(fmode==="safety") saf=b.dataset.f; else if(fmode==="season") filter=b.dataset.f; renderGuide(); });
+  let extra = "";
+  if(fmode==="now") extra = " · "+MONTHS[CUR];
+  if(fmode==="habitat" && hab!=="all") extra = " · "+HABITATS.find(f=>f.id===hab).label;
+  if(fmode==="safety" && saf!=="all") extra = " · "+SAFETY.find(f=>f.id===saf).label;
+  $("#guideCount").textContent = list.length+" of "+PLANTS.length+" plants" + extra;
   $("#grid").innerHTML = list.length ? list.map(p=>{
     const u = useOf(p);
     const rib = u==="edible" ? "" : '<span class="ribbon '+USE[u][1]+'">'+(u==="toxic"?"Caution: toxic":"Caution")+'</span>';
-    return '<button class="tile" data-id="'+p.id+'" aria-label="'+esc(p.n)+'">'+rib+'<div class="phw"><img src="img/'+p.id+'.webp" alt="'+esc(p.n)+'" loading="lazy">'+(logged.has(p.id)?'<span class="stamp" title="In your foraging log">'+icon("check")+'</span>':'')+'</div><div class="n">'+esc(p.n)+'</div><div class="sci">'+esc(p.s)+'</div>'+miniHTML(p.m)+'</button>';
+    return '<button class="tile" data-id="'+p.id+'" aria-label="'+esc(p.n)+'">'+rib+'<div class="phw"><img src="img/'+p.id+'.webp" alt="'+esc(p.n)+'" loading="lazy">'+(logged.has(p.id)?'<span class="stamp" title="In your foraging log">'+icon("check")+'</span>':'')+'</div><div class="n">'+esc(p.n)+'</div><div class="sci">'+esc(p.s)+'</div><div class="sbadges">'+safetyBadges(p)+'</div>'+miniHTML(p.m)+plantBadge(p.id)+'</button>';
   }).join("") : '<p class="empty">No plants match that search.</p>';
   $$("#grid .tile").forEach(b=>b.onclick=()=>openPlant(b.dataset.id));
   $("#lifecount").textContent = logged.size+" / "+PLANTS.length+" logged";
@@ -457,14 +663,14 @@ function openPlant(id){
   const logs = getLog().filter(e=>e.plant===id);
   const looks = looksFor(p);
   openSheet('<div class="hero"><img src="img/'+p.id+'.webp" alt="'+esc(p.n)+'"></div>'+
-   '<h2>'+esc(p.n)+'</h2><div class="sci">'+esc(p.s)+'</div><div class="badges"><span class="badge '+USE[u][2]+'">'+icon(u==="edible"?"leaf":"safety")+USE[u][0]+'</span>'+p.se.map(s=>'<span class="badge'+(s==="fall"?" rust":s==="winter"?" blue":"")+'">'+icon(s)+s+'</span>').join("")+'</div>'+
+   '<div class="shead">'+plantBadge(p.id)+'<div><h2>'+esc(p.n)+'</h2><div class="sci">'+esc(p.s)+'</div></div></div><div class="badges"><span class="badge '+USE[u][2]+'">'+icon(u==="edible"?"leaf":"safety")+USE[u][0]+'</span>'+p.se.map(s=>'<span class="badge'+(s==="fall"?" rust":s==="winter"?" blue":"")+'">'+icon(s)+s+'</span>').join("")+'</div>'+
    '<div class="credit">'+(p.id==="spruce"?"Illustration: original Strawberry Hills artwork":"Photo: "+esc(CREDITS[p.id]||""))+'</div>'+
    '<div class="sec"><h4>'+icon("calendar")+'Ketchikan foraging window</h4>'+timelineHTML(p.m)+'<div class="legend"><span><i style="background:var(--pine)"></i>Peak window</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Early / late</span><span><i></i>Out of season</span></div></div>'+
    '<div class="sec"><h4>'+icon("basket")+'Harvest</h4><p><b>'+esc(p.part)+'</b></p><p>'+esc(p.prep)+'</p></div>'+
    '<div class="sec"><h4>'+icon("eye")+'How to know it</h4><p>'+esc(p.fid)+'</p></div>'+
    '<div class="sec"><h4>'+icon("habitat")+'Where it grows</h4><p>'+esc(p.hab)+' '+p.spots.map(esc).join(" · ")+'</p></div>'+
-   '<div class="sec '+(u==="edible"?"dz":"dz")+'"><h4>'+icon("safety")+'Lookalike safety</h4><p>'+esc(p.look)+'</p>'+looks.map(l=>'<div class="look"><img src="'+l.img+'" alt="'+esc(l.n)+'"><div><b>'+esc(l.n)+'</b> <i>('+esc(l.s)+')</i><br>'+esc(l.note)+'</div></div>').join("")+'</div>'+
-   '<div class="sec kitchen"><h4>'+icon("kitchen")+'Strawberry Hills kitchen tie-in</h4><p>'+esc(p.kitchen)+'</p></div>'+
+   '<div class="sec '+(p.safe==="danger"||u!=="edible"?"dz":"warn")+'"><h4>'+icon("safety")+'Lookalike safety</h4><div class="safeline">'+safetyBadges(p,true)+'</div><p>'+esc(p.look)+'</p>'+looks.map(l=>'<div class="look"><img src="'+l.img+'" alt="'+esc(l.n)+'"><div><b>'+esc(l.n)+'</b> <i>('+esc(l.s)+')</i><br>'+esc(l.note)+'</div></div>').join("")+'</div>'+
+   '<div class="sec kitchen"><h4>'+icon("kitchen")+'Prep-ahead & Strawberry Hills kitchen pairings</h4><p>'+esc(p.kitchen)+'</p>'+(p.pair?'<p class="pair"><b>Kitchen pairing:</b> '+esc(p.pair)+'</p>':'')+'<p class="pair"><b>Prep ahead:</b> '+esc(p.prep)+'</p></div>'+
    (logs.length?'<div class="sec"><h4>'+icon("journal")+'Your foraging log ('+logs.length+')</h4>'+logs.map(e=>'<p>• '+fmtDate(e.date)+' · '+esc(e.place)+(e.amount?' · '+esc(e.amount):'')+'</p>').join("")+'</div>':'')+
    '<div class="brow"><button class="btn" id="logThis">Log a harvest</button><button class="btn alt" id="closeThis">Close</button></div>');
   $("#logThis").onclick=()=>{ closeSheet(); showView("log"); $("#f-plant").value=id; $("#f-plant").focus(); };
@@ -478,7 +684,7 @@ function renderCalendar(){
   $("#calCount").textContent = here.length+" of "+PLANTS.length+" plants in season or showing";
   $("#calNow").innerHTML = here.sort((a,b)=>b.m[calMonth]-a.m[calMonth]).map(p=>'<button class="chp" data-id="'+p.id+'">'+esc(p.n)+(useOf(p)!=="edible"?" ⚠":"")+'</button>').join("");
   $$("#calNow .chp").forEach(b=>b.onclick=()=>openPlant(b.dataset.id));
-  const groups=[["Spring greens & tips",["fiddle","spruce","hemlock","devilsclub","nettle","skunk"]],["Berries",["salmonberry","blueberry","huckle","nagoon","bogcran","hbcran","rose"]],["Summer & shore harvests",["fireweed","seabean","labtea"]]];
+  const groups=[["Spring greens & tips",["fiddle","spruce","hemlock","devilsclub","nettle","skunk"]],["Berries",["salmonberry","blueberry","huckle","nagoon","bogcran","hbcran","rose"]],["Summer & shore harvests",["fireweed","seabean","labtea","goose","yarrow","dock"]],["Late-summer berries",["cloud","bunch","thimble"]]];
   let html = '<table class="cal"><thead><tr><th></th>'+ML.map((l,i)=>'<th'+(i===CUR?' style="color:var(--rust);font-weight:700"':'')+'>'+l+'</th>').join("")+'</tr></thead><tbody>';
   groups.forEach(([g,ids])=>{
     html += '<tr class="grp"><td colspan="13">'+g+'</td></tr>';
