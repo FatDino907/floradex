@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Plant App</title>
+<title>FloraDex · Southeast Alaska Wild Plants &amp; Berries</title>
 <meta name="theme-color" content="#36261a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="description" content="Southeast Alaska wild plant & berry foraging field guide for Ketchikan — a Home Sweet Strawberry Hills companion app.">
@@ -205,6 +205,70 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 .stamp{left:8px;right:auto;bottom:auto;top:8px}
 .sbadges{padding-right:44px}
 .stamp{left:8px;right:auto;bottom:auto;top:8px}
+
+/* ===== v0.4: no-crop framing pass ===== */
+.plate img{height:auto!important;aspect-ratio:1100/618;object-fit:contain!important;background:#cdbfa0}
+.tile .phw img{aspect-ratio:13/10;object-fit:contain!important;background:linear-gradient(160deg,var(--paper2),#e3d2ab)}
+.sheet .hero img{aspect-ratio:13/10;max-height:none!important;object-fit:contain!important;background:linear-gradient(160deg,var(--paper2),#e3d2ab)}
+.look img,.entry img{object-fit:contain!important;background:var(--paper2)}
+img,svg{max-width:100%}
+svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visible}
+.sbadge .art{transform-box:view-box;transform-origin:50px 50px}
+.tile .sbadge{position:static;display:block;width:46px;height:46px;margin:-4px 2px 0 auto}
+.sbadges{padding-right:0}
+.stamp{left:8px;top:8px}
+
+/* ===== v0.4 Dex sub-views ===== */
+.seg{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.seg button{flex:1 1 auto;border:1.2px solid var(--ink2);border-radius:3px;background:var(--paper2);color:var(--ink);font:16px var(--fhead);padding:6px 10px;box-shadow:1px 1px 0 rgba(54,38,26,.14);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.seg button svg{width:17px;height:17px}
+.seg button.on{background:var(--pine);color:#f6edd8;border-color:var(--ink)}
+
+/* ===== v0.4 Identify ===== */
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 10px}
+.slot{position:relative;border:1.5px dashed var(--ink2);border-radius:3px;background:var(--paper2);aspect-ratio:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:6px;font:italic 13px/1.2 var(--fbody);color:var(--ink2);overflow:hidden}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#e9dcc0}
+.slot svg{width:26px;height:26px;color:var(--pine)}
+.slot .req{font:700 9.5px/1.3 var(--fbody);font-style:normal;letter-spacing:.06em;text-transform:uppercase;color:var(--berry)}
+.slot .x{position:absolute;top:3px;right:3px;z-index:2;width:24px;height:24px;border-radius:50%;border:1.2px solid var(--ink);background:var(--panel);color:var(--ink);font-size:16px;line-height:1;display:grid;place-items:center}
+.slotbtns{display:flex;gap:4px;margin-top:4px;justify-content:center}
+.slotbtns button{flex:1;min-width:0;border:1.1px solid var(--ink2);border-radius:3px;background:var(--panel);font:13px/1.2 var(--fhead);padding:4px 2px}
+.ctxlab{display:block;font:italic 13.5px var(--fbody);color:var(--ink2);margin:8px 0 3px}
+.result .top{display:flex;gap:12px;align-items:center;margin:4px 0 6px}
+.result .top .sbadge{width:70px;height:70px;flex:0 0 auto}
+.result .top img.rp{width:84px;height:70px;object-fit:contain;background:#e9dcc0;border:1px solid var(--ink2);border-radius:2px}
+.conf{display:inline-block;border-radius:3px;padding:0 7px;border:1.3px solid var(--pine);color:var(--pine);font:700 12px/1.6 var(--fbody)}
+.conf.low{border-color:var(--ochre);color:var(--ochre)}
+.tier{display:inline-block;border-radius:3px;padding:0 8px;border:1.4px solid var(--c,var(--pine));color:var(--c,var(--pine));font:700 12px/1.7 var(--fbody);letter-spacing:.05em;text-transform:uppercase;margin-left:4px}
+.tier.edible{--c:var(--pine)} .tier.caution{--c:var(--ochre)} .tier.toxic{--c:var(--deadly)} .tier.unknown{--c:var(--notm)}
+.dangerflag{border:2px solid var(--deadly);border-radius:3px;background:color-mix(in srgb,var(--deadly) 9%,var(--panel));padding:8px 10px;margin:8px 0}
+.dangerflag h4{color:var(--deadly);margin:0 0 4px;font-size:18px}
+.dangerflag ul{margin:2px 0 0;padding-left:18px}
+.calls{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.calls .cm{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:3px;background:var(--panel);padding:5px 8px;text-align:left;width:100%}
+.calls .cm .sbadge{width:40px;height:40px;flex:0 0 auto}
+.calls .cm .bar{flex:1;height:7px;border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.calls .cm .bar i{display:block;height:100%;background:var(--pine)}
+.calls .cm .pc{font:15px var(--fhead);min-width:38px;text-align:right}
+.spin{display:inline-block;width:14px;height:14px;border:2px solid var(--line);border-top-color:var(--rust);border-radius:50%;animation:sp .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.status{font:italic 14px var(--fbody);color:var(--ink2);margin:6px 0}
+.qm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.qm select{width:100%;min-width:0}
+
+/* ===== v0.4 Map ===== */
+#findmap{height:380px;border:1.5px solid var(--ink2);border-radius:3px;background:#dfe6d2;position:relative;z-index:1}
+.leaflet-tile-pane{filter:sepia(.3) saturate(.85) contrast(.96)}
+.leaflet-container{font-family:var(--fbody)}
+.leaflet-control-attribution{background:rgba(246,237,216,.85)!important;color:#4d3a26!important;font:10px var(--fbody)!important}
+.bp svg{overflow:visible;filter:drop-shadow(0 2px 2px rgba(20,12,6,.45))}
+.bp img{display:block;width:30px;height:30px;border-radius:50%;object-fit:contain;background:#f3e7c8}
+.mapfb{padding:14px;font:italic 14.5px var(--fbody);color:var(--ink2)}
+.mapbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.mapbar select,.mapbar input{flex:1 1 120px;min-width:0}
+.pininfo{font:italic 13.5px var(--fbody);color:var(--rust);margin:4px 0}
+.placing #findmap{outline:3px dashed var(--rust);outline-offset:2px}
+@media (min-width:900px){ #findmap{height:520px} }
 </style>
 </head>
 <body>
@@ -237,6 +301,9 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
 <symbol id="i-nest" viewBox="0 0 24 24"><path d="M3.5 12.5c1 5 4.5 7.5 8.5 7.5s7.5-2.5 8.5-7.5c-3 1.2-5.5 1.7-8.5 1.7s-5.5-.5-8.5-1.7z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><ellipse cx="9.5" cy="11" rx="2.3" ry="3" fill="none" stroke="currentColor" stroke-width="1.4"/><ellipse cx="14.5" cy="11" rx="2.3" ry="3" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
 <symbol id="i-feather" viewBox="0 0 24 24"><path d="M4 20c1-7 5-13 15-16-1 9-6 14-13 15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M4 20l9-9M9.5 14.5H14M12 12h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.5 8h3.2l1.6-2.5h7.4L17.3 8h3.2v11H3.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.8 1.8M16.7 16.7l1.8 1.8M5.5 18.5l1.8-1.8M16.7 7.3l1.8-1.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="M3.5 6l5.5-2.2 6 2.2 5.5-2.2v14l-5.5 2.2-6-2.2L3.5 20z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 3.8v14M15 6v14" stroke="currentColor" stroke-width="1.3"/></symbol>
 </defs></svg>
 <div id="app">
 <header>
@@ -258,7 +325,9 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
   <div class="hr"><button class="iconbtn" id="theme" aria-label="Switch light or dark journal"><svg><use href="#i-moon"/></svg></button><span class="lifecount" id="lifecount"></span></div>
 </header>
 <main>
-<section class="view" id="v-guide" aria-label="Field guide">
+<section class="view" id="v-guide" aria-label="Plant Dex">
+  <div class="seg" id="dexSeg" role="group" aria-label="Dex view"><button class="on" data-sub="guide" aria-pressed="true"><svg><use href="#i-leafbook"/></svg>Field Guide</button><button data-sub="cal" aria-pressed="false"><svg><use href="#i-calendar"/></svg>Foraging Calendar</button><button data-sub="prep" aria-pressed="false"><svg><use href="#i-checklist"/></svg>Prep-Ahead</button></div>
+  <div id="dexGuide">
   <div class="plate"><img src="img/florabanner.webp" alt="Watercolor of a basket of berries, fiddleheads, spruce tips and a jar of jam on a cedar table"><div class="cap"><b>Ketchikan Plant &amp; Berry Guide</b><span>22 Southeast Alaska wild plants &amp; berries · spring tips to fall rose hips</span></div></div>
   <input class="search" id="q" type="search" placeholder="Search plants, berries, habitat…" aria-label="Search plants">
   <div class="modes" id="modes" role="group" aria-label="Filter by"><span class="ml">Filter by</span><button class="mode on" data-mode="season" aria-pressed="true">Season</button><button class="mode" data-mode="now" aria-pressed="false">In season now</button><button class="mode" data-mode="habitat" aria-pressed="false">Habitat</button><button class="mode" data-mode="safety" aria-pressed="false">Safety</button></div>
@@ -267,9 +336,8 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
   <div class="grid" id="grid"></div>
   <div class="sec dz"><h4><svg><use href="#i-safety"/></svg>Foraging safety</h4><p>This guide is an aid, not a guarantee. Never eat a wild plant or berry unless it has been identified with certainty. Watch for poisonous lookalikes such as false hellebore and baneberry.</p></div>
   <p class="foot">Bars under each plant show its 12-month Ketchikan window (January → December). A ✓ stamp means it is in your foraging log.</p>
-</section>
-
-<section class="view" id="v-calendar" aria-label="Foraging calendar" hidden>
+  </div>
+  <div id="dexCal" aria-label="Foraging calendar" hidden>
   <div class="fam"><h2>Ketchikan Foraging Calendar</h2><span>tap a month</span></div>
   <div class="monthbar" id="monthbar"></div>
   <div class="jpage"><h2 id="calTitle"></h2><p class="note" id="calCount" style="text-align:center"></p><div class="chips" id="calNow" style="flex-wrap:wrap;justify-content:center"></div></div>
@@ -277,9 +345,8 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
     <div class="legend"><span><i style="background:var(--pine)"></i>Peak window</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Early / late</span><span><i></i>Out of season</span><span>⚠ caution</span></div>
   </div>
   <div class="sec"><h4><svg><use href="#i-season"/></svg>Season notes</h4><p>Spring brings fiddleheads, nettles, devil’s club shoots and then spruce and hemlock tips. Salmonberries start the summer berry run, followed by blueberries, huckleberries and nagoonberries. Fall is for highbush cranberries, bog cranberries and rose hips, which sweeten after frost.</p></div>
-</section>
-
-<section class="view" id="v-prep" aria-label="Prep-ahead checklists" hidden>
+  </div>
+  <div id="dexPrep" aria-label="Prep-ahead checklists" hidden>
   <div class="fam"><h2>Prep-Ahead Checklists</h2><span>before each window opens</span></div>
   <div class="chips" id="prepSeasons"></div>
   <div class="jpage">
@@ -292,49 +359,112 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
     <div class="brow"><button class="btn alt sm" id="prepReset">Reset this checklist</button></div>
     <p class="note" style="text-align:center">Checkmarks are saved on this device.</p>
   </div>
+  </div>
 </section>
 
-<section class="view" id="v-log" aria-label="Foraging log" hidden>
+<section class="view" id="v-identify" aria-label="Identify" hidden>
+  <div class="fam"><h2>Identify a Plant</h2><span>leaves · flowers · berries · stem</span></div>
+  <div class="jpage" id="idPhotoPane">
+    <h3 style="margin-top:0">Multi-feature Photo ID</h3>
+    <p class="note">Add a photo of the <b>leaf / foliage</b> (the main clue), then optionally the flowers, berries or fruit, and the stem, bark or whole plant.</p>
+    <div class="slots" id="slots"></div>
+    <div class="slotbtns" id="slotBtns"></div>
+    <input type="file" id="slotPick" accept="image/*" hidden>
+    <input type="file" id="slotCam" accept="image/*" capture="environment" hidden>
+    <span class="ctxlab">Where did you find it? (optional)</span>
+    <div class="chips" id="ctxHab" style="flex-wrap:wrap" role="group" aria-label="Ketchikan habitat"></div>
+    <span class="ctxlab">Season (optional)</span>
+    <div class="chips" id="ctxSeason" style="flex-wrap:wrap" role="group" aria-label="Season"></div>
+    <div class="brow"><button class="btn" id="idPhotoGo">Identify with Claude</button></div>
+    <p class="status" id="idStatus" role="status"></p>
+    <p class="note" id="idKeyNote" style="text-align:center"></p>
+    <div class="brow" style="justify-content:center"><button class="btn alt sm" id="idClear">Clear photos</button></div>
+  </div>
+  <div id="idResult"></div>
+  <div class="jpage" id="quickMatch">
+    <h3 style="margin-top:0"><svg style="width:18px;height:18px;vertical-align:-3px"><use href="#i-leaf"/></svg> Offline Feature Quick-Match</h3>
+    <p class="note">No cell service? Pick what you can see and FloraDex narrows the 22 plants right on your phone.</p>
+    <div class="qm">
+      <div><label class="f" for="qmLeaf">Leaf shape</label><select class="f" id="qmLeaf"></select></div>
+      <div><label class="f" for="qmBerry">Berry / flower color</label><select class="f" id="qmBerry"></select></div>
+      <div><label class="f" for="qmHab">Habitat</label><select class="f" id="qmHab"></select></div>
+    </div>
+    <p class="note" id="qmCount" style="text-align:center"></p>
+    <div class="calls" id="qmResults"></div>
+    <div class="brow" style="justify-content:center"><button class="btn alt sm" id="qmReset">Reset features</button></div>
+    <div class="sec dz"><h4><svg><use href="#i-safety"/></svg>Safety first</h4><p>Quick-Match is a helper, not a guarantee. Never eat a wild plant or berry unless it has been identified with certainty. Watch for baneberry, false hellebore, water hemlock and devil’s club spines.</p></div>
+  </div>
+</section>
+
+<section class="view" id="v-map" aria-label="Finds map and log" hidden>
+  <div class="fam"><h2>Ketchikan Finds Map</h2><span id="mapCount"></span></div>
+  <div id="mapWrap"><div id="findmap" aria-label="Map of your plant and berry finds around Ketchikan"></div></div>
+  <div class="mapbar"><select class="f" id="mapPlant" aria-label="Filter pins by species"></select><select class="f" id="mapTier" aria-label="Filter pins by safety tier"><option value="all">All safety tiers</option><option value="edible">Edible</option><option value="caution">Caution</option><option value="toxic">Toxic</option></select><select class="f" id="mapSeason" aria-label="Filter pins by season"><option value="all">All seasons</option><option value="spring">Spring</option><option value="summer">Summer</option><option value="fall">Fall</option><option value="winter">Winter</option></select><input class="search" id="mapQ" type="search" placeholder="Search finds…" aria-label="Search finds" style="margin:0"></div>
+  <p class="note">Tap a pin to see the find. Older foraging-log entries without GPS appear at their named Ketchikan spot.</p>
   <div class="jpage">
-    <h2>Foraging Log</h2>
     <div class="stats" id="stats"></div>
     <form id="logForm">
-      <h3>Log a harvest or sighting</h3>
+      <h3>Log a find</h3>
       <label class="f" for="f-plant">Plant or berry</label><select class="f" id="f-plant"></select>
-      <div class="two"><div><label class="f" for="f-date">Date</label><input class="f" id="f-date" type="date"></div><div><label class="f" for="f-amount">Amount</label><input class="f" id="f-amount" type="text" placeholder="e.g. 2 cups"></div></div>
+      <div class="two"><div><label class="f" for="f-date">Date</label><input class="f" id="f-date" type="date"></div><div><label class="f" for="f-time">Time</label><input class="f" id="f-time" type="time"></div></div>
+      <div class="two"><div><label class="f" for="f-amount">Amount</label><input class="f" id="f-amount" type="text" placeholder="e.g. 2 cups"></div><div><label class="f" for="f-habitat">Habitat</label><select class="f" id="f-habitat"></select></div></div>
       <label class="f" for="f-place">Ketchikan spot</label><select class="f" id="f-place"></select>
       <div id="otherWrap" hidden><label class="f" for="f-other">Other place</label><input class="f" id="f-other" type="text" placeholder="Where were you?"></div>
-      <label class="f" for="f-notes">Notes (ripeness, weather, what you made…)</label><textarea class="f" id="f-notes" placeholder="e.g. First ripe salmonberries of the year"></textarea>
-      <div class="brow"><button class="btn" type="submit">Save entry</button></div>
+      <label class="f">Location on map</label>
+      <div class="brow" style="margin-top:2px"><button class="btn alt sm" type="button" id="useLoc">◎ Use my location</button><button class="btn alt sm" type="button" id="dropPin">📌 Drop a pin on the map</button><button class="btn alt sm" type="button" id="clearPin">Clear pin</button></div>
+      <p class="pininfo" id="pinInfo"></p>
+      <label class="f" for="thumbPick">Photo (optional)</label>
+      <div class="brow" style="margin-top:2px"><button class="btn alt sm" type="button" id="thumbBtn">Add a photo</button><img id="thumbPrev" alt="Find photo preview" hidden style="width:84px;height:64px;object-fit:contain;background:#e9dcc0;border:1px solid var(--ink2);border-radius:2px"></div>
+      <input type="file" id="thumbPick" accept="image/*" hidden>
+      <label class="f" for="f-notes">Notes (e.g. “patch ripening fast”, “harvested 2 cups”)</label><textarea class="f" id="f-notes" placeholder="e.g. First ripe salmonberries of the year"></textarea>
+      <div class="brow"><button class="btn" type="submit">Save find</button></div>
     </form>
   </div>
   <div class="jpage">
-    <h3 style="margin-top:0">Entries</h3>
+    <h3 style="margin-top:0">Finds</h3>
     <div id="entries"></div>
-    <div class="brow"><button class="btn alt sm" id="exportBtn">Export log</button><button class="btn alt sm" id="importBtn">Import log</button></div>
-    <input type="file" id="importFile" accept="application/json,.json" hidden>
+    <p class="note" style="text-align:center">Backups (export / import) are in Settings.</p>
     <p class="note" style="text-align:center">Saved only on this device (offline). Export a backup before clearing browser data.</p>
   </div>
 </section>
 
-<section class="view" id="v-about" aria-label="About" hidden>
+<section class="view" id="v-settings" aria-label="Settings" hidden>
+  <div class="jpage">
+    <h2>Settings</h2>
+    <div class="sec"><h4><svg><use href="#i-camera"/></svg>Claude Identify · Anthropic API key</h4>
+      <p class="note">Use the same Anthropic key as ShroomDex. It is saved only in this browser on this device, sent only to Anthropic when you identify, and never included in backups.</p>
+      <label class="f" for="keyIn">Anthropic API key</label><input class="f" id="keyIn" type="password" autocomplete="off" placeholder="sk-ant-…">
+      <label class="f" for="modelSel">Model</label><select class="f" id="modelSel"></select>
+      <div class="brow"><button class="btn" id="keySave">Save &amp; test key</button><button class="btn alt" id="keyTest">Test saved key</button><button class="btn alt" id="keyRemove">Remove key</button></div>
+      <p class="status" id="keyStatus" role="status"></p>
+    </div>
+    <div class="sec"><h4><svg><use href="#i-journal"/></svg>Backup · export / import</h4>
+      <p class="note">Finds, map pins, photos, foraging-log entries and prep checklists are saved on this device. Export a backup to keep them safe or move them to another device.</p>
+      <div class="brow"><button class="btn alt sm" id="backupExport">Export backup (JSON)</button><button class="btn alt sm" id="backupImport">Import backup</button><button class="btn alt sm" id="exportBtn">Export finds log only</button></div>
+      <input type="file" id="backupFile" accept="application/json,.json" hidden>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+    <div class="sec"><h4><svg><use href="#i-moon"/></svg>Appearance</h4><div class="brow"><button class="btn alt sm" id="themeSet">Switch light / dark journal</button></div></div>
+  </div>
+<div id="aboutBlock" aria-label="About">
   <div class="jpage">
     <h2>About <span data-app-name>FloraDex</span></h2>
     <p><b data-app-name>FloraDex</b> is a <b>placeholder working title</b> for Elizabeth’s Southeast Alaska Wild Plant &amp; Berry Foraging field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the bird watching &amp; migration guide.</p>
-    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.3)</h4><ul><li>22 Ketchikan wild plants and berries with photos, painted botanical badges, identification and harvest notes</li><li>Lookalike safety badges on cards and entries</li><li>Season, “In season now”, habitat and safety filters and a month-by-month foraging window calendar</li><li>Lookalike safety box on every entry</li><li>Strawberry Hills kitchen tie-ins, prep-ahead checklists and an offline foraging log</li></ul></div>
-    <div class="sec"><h4><svg><use href="#i-fiddle"/></svg>Coming later</h4><ul><li>Camera photo ID helper</li><li>Season reminders before each foraging window opens</li><li>Links from the book’s seasonal Field Notes and recipe pages via QR codes</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.4)</h4><ul><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex and BirdDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-fiddle"/></svg>Coming later</h4><ul><li>Email login to sync finds across your devices</li><li>Season reminders before each foraging window opens</li><li>Links from the book’s seasonal Field Notes and recipe pages via QR codes</li></ul></div>
     <div class="sec dz"><h4><svg><use href="#i-safety"/></svg>Safety note</h4><p>Field notes and apps are aids, not guarantees. Never eat a wild mushroom, plant, or berry unless it has been identified with certainty. Harvest respectfully and only where permitted.</p></div>
     <p class="note">Windows are typical for the Ketchikan area and shift with weather from year to year.</p>
     <details class="cr"><summary>Photo credits (Wikimedia Commons)</summary><ul id="credits"></ul><li>Spruce tips, banner &amp; logo: original Strawberry Hills artwork.</li></details>
   </div>
+</div>
 </section>
+
 </main>
 <nav class="tabs" aria-label="Main">
-  <button class="tab" data-view="guide" aria-pressed="true"><svg><use href="#i-leafbook"/></svg><span>Guide</span></button>
-  <button class="tab" data-view="calendar" aria-pressed="false"><svg><use href="#i-calendar"/></svg><span>Calendar</span></button>
-  <button class="tab" data-view="prep" aria-pressed="false"><svg><use href="#i-checklist"/></svg><span>Prep</span></button>
-  <button class="tab" data-view="log" aria-pressed="false"><svg><use href="#i-basket"/></svg><span>Log</span></button>
-  <button class="tab" data-view="about" aria-pressed="false"><svg><use href="#i-berry"/></svg><span>About</span></button>
+  <button class="tab" data-view="guide" aria-pressed="true"><svg><use href="#i-leafbook"/></svg><span>Dex</span></button>
+  <button class="tab" data-view="identify" aria-pressed="false"><svg><use href="#i-camera"/></svg><span>Identify</span></button>
+  <button class="tab" data-view="map" aria-pressed="false"><svg><use href="#i-map"/></svg><span>Map</span></button>
+  <button class="tab" data-view="settings" aria-pressed="false"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
 </nav>
 </div>
 <div class="ov" id="ovl" hidden></div>
@@ -343,7 +473,7 @@ details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 /* ===== APP NAME (placeholder working title) =====
    Elizabeth has not chosen the final name yet. To rename the app everywhere,
    change "name" below (and set workingTitle to false once the name is final). */
-const APP_CONFIG = { name: "FloraDex", workingTitle: true, subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.3", storageKey: "floradex" };
+const APP_CONFIG = { name: "FloraDex", workingTitle: true, subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.4", storageKey: "floradex" };
 const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "cloud": "Denis Barthel, CC BY-SA 3.0, via Wikimedia Commons", "goose": "Cwmhiraeth, CC BY-SA 3.0, via Wikimedia Commons", "yarrow": "Thayne Tuason, CC BY-SA 4.0, via Wikimedia Commons", "dock": "Matt Lavin, CC BY-SA 2.0, via Wikimedia Commons", "bunch": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "thimble": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"};
 
 const PLANTS = [
@@ -673,7 +803,7 @@ function openPlant(id){
    '<div class="sec kitchen"><h4>'+icon("kitchen")+'Prep-ahead & Strawberry Hills kitchen pairings</h4><p>'+esc(p.kitchen)+'</p>'+(p.pair?'<p class="pair"><b>Kitchen pairing:</b> '+esc(p.pair)+'</p>':'')+'<p class="pair"><b>Prep ahead:</b> '+esc(p.prep)+'</p></div>'+
    (logs.length?'<div class="sec"><h4>'+icon("journal")+'Your foraging log ('+logs.length+')</h4>'+logs.map(e=>'<p>• '+fmtDate(e.date)+' · '+esc(e.place)+(e.amount?' · '+esc(e.amount):'')+'</p>').join("")+'</div>':'')+
    '<div class="brow"><button class="btn" id="logThis">Log a harvest</button><button class="btn alt" id="closeThis">Close</button></div>');
-  $("#logThis").onclick=()=>{ closeSheet(); showView("log"); $("#f-plant").value=id; $("#f-plant").focus(); };
+  $("#logThis").onclick=()=>{ closeSheet(); showView("map"); $("#f-plant").value=id; $("#f-date").value=today(); $("#logForm").scrollIntoView({behavior:"smooth", block:"start"}); };
   $("#closeThis").onclick=closeSheet;
 }
 function renderCalendar(){
@@ -709,45 +839,392 @@ function renderPrep(){
   const gear = {spring:"fiddle basket · small scissors · gloves · canning jars", summer:"berry buckets · freezer bags · bug spray · rain jacket", fall:"jelly strainer · thick gloves · pruners · drying rack", winter:"seed packets · jar labels · backup drive · boot waterproofing"};
   $("#prepGear").textContent = gear[prepSeason];
 }
+
+/* ===================== FloraDex v0.4: Identify (multi-feature plant photo ID + offline quick-match) ===================== */
+const KEY_STORE = APP_CONFIG.storageKey + "-anthropic-key";
+const MODEL_STORE = APP_CONFIG.storageKey + "-model";
+const MODELS = [["claude-sonnet-5-5","Claude Sonnet 5.5 (recommended, same as ShroomDex)"],["claude-opus-5-5","Claude Opus 5.5 (most careful)"],["claude-haiku-4-5","Claude Haiku 4.5 (fastest, cheapest)"]];
+const getKey = ()=>{ try{ return (localStorage.getItem(KEY_STORE)||"").trim(); }catch(e){ return ""; } };
+const getModel = ()=>{ try{ return localStorage.getItem(MODEL_STORE) || MODELS[0][0]; }catch(e){ return MODELS[0][0]; } };
+
+function loadImageEl(src){ return new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=()=>rej(new Error("Could not read that image.")); im.src=src; }); }
+function fileToDataURL(f){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(new Error("Could not read that file.")); r.readAsDataURL(f); }); }
+async function shrinkImage(src, max=1024, q=0.84){
+  const im = await loadImageEl(src);
+  const s = Math.min(1, max/Math.max(im.naturalWidth, im.naturalHeight));
+  const c = document.createElement("canvas"); c.width=Math.max(1,Math.round(im.naturalWidth*s)); c.height=Math.max(1,Math.round(im.naturalHeight*s));
+  const g = c.getContext("2d"); g.fillStyle="#fff"; g.fillRect(0,0,c.width,c.height); g.drawImage(im,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg", q);
+}
+async function makeThumb(src, max=360){ return shrinkImage(src, max, 0.72); }
+
+const SLOTS = [
+ {l:"Leaf / Foliage", ic:"leaf", req:true},
+ {l:"Flower / Berry / Fruit", ic:"berry", req:false},
+ {l:"Stem / Bark / Whole Plant", ic:"fiddle", req:false}
+];
+const CTX_HAB = [["forest","Rainforest understory"],["muskeg","Muskeg / bog"],["shore","Shoreline"],["meadow","Clearing / roadside"],["stream","Streams / wet woods"]];
+const CTX_SEASON = [["spring","Spring"],["summer","Summer"],["fall","Fall"],["winter","Winter"]];
+const ID = { photos:[null,null,null], hab:"", season:"", result:null, busy:false };
+
+function renderSlots(){
+  $("#slots").innerHTML = SLOTS.map((s,i)=>'<div class="slot" data-i="'+i+'" role="button" tabindex="0" aria-label="Add photo: '+s.l+'">'+(ID.photos[i]?'<img src="'+ID.photos[i]+'" alt="'+esc(s.l)+' photo"><button class="x" data-i="'+i+'" aria-label="Remove photo">×</button>':'<svg aria-hidden="true"><use href="#i-'+s.ic+'"/></svg><span>'+esc(s.l)+'</span><span class="req">'+(s.req?"Main photo":"Optional")+'</span>')+'</div>').join("");
+  $("#slotBtns").innerHTML = SLOTS.map((s,i)=>'<button type="button" data-i="'+i+'" aria-label="Take or choose photo: '+esc(s.l)+'">📷 '+(i===0?"Leaf":i===1?"Flower/berry":"Stem/plant")+'</button>').join("");
+  const openSlot = i => { $("#slotPick").dataset.slot=i; $("#slotPick").click(); };
+  $$("#slots .slot").forEach(s=>{ const pick=()=>{ if(ID.photos[+s.dataset.i]) return; openSlot(+s.dataset.i); };
+    s.onclick=e=>{ if(e.target.classList.contains("x")) return; pick(); }; s.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } }; });
+  $$("#slotBtns button").forEach(b=>b.onclick=()=>{ $("#slotCam").dataset.slot=b.dataset.i; $("#slotCam").click(); });
+  $$("#slots .x").forEach(x=>x.onclick=e=>{ e.stopPropagation(); ID.photos[+x.dataset.i]=null; renderSlots(); });
+  updateIdButtons();
+}
+function renderCtx(){
+  const mk = (arr, cur, attr) => arr.map(([id,l])=>'<button type="button" class="chp'+(cur===id?" on":"")+'" data-'+attr+'="'+id+'" aria-pressed="'+(cur===id)+'">'+esc(l)+'</button>').join("");
+  $("#ctxHab").innerHTML = mk(CTX_HAB, ID.hab, "h");
+  $("#ctxSeason").innerHTML = mk(CTX_SEASON, ID.season || SEASON_OF(CUR), "s");
+  $$("#ctxHab .chp").forEach(b=>b.onclick=()=>{ ID.hab = ID.hab===b.dataset.h ? "" : b.dataset.h; renderCtx(); });
+  $$("#ctxSeason .chp").forEach(b=>b.onclick=()=>{ ID.season = b.dataset.s; renderCtx(); });
+}
+function updateIdButtons(){
+  const hasKey = !!getKey();
+  $("#idPhotoGo").disabled = !ID.photos.some(Boolean) || ID.busy;
+  $("#idKeyNote").textContent = hasKey ? "Claude ("+(MODELS.find(m=>m[0]===getModel())||MODELS[0])[0]+") is ready. Your key stays only on this device." : "No Anthropic key saved yet. Add your Anthropic key in Settings to identify photos; the offline Quick-Match below still works.";
+}
+function setStatus(msg, spin){ const s=$("#idStatus"); s.innerHTML = msg ? ((spin?'<span class="spin"></span>':"")+esc(msg)) : ""; }
+
+async function setSlotPhoto(file, slot){
+  if(!file) return;
+  if(!(/^image\//.test(file.type) || /\.(jpe?g|png|heic|webp)$/i.test(file.name))){ toast("Please choose a photo."); return; }
+  let idx = slot!=null && !isNaN(slot) ? slot : ID.photos.findIndex(p=>!p);
+  if(idx<0) idx=0;
+  try{ ID.photos[idx] = await shrinkImage(await fileToDataURL(file)); }catch(e){ toast(e.message); }
+  renderSlots();
+}
+
+/* ---- Claude ---- */
+function plantCatalog(){
+  return PLANTS.map(p=>p.id+": "+p.n+" ("+p.s+"); edibility: "+useOf(p)+"; lookalike risk: "+p.safe+((p.warn&&p.warn.length)?" (watch: "+p.warn.join(", ")+")":"")+"; leaves/ID: "+p.fid+" Habitat: "+p.hab+" Lookalikes: "+p.look+" Months (Jan-Dec, 0-3): "+p.m.join("")).join("\n");
+}
+function parseJSON(txt){ const a=txt.indexOf("{"), b=txt.lastIndexOf("}"); if(a<0||b<a) return null; try{ return JSON.parse(txt.slice(a,b+1)); }catch(e){ return null; } }
+async function askClaude(images, prompt){
+  const key=getKey();
+  if(!key) throw new Error("Add your Anthropic API key in Settings first.");
+  if(!navigator.onLine) throw new Error("You are offline. The offline Feature Quick-Match below still works.");
+  const content = images.map(im=>{ const [head,data]=im.split(","); const mt=(head.match(/data:([^;]+)/)||[])[1]||"image/jpeg"; return {type:"image", source:{type:"base64", media_type:mt, data}}; });
+  content.push({type:"text", text:prompt});
+  const ctl=new AbortController(), tm=setTimeout(()=>ctl.abort(), 60000);
+  let r;
+  try{
+    r = await fetch("https://api.anthropic.com/v1/messages",{method:"POST", signal:ctl.signal,
+      headers:{"content-type":"application/json","x-api-key":key,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:getModel(), max_tokens:1400, messages:[{role:"user", content}]})});
+  }catch(e){ clearTimeout(tm); throw new Error(e.name==="AbortError" ? "Claude took too long to answer. Try again." : "Could not reach Claude ("+(e.message||e)+")."); }
+  clearTimeout(tm);
+  const j = await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error("Claude error: "+((j.error&&j.error.message)||("HTTP "+r.status)));
+  const txt=(j.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("");
+  const o=parseJSON(txt); if(!o) throw new Error("Claude's answer could not be read. Try again.");
+  return o;
+}
+function idPrompt(){
+  const labels = SLOTS.map(s=>s.l);
+  const order = ID.photos.map((p,i)=>p?labels[i]:null).filter(Boolean);
+  const hab = (CTX_HAB.find(h=>h[0]===ID.hab)||[])[1] || "not given";
+  const season = ID.season || SEASON_OF(CUR);
+  let p = "You are a careful botanist helping a forager in Ketchikan, Southeast Alaska identify a wild plant or berry from photos. SAFETY FIRST: several edible plants here have poisonous lookalikes. Current month: "+MONTHS[CUR]+". Season: "+season+". Habitat: "+hab+".\n";
+  p += "The attached image(s) are, in order: "+order.join("; ")+".\n";
+  p += "Plants in this guide (id: details):\n"+plantCatalog()+"\n";
+  p += "Dangerous Southeast Alaska lookalikes to check for and flag prominently whenever they are possible: Baneberry (Actaea rubra; glossy red or white berries with a dark dot, on thick stalks), False Hellebore (Veratrum viride; pleated fan-like leaves with strong parallel ribs; young shoots resemble fiddleheads), Devil's Club (Oplopanax horridus; spines; shoots are edible only when peeled carefully), Water Hemlock (Cicuta douglasii; deadly, grows in wet ground, can be confused with yarrow or other umbels), Poison Hemlock, Seaside Arrowgrass (looks like goosetongue), Bog Laurel/Bog Rosemary, and Pacific Yew (needles/red arils; toxic).\n";
+  p += "If the plant is clearly none of the guide's 22, still give the closest, set status \"not_in_list\" and name it in name/note.\n";
+  p += 'Reply with JSON only: {"status":"ok"|"not_in_list"|"unclear","matches":[{"id":"...","name":"common name if not in list","pct":0-100,"why":"short reasons from the visible features"}],"tier":"edible"|"caution"|"toxic","danger_flags":["each dangerous lookalike or hazard that cannot be ruled out, with how to tell it apart"],"features":["key matching features seen"],"lookalikes":"short lookalike notes","note":"short overall note"} with 1 to 3 matches, best first. Use tier "toxic" if the top match is poisonous or a deadly lookalike cannot be ruled out; "caution" if care is needed.';
+  return p;
+}
+const tierOf = p => { const u=useOf(p); return u==="toxic" ? "toxic" : (u==="caution" || p.safe==="danger" || p.safe==="caution") ? "caution" : "edible"; };
+async function runIdentify(){
+  if(ID.busy) return;
+  ID.busy=true; updateIdButtons(); $("#idResult").innerHTML="";
+  setStatus("Asking Claude to identify your plant…", true);
+  try{
+    const imgs = ID.photos.filter(Boolean);
+    const o = await askClaude(imgs, idPrompt());
+    const seen=new Set();
+    const ms=(Array.isArray(o.matches)?o.matches:[]).map(m=>{ let v=parseFloat(m&&m.pct); if(v>0&&v<=1) v*=100; return {id:String(m&&m.id||"").trim().toLowerCase(), name:String(m&&m.name||""), pct:isFinite(v)?Math.max(0,Math.min(100,Math.round(v))):null, why:String(m&&m.why||"")}; }).filter(m=>PLANTS.some(p=>p.id===m.id)&&!seen.has(m.id)&&seen.add(m.id)).slice(0,3);
+    const tier = ["edible","caution","toxic"].includes(String(o.tier||"").toLowerCase()) ? String(o.tier).toLowerCase() : "";
+    ID.result = {status:o.status||"ok", matches:ms, tier, flags:(Array.isArray(o.danger_flags)?o.danger_flags:[]).map(String).filter(Boolean), features:(Array.isArray(o.features)?o.features:[]).map(String).filter(Boolean), look:String(o.lookalikes||""), note:String(o.note||""), name:String(o.name||"")};
+    renderResult();
+    setStatus("");
+  }catch(e){ setStatus(e.message); }
+  ID.busy=false; updateIdButtons();
+}
+function renderResult(){
+  const r=ID.result, el=$("#idResult"); if(!r){ el.innerHTML=""; return; }
+  const thumb = ID.photos.find(Boolean) || null;
+  if(!r.matches.length){ el.innerHTML='<div class="jpage result"><h3>No clear match</h3>'+(r.flags.length?'<div class="dangerflag"><h4>⚠ Safety warning</h4><ul>'+r.flags.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul></div>':'')+'<p>'+esc(r.note||"Try a closer, sharper photo of the leaves, and add the berries or flowers.")+'</p></div>'; return; }
+  const top=r.matches[0], p=PLANTS.find(x=>x.id===top.id);
+  const base = tierOf(p);
+  const tier = r.tier==="toxic" ? "toxic" : (base==="toxic" ? "toxic" : (r.tier==="caution" || base==="caution" || r.flags.length) ? "caution" : "edible");
+  const tierLabel = {edible:"Edible when identified", caution:"Caution", toxic:"Toxic — do not eat"}[tier];
+  const flags = r.flags.length ? r.flags : ((p.warn&&p.warn.length) ? p.warn.map(w=>"Watch for: "+w) : []);
+  el.innerHTML = '<div class="jpage result"><h3>Identification result</h3>'
+   + (r.status==="not_in_list"?'<p class="status">This may be a plant that is not in the FloraDex list yet. Closest match:</p>':r.status==="unclear"?'<p class="status">The photos were hard to judge. Closest match:</p>':'')
+   + '<div class="top">'+plantBadge(p.id)+(thumb?'<img class="rp" src="'+thumb+'" alt="Your plant photo">':'')+'<div><h2 style="font-size:24px">'+esc(p.n)+'</h2><div class="sci" style="font-style:italic">'+esc(p.s)+'</div>'+(top.pct!=null?'<span class="conf'+(top.pct<50?' low':'')+'">'+top.pct+'% confidence</span>':'')+'<span class="tier '+tier+'">'+tierLabel+'</span></div></div>'
+   + '<div class="safeline">'+safetyBadges(p,true)+'</div>'
+   + ((tier!=="edible" || flags.length) ? '<div class="dangerflag"><h4>⚠ '+(tier==="toxic"?"Danger — do not eat":"Check for dangerous lookalikes")+'</h4>'+(flags.length?'<ul>'+flags.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul>':'<p style="margin:0">'+esc(p.look)+'</p>')+'</div>' : '')
+   + (top.why?'<p>'+esc(top.why)+'</p>':'')
+   + (r.features.length?'<div class="sec"><h4>'+icon("eye")+'Key matching features</h4><ul>'+r.features.map(f=>'<li>'+esc(f)+'</li>').join("")+'</ul></div>':'')
+   + (r.look?'<div class="sec"><h4>'+icon("safety")+'Lookalike warnings</h4><p>'+esc(r.look)+'</p></div>':'')
+   + (r.note?'<p>'+esc(r.note)+'</p>':'')
+   + (r.matches.length>1?'<div class="sec alt"><h4>Other possibilities</h4><div class="calls">'+r.matches.slice(1).map(m=>{ const x=PLANTS.find(y=>y.id===m.id); return '<button class="cm" data-id="'+m.id+'">'+plantBadge(m.id)+'<span style="flex:1"><b>'+esc(x.n)+'</b> <span class="tier '+tierOf(x)+'">'+tierOf(x)+'</span>'+(m.why?'<br><small>'+esc(m.why)+'</small>':'')+'</span>'+(m.pct!=null?'<span class="pc">'+m.pct+'%</span>':'')+'</button>'; }).join("")+'</div></div>':'')
+   + '<div class="brow"><button class="btn" id="saveFind">📍 Save to Finds Map</button><button class="btn alt" id="openTop">Open in Dex</button></div>'
+   + '<p class="note">AI suggestions can be wrong. Never eat a wild plant or berry unless it has been identified with certainty — compare with the Dex entry first.</p></div>';
+  $("#saveFind").onclick=()=>startFindFromIdentify(top.id, thumb);
+  $("#openTop").onclick=()=>openPlant(top.id);
+  $$("#idResult .cm").forEach(x=>x.onclick=()=>openPlant(x.dataset.id));
+  el.scrollIntoView({behavior:"smooth", block:"start"});
+}
+function initIdentify(){
+  $("#slotPick").onchange=e=>{ const s=e.target.dataset.slot; setSlotPhoto(e.target.files[0], s===""||s==null?null:+s); e.target.value=""; };
+  $("#slotCam").onchange=e=>{ const s=e.target.dataset.slot; setSlotPhoto(e.target.files[0], s===""||s==null?null:+s); e.target.value=""; };
+  $("#idPhotoGo").onclick=runIdentify;
+  $("#idClear").onclick=()=>{ ID.photos=[null,null,null]; ID.result=null; $("#idResult").innerHTML=""; renderSlots(); setStatus(""); };
+  renderSlots(); renderCtx(); initQuickMatch();
+}
+
+/* ---- Offline Feature Quick-Match ---- */
+const QM = {
+ leaf:{ fiddle:["fern"], spruce:["needles"], hemlock:["needles"], salmonberry:["compound"], nagoon:["compound"], blueberry:["oval"], huckle:["oval"], bunch:["oval","whorl"], bogcran:["oval","tiny"], rose:["compound","toothed"], hbcran:["lobed","toothed"], devilsclub:["lobed","huge"], thimble:["lobed","huge"], nettle:["toothed"], labtea:["oval"], skunk:["huge"], cloud:["lobed"], goose:["narrow"], seabean:["narrow","none"], fireweed:["narrow"], dock:["narrow","huge"], yarrow:["fern","feathery"] },
+ berry:{ salmonberry:["orange","red","pinkflower"], blueberry:["blue"], huckle:["red"], bogcran:["red"], hbcran:["red","orange","whiteflower"], nagoon:["red","pinkflower"], rose:["red","orange","pinkflower"], cloud:["orange","red","whiteflower"], bunch:["red","whiteflower"], thimble:["red","whiteflower"], devilsclub:["red"], fireweed:["pinkflower"], labtea:["whiteflower"], skunk:["yellow"], fiddle:["none"], spruce:["none"], hemlock:["none"], nettle:["none"], goose:["none"], seabean:["none"], dock:["none"], yarrow:["whiteflower"] }
+};
+const QM_LEAF = [["","Any leaf"],["needles","Needles (conifer)"],["fern","Coiled / fern-like"],["feathery","Feathery, finely divided"],["compound","Compound (3+ leaflets)"],["lobed","Lobed / maple-like"],["toothed","Toothed edges"],["oval","Oval, smooth edges"],["narrow","Narrow / grass-like / fleshy"],["whorl","Whorl of leaves"],["huge","Very large leaves"],["none","No true leaves (jointed stems)"]];
+const QM_BERRY = [["","Any"],["red","Red berries"],["orange","Orange / amber berries"],["blue","Blue / purple berries"],["pinkflower","Pink / magenta flowers"],["whiteflower","White flowers"],["yellow","Yellow flower hood"],["none","No berries or showy flowers"]];
+function initQuickMatch(){
+  $("#qmLeaf").innerHTML = QM_LEAF.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join("");
+  $("#qmBerry").innerHTML = QM_BERRY.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join("");
+  $("#qmHab").innerHTML = '<option value="">Any habitat</option>'+HABITATS.filter(h=>h.id!=="all").map(h=>'<option value="'+h.id+'">'+esc(h.label)+'</option>').join("");
+  ["qmLeaf","qmBerry","qmHab"].forEach(id=>$("#"+id).onchange=renderQuickMatch);
+  $("#qmReset").onclick=()=>{ ["qmLeaf","qmBerry","qmHab"].forEach(id=>$("#"+id).value=""); renderQuickMatch(); };
+  renderQuickMatch();
+}
+function renderQuickMatch(){
+  const lf=$("#qmLeaf").value, bf=$("#qmBerry").value, hf=$("#qmHab").value;
+  const picked = [lf,bf,hf].filter(Boolean).length;
+  const scored = PLANTS.map(p=>{
+    let s=0, hit=0;
+    if(lf){ if((QM.leaf[p.id]||[]).includes(lf)){ s+=2; hit++; } }
+    if(bf){ if((QM.berry[p.id]||[]).includes(bf)){ s+=2; hit++; } }
+    if(hf){ if(p.hg===hf){ s+=1; hit++; } }
+    return {p, s, hit};
+  }).filter(x=>!picked || x.hit>0).sort((a,b)=>b.s-a.s || a.p.n.localeCompare(b.p.n));
+  $("#qmCount").textContent = picked ? scored.length+" possible match"+(scored.length===1?"":"es")+" · best first" : "All "+PLANTS.length+" plants — pick features to narrow";
+  $("#qmResults").innerHTML = scored.slice(0, picked?8:22).map(x=>{ const t=tierOf(x.p); return '<button class="cm" data-id="'+x.p.id+'">'+plantBadge(x.p.id)+'<span style="flex:1"><b>'+esc(x.p.n)+'</b> <span class="tier '+t+'">'+t+'</span>'+(x.p.warn&&x.p.warn.length?'<br><small>⚠ '+esc(x.p.warn.join(", "))+'</small>':'')+'</span>'+(picked?'<span class="pc">'+x.hit+'/'+picked+'</span>':'')+'</button>'; }).join("") || '<p class="empty">No plant matches all of those features. Try fewer filters.</p>';
+  $$("#qmResults .cm").forEach(b=>b.onclick=()=>openPlant(b.dataset.id));
+}
+
+
+/* ===================== FloraDex v0.4: Ketchikan Finds Map & Log ===================== */
+const KETCHIKAN = [55.3422, -131.6461];
+const SPOT_LL = {
+ "Stream edges":[55.3560,-131.6700], "Rocky shorelines":[55.3260,-131.5240], "Wet meadows":[55.4125,-131.6970], "Forest edges":[55.3880,-131.7370],
+ "Rainforest trails":[55.3495,-131.6330], "Ward Lake trails":[55.4125,-131.6970], "Muskegs & bogs":[55.4130,-131.6900], "Shoreline spruce":[55.3460,-131.6600],
+ "Salt marshes & beaches":[55.4040,-131.7280], "Roadsides & clearings":[55.3422,-131.6461], "Home yard":[55.3422,-131.6461]
+};
+const FHAB_LABEL = {forest:"Rainforest understory", muskeg:"Muskeg / bog", shore:"Shoreline", meadow:"Clearing / roadside", stream:"Streams / wet woods"};
+let MAP=null, MARKERS=null, PENDING=null, PLACING=false, mapFilter={plant:"all", tier:"all", season:"all", q:""}, leafletPromise=null;
+const FIND = { pendingThumb:null };
+function loadLeaflet(){
+  if(window.L) return Promise.resolve(true);
+  if(leafletPromise) return leafletPromise;
+  leafletPromise = new Promise(res=>{
+    const css=document.createElement("link"); css.rel="stylesheet"; css.href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"; document.head.appendChild(css);
+    const s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js";
+    const to=setTimeout(()=>res(!!window.L), 12000);
+    s.onload=()=>{ clearTimeout(to); res(!!window.L); }; s.onerror=()=>{ clearTimeout(to); res(false); };
+    document.head.appendChild(s);
+  });
+  return leafletPromise;
+}
+const entryLL = e => (typeof e.lat==="number" && typeof e.lng==="number") ? [e.lat,e.lng] : (SPOT_LL[e.place]||null);
+function entrySeason(e){ const m = e.date ? (+e.date.split("-")[1])-1 : CUR; return SEASON_OF(m); }
+function filteredLog(){
+  const q=mapFilter.q.trim().toLowerCase();
+  return getLog().filter(e=>{
+    const p=PLANTS.find(x=>x.id===e.plant);
+    if(mapFilter.plant!=="all" && e.plant!==mapFilter.plant) return false;
+    if(mapFilter.tier!=="all" && (!p || tierOf(p)!==mapFilter.tier)) return false;
+    if(mapFilter.season!=="all" && entrySeason(e)!==mapFilter.season) return false;
+    if(q && !((p?p.n+" "+p.s:e.plant)+" "+(e.place||"")+" "+(e.notes||"")+" "+(e.amount||"")+" "+(FHAB_LABEL[e.habitat]||e.habitat||"")).toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function pinIcon(e){
+  const inner = e.thumb ? '<img src="'+e.thumb+'" alt="">' : plantBadge(PLANTS.some(p=>p.id===e.plant)?e.plant:"blueberry");
+  return L.divIcon({className:"bp", html:'<div style="width:36px;height:42px;position:relative"><div style="width:36px;height:36px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#f6edd8;border:2px solid #3b2a1a;overflow:hidden;display:grid;place-items:center"><div style="transform:rotate(45deg);width:30px;height:30px;display:grid;place-items:center">'+inner+'</div></div></div>', iconSize:[36,42], iconAnchor:[18,40], popupAnchor:[0,-38]});
+}
+function popupHTML(e){
+  const p=PLANTS.find(x=>x.id===e.plant);
+  return '<div style="min-width:170px;max-width:230px;font-family:Georgia,serif">'+(e.thumb?'<img src="'+e.thumb+'" alt="" style="display:block;width:100%;max-height:130px;object-fit:contain;background:#efe0bd;margin-bottom:4px">':'')
+   +'<b style="font-size:16px">'+esc(p?p.n:e.plant)+'</b>'+(p?' <small style="text-transform:uppercase;font-weight:700">· '+tierOf(p)+'</small>':'')+'<br><small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+'</small><br><small>📍 '+esc(e.place||"Ketchikan area")+(SPOT_LL[e.place]&&e.lat==null?' (approx. spot)':'')+'</small>'
+   +(e.habitat?'<br><small>Habitat: '+esc(FHAB_LABEL[e.habitat]||e.habitat)+'</small>':'')+(e.amount?'<br><small>Amount: '+esc(e.amount)+'</small>':'')
+   +(e.notes?'<div style="margin-top:3px;font-style:italic">'+esc(e.notes)+'</div>':'')
+   +'<div style="margin-top:5px">'+(p?'<button class="btn alt sm popOpen" data-id="'+esc(e.plant)+'" style="padding:2px 8px">Open in Dex</button> ':'')+'<button class="btn alt sm popDel" data-id="'+esc(e.id)+'" style="padding:2px 8px">Delete</button></div></div>';
+}
+async function initMap(){
+  const ok = await loadLeaflet();
+  const el=$("#findmap");
+  if(!ok){ el.innerHTML='<div class="mapfb">The interactive map could not load (offline or map service unavailable). Your finds are still listed and saved below, and GPS locations are kept.</div>'; return; }
+  if(MAP){ setTimeout(()=>MAP.invalidateSize(), 50); return; }
+  MAP = L.map(el, {scrollWheelZoom:false}).setView(KETCHIKAN, 11);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAP);
+  MARKERS = L.layerGroup().addTo(MAP);
+  MAP.on("click", ev=>{ if(!PLACING) return; setPending(ev.latlng.lat, ev.latlng.lng, "Dropped pin"); stopPlacing(); });
+  el.addEventListener("click", ev=>{ const t=ev.target.closest(".popOpen,.popDel"); if(!t) return; if(t.classList.contains("popOpen")) openPlant(t.dataset.id); else deleteFind(t.dataset.id); });
+  renderMarkers(true);
+  setTimeout(()=>MAP.invalidateSize(), 80);
+}
+function renderMarkers(fit){
+  if(!MAP || !MARKERS) return;
+  MARKERS.clearLayers();
+  const pts=[];
+  filteredLog().forEach(e=>{ const ll=entryLL(e); if(!ll) return; const m=L.marker(ll,{icon:pinIcon(e), title:(PLANTS.find(x=>x.id===e.plant)||{}).n||""}); m.bindPopup(popupHTML(e)); MARKERS.addLayer(m); pts.push(ll); });
+  if(PENDING){ L.circleMarker([PENDING.lat,PENDING.lng],{radius:9,color:"#9b2c2c",fillColor:"#d8762e",fillOpacity:.9,weight:2}).addTo(MARKERS); }
+  if(fit && pts.length) MAP.fitBounds(L.latLngBounds(pts).pad(0.25), {maxZoom:13});
+}
+function setPending(lat,lng,label){
+  PENDING={lat:+(+lat).toFixed(6), lng:+(+lng).toFixed(6)};
+  $("#pinInfo").textContent = "Pin set: "+PENDING.lat.toFixed(5)+", "+PENDING.lng.toFixed(5)+(label?" ("+label+")":"");
+  renderMarkers(false);
+}
+function stopPlacing(){ PLACING=false; $("#mapWrap").classList.remove("placing"); $("#dropPin").textContent="📌 Drop a pin on the map"; }
+function useMyLocation(cb){
+  if(!navigator.geolocation){ toast("Location isn't available in this browser. Drop a pin instead."); return; }
+  toast("Finding your location…");
+  navigator.geolocation.getCurrentPosition(p=>{ setPending(p.coords.latitude, p.coords.longitude, "±"+Math.round(p.coords.accuracy)+" m"); if(MAP) MAP.setView([p.coords.latitude,p.coords.longitude], 14); if(cb) cb(); },
+    ()=>toast("Location not available or not allowed. Drop a pin on the map instead."), {enableHighAccuracy:true, timeout:12000});
+}
+function deleteFind(id){ save(LOG_KEY, getLog().filter(e=>e.id!==id)); renderLog(); renderGuide(); toast("Find removed."); }
+function clearFindForm(){
+  PENDING=null; FIND.pendingThumb=null; $("#thumbPrev").hidden=true; $("#pinInfo").textContent=NOPIN;
+  $("#f-notes").value=""; $("#f-amount").value="";
+}
+const NOPIN = "No GPS pin yet. Use your location, drop a pin, or pick a Ketchikan spot.";
+function startFindFromIdentify(id, thumb){
+  showView("map");
+  $("#f-plant").value=id; $("#f-date").value=today();
+  const d=new Date(); $("#f-time").value=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  if(ID.hab) $("#f-habitat").value=ID.hab;
+  if(thumb) makeThumb(thumb).then(t=>{ FIND.pendingThumb=t; $("#thumbPrev").src=t; $("#thumbPrev").hidden=false; }).catch(()=>{});
+  $("#logForm").scrollIntoView({behavior:"smooth", block:"start"});
+  toast("Check the details, set a location, then save.");
+}
 function renderLog(){
-  const log = getLog().slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const log = filteredLog().slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
+  const all=getLog();
   const logged = loggedIds();
-  $("#stats").innerHTML = '<div class="stat"><b>'+logged.size+'</b><span>of '+PLANTS.length+' plants</span></div><div class="stat"><b>'+log.length+'</b><span>harvests logged</span></div><div class="stat"><b>'+new Set(log.map(e=>e.place)).size+'</b><span>places visited</span></div>';
+  const mapped = all.filter(e=>entryLL(e)).length;
+  $("#stats").innerHTML = '<div class="stat"><b>'+logged.size+'</b><span>of '+PLANTS.length+' plants</span></div><div class="stat"><b>'+all.length+'</b><span>finds logged</span></div><div class="stat"><b>'+mapped+'</b><span>on the map</span></div>';
+  $("#mapCount").textContent = mapped+" pinned";
   $("#entries").innerHTML = log.length ? log.map(e=>{
     const p = PLANTS.find(x=>x.id===e.plant);
-    return '<div class="entry"><img src="img/'+(p?p.id:"salmonberry")+'.webp" alt=""><div class="t"><b>'+esc(p?p.n:e.plant)+'</b><small>'+fmtDate(e.date)+' · '+esc(e.place)+(e.amount?' · '+esc(e.amount):'')+'</small>'+(e.notes?'<div class="nt">'+esc(e.notes)+'</div>':'')+'</div><button class="x" data-id="'+esc(e.id)+'" aria-label="Delete entry">×</button></div>';
-  }).join("") : '<p class="empty">No harvests logged yet. Add your first foraging note above.</p>';
-  $$("#entries .x").forEach(x=>x.onclick=()=>{ save(LOG_KEY, getLog().filter(e=>e.id!==x.dataset.id)); renderLog(); renderGuide(); toast("Entry removed."); });
+    return '<div class="entry" data-id="'+esc(e.id)+'"><img src="'+(e.thumb||('img/'+(p?p.id:"blueberry")+'.webp'))+'" alt="'+(e.thumb?"Find photo":"")+'"><div class="t"><b>'+esc(p?p.n:e.plant)+'</b>'+(p?' <span class="tier '+tierOf(p)+'">'+tierOf(p)+'</span>':'')+'<small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+' · '+esc(e.place)+(e.amount?' · '+esc(e.amount):'')+(entryLL(e)?' · 📍':'')+'</small>'+(e.notes?'<div class="nt">'+esc(e.notes)+'</div>':'')+'</div>'+(entryLL(e)?'<button class="x showpin" data-id="'+esc(e.id)+'" aria-label="Show on map" style="font-size:15px">📍</button>':'')+'<button class="x del" data-id="'+esc(e.id)+'" aria-label="Delete find">×</button></div>';
+  }).join("") : '<p class="empty">'+(all.length?'No finds match these filters.':'No finds yet. Log your first Ketchikan plant or berry above, or save one from Identify.')+'</p>';
+  $$("#entries .del").forEach(x=>x.onclick=()=>deleteFind(x.dataset.id));
+  $$("#entries .showpin").forEach(x=>x.onclick=()=>{ const e=getLog().find(y=>y.id===x.dataset.id); const ll=e&&entryLL(e); if(ll&&MAP){ MAP.setView(ll,14); $("#findmap").scrollIntoView({behavior:"smooth"}); MARKERS.eachLayer(m=>{ if(m.getLatLng && Math.abs(m.getLatLng().lat-ll[0])<1e-6) m.openPopup(); }); } });
+  $("#lifecount").textContent = logged.size+" / "+PLANTS.length+" logged";
+  renderMarkers(false);
 }
 function initLog(){
   $("#f-plant").innerHTML = PLANTS.map(p=>'<option value="'+p.id+'">'+esc(p.n)+'</option>').join("");
   $("#f-place").innerHTML = SPOTS.map(s=>'<option>'+esc(s)+'</option>').join("");
+  $("#f-habitat").innerHTML = '<option value="">Not sure</option>'+Object.keys(FHAB_LABEL).map(k=>'<option value="'+k+'">'+FHAB_LABEL[k]+'</option>').join("");
   $("#f-date").value = today();
-  $("#f-place").onchange = ()=>{ $("#otherWrap").hidden = !$("#f-place").value.startsWith("Other"); };
+  $("#pinInfo").textContent = NOPIN;
+  $("#mapPlant").innerHTML = '<option value="all">All species</option>'+PLANTS.map(p=>'<option value="'+p.id+'">'+esc(p.n)+'</option>').join("");
+  $("#mapPlant").onchange=e=>{ mapFilter.plant=e.target.value; renderLog(); };
+  $("#mapTier").onchange=e=>{ mapFilter.tier=e.target.value; renderLog(); };
+  $("#mapSeason").onchange=e=>{ mapFilter.season=e.target.value; renderLog(); };
+  $("#mapQ").oninput=e=>{ mapFilter.q=e.target.value; renderLog(); };
+  $("#useLoc").onclick=()=>useMyLocation();
+  $("#dropPin").onclick=()=>{ if(!MAP){ toast("The map isn't loaded. Use “Use my location” instead."); return; } PLACING=!PLACING; $("#mapWrap").classList.toggle("placing",PLACING); $("#dropPin").textContent=PLACING?"Tap the map to place your pin":"📌 Drop a pin on the map"; if(PLACING){ $("#findmap").scrollIntoView({behavior:"smooth", block:"center"}); toast("Tap the map where you found the plant."); } };
+  $("#clearPin").onclick=()=>{ PENDING=null; $("#pinInfo").textContent=NOPIN; renderMarkers(false); };
+  $("#thumbBtn").onclick=()=>$("#thumbPick").click();
+  $("#thumbPick").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ FIND.pendingThumb=await makeThumb(await shrinkImage(await fileToDataURL(f), 800)); $("#thumbPrev").src=FIND.pendingThumb; $("#thumbPrev").hidden=false; }catch(err){ toast(err.message);} e.target.value=""; };
   $("#logForm").onsubmit = e=>{
     e.preventDefault();
-    const placeSel=$("#f-place").value, other=$("#f-other").value.trim();
-    const log=getLog();
-    log.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6), plant:$("#f-plant").value, date:$("#f-date").value||today(), place: placeSel.startsWith("Other")?(other||"Other"):placeSel, amount:$("#f-amount").value.trim(), notes:$("#f-notes").value.trim()});
-    if(save(LOG_KEY,log)){ toast("Saved to your foraging log."); $("#f-notes").value=""; $("#f-amount").value=""; renderLog(); renderGuide(); }
+    const placeSel = $("#f-place").value, other = $("#f-other").value.trim();
+    const place = placeSel.startsWith("Other") ? (other||"Other") : placeSel;
+    const log = getLog();
+    const ent = {id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), plant:$("#f-plant").value, date:$("#f-date").value||today(), place, amount: $("#f-amount").value.trim(), notes: $("#f-notes").value.trim()};
+    if($("#f-time").value) ent.time=$("#f-time").value;
+    if($("#f-habitat").value) ent.habitat=$("#f-habitat").value;
+    if(PENDING){ ent.lat=PENDING.lat; ent.lng=PENDING.lng; }
+    if(FIND.pendingThumb) ent.thumb=FIND.pendingThumb;
+    log.push(ent);
+    if(save(LOG_KEY, log)){ toast("Find saved to your map & log."); clearFindForm(); renderLog(); renderGuide(); renderMarkers(true); }
   };
-  $("#exportBtn").onclick=()=>{ download(APP_CONFIG.storageKey+"-foraging-log-"+today()+".json", JSON.stringify({app:APP_CONFIG.name, type:"foraging-log", exported:new Date().toISOString(), entries:getLog(), prep:store(PREP_KEY,{})},null,2)); toast("Foraging log exported."); };
-  $("#importBtn").onclick=()=>$("#importFile").click();
-  $("#importFile").onchange=async e=>{
-    const f=e.target.files[0]; if(!f) return;
-    try{ const j=JSON.parse(await f.text()); const arr=Array.isArray(j)?j:j.entries; if(!Array.isArray(arr)) throw 0;
-      const log=getLog(); const ids=new Set(log.map(x=>x.id)); let added=0;
-      arr.forEach(x=>{ if(x && x.plant && !ids.has(x.id)){ log.push(x); added++; } });
-      if(j.prep) save(PREP_KEY, Object.assign(store(PREP_KEY,{}), j.prep));
-      save(LOG_KEY,log); renderLog(); renderGuide(); toast(added+" entries imported.");
-    }catch(err){ toast("That file is not a foraging log export."); }
-    e.target.value="";
-  };
+  $("#f-place").onchange = ()=>{ $("#otherWrap").hidden = !$("#f-place").value.startsWith("Other"); };
   $("#prepReset").onclick=()=>{ const s=store(PREP_KEY,{}); Object.keys(s).forEach(k=>{ if(k.startsWith(prepSeason+"-")) delete s[k]; }); save(PREP_KEY,s); renderPrep(); toast("Checklist reset."); };
 }
-function render(){ if(view==="guide") renderGuide(); if(view==="calendar") renderCalendar(); if(view==="prep") renderPrep(); if(view==="log") renderLog(); }
+
+/* ===================== FloraDex v0.4: Settings (key · backup) ===================== */
+function backupObject(){
+  const data={};
+  try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k && k.startsWith(APP_CONFIG.storageKey) && k!==KEY_STORE) data[k]=localStorage.getItem(k); } }catch(e){}
+  return {app:APP_CONFIG.name, type:"floradex-backup", version:APP_CONFIG.version, exported:new Date().toISOString(), entries:getLog(), prep:store(PREP_KEY,{}), data};
+}
+function importEntries(j){
+  const arr = Array.isArray(j) ? j : (j.entries || j.finds);
+  if(!Array.isArray(arr)) throw 0;
+  const log=getLog(); const ids=new Set(log.map(x=>x.id)); let added=0;
+  arr.forEach(x=>{ if(x && x.plant){ if(!x.id) x.id=Date.now().toString(36)+Math.random().toString(36).slice(2,6); if(!ids.has(x.id)){ log.push(x); ids.add(x.id); added++; } } });
+  if(j && j.prep) save(PREP_KEY, Object.assign(store(PREP_KEY,{}), j.prep));
+  if(j && j.data && typeof j.data==="object"){ Object.keys(j.data).forEach(k=>{ if(k.startsWith(APP_CONFIG.storageKey) && k!==LOG_KEY && k!==KEY_STORE && localStorage.getItem(k)==null) try{ localStorage.setItem(k, j.data[k]); }catch(err){} }); }
+  save(LOG_KEY,log);
+  return added;
+}
+function initSettings(){
+  const ks=$("#keyStatus");
+  const showKey=()=>{ const k=getKey(); ks.textContent = k ? "Key saved on this device (ends in …"+k.slice(-4)+")." : "No key saved. The offline Quick-Match works without a key; Claude photo ID needs one."; $("#modelSel").value=getModel(); };
+  $("#modelSel").innerHTML = MODELS.map(m=>'<option value="'+m[0]+'">'+esc(m[1])+'</option>').join("");
+  $("#modelSel").onchange=e=>{ try{ localStorage.setItem(MODEL_STORE, e.target.value); }catch(err){} toast("Model saved."); updateIdButtons(); };
+  $("#keySave").onclick=async()=>{
+    const v=($("#keyIn").value||"").replace(/[\s"'\u201c\u201d\u2018\u2019]/g,"");
+    if(!v){ ks.textContent="The box is empty. Paste your key first."; return; }
+    if(!/^sk-ant-/.test(v)){ ks.textContent="That doesn't look like an Anthropic key. It should start with sk-ant-"; return; }
+    try{ localStorage.setItem(KEY_STORE, v); }catch(e){ ks.textContent="This browser would not save it (private browsing?)."; return; }
+    $("#keyIn").value=""; ks.textContent="Saved. Testing the key…";
+    try{ const r=await fetch("https://api.anthropic.com/v1/models?limit=1",{headers:{"x-api-key":v,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}}); const j=await r.json().catch(()=>({}));
+      ks.textContent = r.ok ? "✅ Key saved and working! Claude Identify is on." : "Saved, but the key test failed: "+((j.error&&j.error.message)||("HTTP "+r.status));
+    }catch(e){ ks.textContent="Saved, but could not reach Anthropic to test it ("+(e.message||e)+")."; }
+    updateIdButtons();
+  };
+  $("#keyTest").onclick=async()=>{ const k=getKey(); if(!k){ ks.textContent="No key saved yet."; return; } ks.textContent="Testing…";
+    try{ const r=await fetch("https://api.anthropic.com/v1/models?limit=1",{headers:{"x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"}}); const j=await r.json().catch(()=>({})); ks.textContent=r.ok?"✅ Key is working.":"Key test failed: "+((j.error&&j.error.message)||("HTTP "+r.status)); }catch(e){ ks.textContent="Could not reach Anthropic ("+(e.message||e)+")."; } };
+  $("#keyRemove").onclick=()=>{ try{ localStorage.removeItem(KEY_STORE); }catch(e){} showKey(); updateIdButtons(); toast("Key removed from this device."); };
+  $("#backupExport").onclick=()=>{ download(APP_CONFIG.storageKey+"-backup-"+today()+".json", JSON.stringify(backupObject(),null,2)); toast("Backup exported (your API key is never included)."); };
+  $("#exportBtn").onclick=()=>{ download(APP_CONFIG.storageKey+"-foraging-log-"+today()+".json", JSON.stringify({app:APP_CONFIG.name, type:"foraging-log", exported:new Date().toISOString(), entries:getLog(), prep:store(PREP_KEY,{})},null,2)); toast("Finds log exported."); };
+  $("#backupImport").onclick=()=>$("#backupFile").click();
+  $("#importFile").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ const added=importEntries(JSON.parse(await f.text())); renderLog(); renderGuide(); renderPrep(); toast(added+" entries imported."); }catch(err){ toast("That file is not a foraging log export."); } e.target.value=""; };
+  $("#backupFile").onchange=async e=>{
+    const f=e.target.files[0]; if(!f) return;
+    try{ const added=importEntries(JSON.parse(await f.text())); renderLog(); renderGuide(); renderPrep(); renderMarkers(true); toast(added+" finds restored from backup."); }
+    catch(err){ toast("That file is not a FloraDex backup."); }
+    e.target.value="";
+  };
+  $("#themeSet").onclick=()=>$("#theme").click();
+  showKey();
+}
+function showDexSub(which){
+  $("#dexGuide").hidden = which!=="guide";
+  $("#dexCal").hidden = which!=="cal";
+  $("#dexPrep").hidden = which!=="prep";
+  $$("#dexSeg button").forEach(b=>{ const on=b.dataset.sub===which; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  if(which==="cal") renderCalendar();
+  if(which==="prep") renderPrep();
+}
+
+function render(){ if(view==="guide"){ renderGuide(); renderCalendar(); renderPrep(); } if(view==="map"){ renderLog(); initMap(); } if(view==="identify") updateIdButtons(); }
 document.addEventListener("DOMContentLoaded", ()=>{
-  initCommon(); initLog();
+  initCommon(); initLog(); initIdentify(); initSettings();
+  $$("#dexSeg button").forEach(b=>b.onclick=()=>showDexSub(b.dataset.sub));
   $("#q").addEventListener("input", e=>{ query=e.target.value; renderGuide(); });
   $("#credits").innerHTML = PLANTS.filter(p=>p.id!=="spruce").map(p=>'<li>'+esc(p.n)+' — '+esc(CREDITS[p.id]||"")+'</li>').join("")+'<li>False hellebore — '+esc(CREDITS.hellebore||"")+'</li><li>Baneberry — '+esc(CREDITS.baneberry||"")+'</li>';
   showView("guide");
