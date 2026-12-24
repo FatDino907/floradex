@@ -269,6 +269,18 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 .pininfo{font:italic 13.5px var(--fbody);color:var(--rust);margin:4px 0}
 .placing #findmap{outline:3px dashed var(--rust);outline-offset:2px}
 @media (min-width:900px){ #findmap{height:520px} }
+
+/* ===== v0.5: photo metadata pill ===== */
+.metapill{margin:8px 0 10px;padding:8px 11px;border:1.4px solid var(--ink2);border-radius:4px;background:var(--paper2);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--paper2) 60%,transparent),inset 0 0 0 4px var(--line);font-size:14.5px;line-height:1.4}
+.metapill .mh{font-family:var(--fhead,inherit);font-weight:700;color:var(--rust);font-size:16px;margin-bottom:2px}
+.metapill .mh svg{width:16px;height:16px;vertical-align:-2px;margin-right:4px}
+.metapill .mh small{font-weight:400;font-style:italic;color:var(--mute);font-size:12.5px}
+.metapill .ml{margin:2px 0}
+.metapill .mw{font-style:italic;color:var(--mute);font-size:12.5px}
+.metapill .mg{color:var(--pine);font-weight:700}
+.metapill .mn{color:var(--rust);font-style:italic}
+.metapill .mb{display:flex;gap:6px;flex-wrap:wrap;margin-top:5px}
+.entry .mg2{display:block;font-size:12.5px;color:var(--pine)}
 </style>
 </head>
 <body>
@@ -371,6 +383,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
     <div class="slotbtns" id="slotBtns"></div>
     <input type="file" id="slotPick" accept="image/*" hidden>
     <input type="file" id="slotCam" accept="image/*" capture="environment" hidden>
+    <div class="metapill" id="photoMeta" hidden aria-live="polite"></div>
     <span class="ctxlab">Where did you find it? (optional)</span>
     <div class="chips" id="ctxHab" style="flex-wrap:wrap" role="group" aria-label="Ketchikan habitat"></div>
     <span class="ctxlab">Season (optional)</span>
@@ -450,7 +463,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
   <div class="jpage">
     <h2>About <span data-app-name>FloraDex</span></h2>
     <p><b data-app-name>FloraDex</b> is a <b>placeholder working title</b> for Elizabeth’s Southeast Alaska Wild Plant &amp; Berry Foraging field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the bird watching &amp; migration guide.</p>
-    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.4)</h4><ul><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex and BirdDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.5)</h4><ul><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex and BirdDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos are read like ShroomDex — the capture date, season and GPS come from the photo itself (EXIF), shown on Identify, used in the Claude prompt, and auto-pinned on the Finds Map. Your phone’s current location is never substituted.</li></ul></div>
     <div class="sec"><h4><svg><use href="#i-fiddle"/></svg>Coming later</h4><ul><li>Email login to sync finds across your devices</li><li>Season reminders before each foraging window opens</li><li>Links from the book’s seasonal Field Notes and recipe pages via QR codes</li></ul></div>
     <div class="sec dz"><h4><svg><use href="#i-safety"/></svg>Safety note</h4><p>Field notes and apps are aids, not guarantees. Never eat a wild mushroom, plant, or berry unless it has been identified with certainty. Harvest respectfully and only where permitted.</p></div>
     <p class="note">Windows are typical for the Ketchikan area and shift with weather from year to year.</p>
@@ -473,7 +486,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 /* ===== APP NAME (placeholder working title) =====
    Elizabeth has not chosen the final name yet. To rename the app everywhere,
    change "name" below (and set workingTitle to false once the name is final). */
-const APP_CONFIG = { name: "FloraDex", workingTitle: true, subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.4", storageKey: "floradex" };
+const APP_CONFIG = { name: "FloraDex", workingTitle: true, subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.5", storageKey: "floradex" };
 const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "cloud": "Denis Barthel, CC BY-SA 3.0, via Wikimedia Commons", "goose": "Cwmhiraeth, CC BY-SA 3.0, via Wikimedia Commons", "yarrow": "Thayne Tuason, CC BY-SA 4.0, via Wikimedia Commons", "dock": "Matt Lavin, CC BY-SA 2.0, via Wikimedia Commons", "bunch": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "thimble": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"};
 
 const PLANTS = [
@@ -840,6 +853,191 @@ function renderPrep(){
   $("#prepGear").textContent = gear[prepSeason];
 }
 
+
+/* ===================== v0.5: Photo / video metadata (ported from ShroomDex v33) =====================
+   Date + GPS come from the uploaded file itself (EXIF / QuickTime atoms), never from the phone's current position. */
+const META_NOUN = "plant";
+const META = { slots:[null,null,null], video:null, override:null, seq:0 };
+const META_FORM = { from:null, pinSrc:null, noPin:false };
+const SEASON_LABEL = {spring:"Spring", summer:"Summer", fall:"Fall", winter:"Winter"};
+function exifTiff(v,o){if(o+8>v.byteLength)return null;const b0=v.getUint16(o);if(b0!==0x4949&&b0!==0x4D4D)return null;const le=b0===0x4949,n=v.byteLength;
+const u16=p=>v.getUint16(o+p,le),u32=p=>v.getUint32(o+p,le);if(u16(2)!==42)return null;
+const ifd=p=>{const t={};if(!p||o+p+2>n)return t;const c=u16(p);for(let i=0;i<c;i++){const e=p+2+i*12;if(o+e+12>n)break;const type=u16(e+2),cnt=u32(e+4),sz=({1:1,2:1,3:2,4:4,5:8,7:1,9:4,10:8})[type]||1;t[u16(e)]={type,cnt,vo:sz*cnt>4?u32(e+8):e+8}}return t};
+const asc=x=>{if(!x||x.type!==2)return null;let r='';for(let i=0;i<x.cnt&&o+x.vo+i<n;i++){const c=v.getUint8(o+x.vo+i);if(!c)break;r+=String.fromCharCode(c)}return r};
+const rat=x=>{if(!x||x.type!==5||!x.cnt)return null;const a=[];for(let i=0;i<Math.min(x.cnt,3);i++){const p=x.vo+i*8;if(o+p+8>n)return null;const d=u32(p+4);a.push(d?u32(p)/d:0)}return a};
+const off=x=>x?(x.type===3?u16(x.vo):u32(x.vo)):0;
+const i0=ifd(u32(4)),ex=ifd(off(i0[0x8769])),gp=ifd(off(i0[0x8825]));
+const out={date:asc(ex[0x9003])||asc(ex[0x9004])||asc(i0[0x0132])};
+const la=rat(gp[2]),lo=rat(gp[4]);
+if(la&&lo){const dm=a=>a[0]+(a[1]||0)/60+(a[2]||0)/3600;let lat=dm(la),lon=dm(lo);if(/S/i.test(asc(gp[1])||''))lat=-lat;if(/W/i.test(asc(gp[3])||''))lon=-lon;
+if(isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180&&!(lat===0&&lon===0)){out.gps={lat:+lat.toFixed(6),lon:+lon.toFixed(6)};const al=rat(gp[6]);if(al&&isFinite(al[0])){const ar=gp[5];const below=ar&&(ar.type===1?v.getUint8(o+ar.vo):0)===1;out.gps.alt=+(below?-al[0]:al[0]).toFixed(1)}}}
+return out}
+async function readExif(f){try{const b=new Uint8Array(await f.arrayBuffer()),v=new DataView(b.buffer),n=b.length;
+if(b[0]===0xFF&&b[1]===0xD8){let p=2;while(p+4<=n){if(b[p]!==0xFF){p++;continue}const m=b[p+1];if(m===0xFF){p++;continue}if(m===0xD8||m===0x01||(m>=0xD0&&m<=0xD7)){p+=2;continue}if(m===0xDA||m===0xD9)break;const len=v.getUint16(p+2);
+if(m===0xE1&&p+10<=n&&b[p+4]===0x45&&b[p+5]===0x78&&b[p+6]===0x69&&b[p+7]===0x66&&b[p+8]===0&&b[p+9]===0){const r=exifTiff(v,p+10);if(r)return r}p+=2+len}}
+// PNG eXIf chunk: raw TIFF header right after the chunk type
+for(let i=0;i+12<n;i++){if(b[i]===0x65&&b[i+1]===0x58&&b[i+2]===0x49&&b[i+3]===0x66){const r=exifTiff(v,i+4);if(r&&(r.date||r.gps))return r;const r2=(b[i+4]===0x45&&b[i+5]===0x78)?exifTiff(v,i+10):null;if(r2&&(r2.date||r2.gps))return r2}}
+// HEIC / PNG / WebP / other: find an embedded "Exif\0\0" + TIFF block
+for(let i=0;i+14<n;i++){if(b[i]===0x45&&b[i+1]===0x78&&b[i+2]===0x69&&b[i+3]===0x66&&b[i+4]===0&&b[i+5]===0){const r=exifTiff(v,i+6);if(r&&(r.date||r.gps))return r;
+  // HEIF Exif item payload: 4-byte TIFF header offset follows "Exif\0\0"
+  if(i+10<n){const k=v.getUint32(i+6);if(k>0&&k<64){const r3=exifTiff(v,i+10+k);if(r3&&(r3.date||r3.gps))return r3}}}}
+const ft=String.fromCharCode(...b.slice(4,12));if(/ftyp(hei|hev|mif|msf|avif)/.test(ft)){for(let i=0;i+8<n;i++){if((b[i]===0x4D&&b[i+1]===0x4D&&b[i+2]===0&&b[i+3]===42)||(b[i]===0x49&&b[i+1]===0x49&&b[i+2]===42&&b[i+3]===0)){const r=exifTiff(v,i);if(r&&(r.date||r.gps))return r}}}
+}catch(e){}return{}}
+function parseD(x){const m=/^(\d{4})[:\-](\d\d)[:\-](\d\d)[ T](\d\d):(\d\d)(?::(\d\d))?/.exec(x||'');if(!m)return null;const d=new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)).getTime();return isFinite(d)&&+m[1]>1990&&d<Date.now()+864e5?d:null}
+function fileDate(f){ const t=f && f.lastModified; return (typeof t==="number" && t>Date.UTC(1990,0,1) && t<Date.now()+864e5) ? t : null; }
+async function photoMeta(f){
+  const x = await readExif(f);
+  const d = parseD(x.date);
+  const m = { kind:"photo", t:d, dateSrc:d?"exif":null, gps:x.gps||null, name:f.name||"" };
+  if(!d){ const fd=fileDate(f); if(fd){ m.t=fd; m.dateSrc="file"; } }
+  return m;
+}
+/* ---- Video (MP4 / MOV): ISO-6709 location (©xyz / xyz / Apple keys) + mvhd creation time ---- */
+async function readVideoMeta(f){
+  const out={};
+  try{
+    const size=f.size, CH=262144; const parts=[];
+    if(size<=CH*2) parts.push(new Uint8Array(await f.arrayBuffer()));
+    else { parts.push(new Uint8Array(await f.slice(0,CH).arrayBuffer())); parts.push(new Uint8Array(await f.slice(size-CH,size).arrayBuffer())); }
+    for(const b of parts){
+      const v=new DataView(b.buffer,b.byteOffset,b.byteLength), n=b.length;
+      let s=""; for(let i=0;i<n;i+=8192){ s+=String.fromCharCode.apply(null, b.subarray(i, Math.min(n,i+8192))); }
+      if(!out.gps){
+        const g=/([+-]\d{1,2}(?:\.\d+)?)([+-]\d{1,3}(?:\.\d+)?)([+-]\d+(?:\.\d+)?)?\//.exec(s);
+        if(g){ const lat=+g[1], lon=+g[2];
+          const near = /(xyz|ISO6709|location)/.test(s.slice(Math.max(0,g.index-80), g.index));
+          if(near && isFinite(lat)&&isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180&&!(lat===0&&lon===0)){ out.gps={lat:+lat.toFixed(6),lon:+lon.toFixed(6)}; if(g[3]!=null&&isFinite(+g[3])) out.gps.alt=+(+g[3]).toFixed(1); } }
+      }
+      if(!out.t){
+        for(let i=4;i+24<n;i++){
+          if(b[i]===0x6D&&b[i+1]===0x76&&b[i+2]===0x68&&b[i+3]===0x64){
+            const ver=b[i+4]; let secs;
+            if(ver===1){ secs=v.getUint32(i+8)*4294967296+v.getUint32(i+12); } else secs=v.getUint32(i+8);
+            const ms=(secs-2082844800)*1000;
+            if(secs>0 && ms>Date.UTC(1990,0,1) && ms<Date.now()+864e5){ out.t=ms; break; }
+          }
+        }
+      }
+      if(out.gps && out.t) break;
+    }
+  }catch(e){}
+  return out;
+}
+async function videoMeta(f){
+  const x=await readVideoMeta(f);
+  const m={ kind:"video", t:x.t||null, dateSrc:x.t?"exif":null, gps:x.gps||null, name:f.name||"" };
+  if(!m.t){ const fd=fileDate(f); if(fd){ m.t=fd; m.dateSrc="file"; } }
+  return m;
+}
+/* ---- merge across slots ---- */
+function metaList(){
+  if(typeof ID!=="undefined" && ID.mode && ID.mode==="video") return META.video ? [META.video] : [];
+  if(typeof ID!=="undefined" && ID.mode && ID.mode==="sound") return [];
+  return META.slots.filter((m,i)=>m && ID.photos[i]);
+}
+function mergedMeta(){
+  const L=metaList(); if(!L.length) return null;
+  const gpsM = L.find(m=>m.gps);
+  const ex = L.filter(m=>m.t && m.dateSrc==="exif").map(m=>m.t), fi = L.filter(m=>m.t && m.dateSrc==="file").map(m=>m.t);
+  const t = ex.length ? Math.min(...ex) : (fi.length ? Math.min(...fi) : null);
+  const r = { kind:L[0].kind, n:L.length, t, dateSrc: ex.length?"exif":(fi.length?"file":null), gps: gpsM?gpsM.gps:null, gpsSrc: gpsM?"exif":"none" };
+  if(META.override){ r.gps=META.override; r.gpsSrc="current"; }
+  if(t){ const d=new Date(t); r.season=SEASON_OF(d.getMonth()); r.month=d.getMonth(); }
+  return r;
+}
+const pad2 = n => String(n).padStart(2,"0");
+function metaYMD(t){ const d=new Date(t); return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); }
+function metaHM(t){ const d=new Date(t); return pad2(d.getHours())+":"+pad2(d.getMinutes()); }
+function metaDateText(t){ const d=new Date(t); return MONTHS[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear(); }
+function gpsText(g){ return Math.abs(g.lat).toFixed(4)+"° "+(g.lat>=0?"N":"S")+", "+Math.abs(g.lon).toFixed(4)+"° "+(g.lon>=0?"E":"W"); }
+function metaNoun(m){ return m && m.kind==="video" ? "Video" : "Photo"; }
+function renderMetaPills(){
+  const m = mergedMeta();
+  ["#photoMeta","#videoMeta"].forEach(sel=>{
+    const el=$(sel); if(!el) return;
+    const forVideo = sel==="#videoMeta";
+    if(!m || (forVideo ? m.kind!=="video" : m.kind==="video")){ el.hidden=true; el.innerHTML=""; return; }
+    const noun=metaNoun(m);
+    let h='<div class="mh"><svg aria-hidden="true"><use href="#i-journal"/></svg>'+noun+' details <small>(read from the '+noun.toLowerCase()+' file)</small></div>';
+    if(m.t) h+='<div class="ml"><b>'+noun+' taken '+metaDateText(m.t)+' · '+SEASON_LABEL[m.season]+'</b>'+(m.dateSrc==="file"?' <span class="mw">(no date saved in the '+noun.toLowerCase()+'; using the file date, may be off)</span>':' <span class="mw">('+noun.toLowerCase()+' '+(m.kind==="video"?"metadata":"EXIF")+')</span>')+'</div>';
+    else h+='<div class="ml"><b>No date in '+noun.toLowerCase()+'</b></div>';
+    if(m.gps && m.gpsSrc==="exif") h+='<div class="ml mg">📍 '+noun+' GPS: '+gpsText(m.gps)+' (auto-pinned)'+(m.gps.alt!=null?' · '+m.gps.alt+' m':'')+'</div>';
+    else if(m.gps && m.gpsSrc==="current") h+='<div class="ml mg">📍 Using your current location: '+gpsText(m.gps)+' (you chose this)</div>';
+    else h+='<div class="ml mn">No GPS in '+noun.toLowerCase()+' — tap Map to place pin manually</div>';
+    h+='<div class="mb"><button type="button" class="btn alt sm metaCur">◎ Use current GPS</button>'+(META.override?'<button type="button" class="btn alt sm metaUndo">Undo current GPS</button>':'')+'</div>';
+    el.innerHTML=h; el.hidden=false;
+    const c=el.querySelector(".metaCur"); if(c) c.onclick=()=>{
+      if(!navigator.geolocation){ toast("Location isn't available in this browser."); return; }
+      toast("Finding your location…");
+      navigator.geolocation.getCurrentPosition(p=>{ META.override={lat:+p.coords.latitude.toFixed(6), lon:+p.coords.longitude.toFixed(6)}; renderMetaPills(); toast("Using your current location for this "+noun.toLowerCase()+"."); },
+        ()=>toast("Location not available or not allowed."), {enableHighAccuracy:true, timeout:12000});
+    };
+    const u=el.querySelector(".metaUndo"); if(u) u.onclick=()=>{ META.override=null; renderMetaPills(); };
+  });
+}
+function clearMeta(){ META.slots=[null,null,null]; META.video=null; META.override=null; META.seq++; renderMetaPills(); }
+async function notePhotoMeta(f, idx){
+  const s=++META.seq; const m=await photoMeta(f);
+  if(idx>=0 && idx<3) META.slots[idx]=m;
+  renderMetaPills();
+}
+function metaPromptLine(kind){
+  const m = mergedMeta();
+  let s = "Region: Ketchikan, Southeast Alaska.\n";
+  if(!m){ s += "No photo metadata is available; assume the current month/season above.\n"; return s; }
+  const noun = m.kind==="video" ? "video" : "photo";
+  if(m.t) s += "The uploaded "+noun+" was taken on "+metaDateText(m.t)+" ("+MONTHS[m.month]+", "+SEASON_LABEL[m.season]+" in Southeast Alaska)"+(m.dateSrc==="file"?" — this is the file date, not confirmed capture date":" — from the file's embedded metadata")+". Use this capture month/season"+(kind==="flora"?" for bloom, berry and foliage timing (phenology)":" for seasonal presence and migration timing")+" when weighing candidates.\n";
+  if(m.gps) s += "Location "+(m.gpsSrc==="exif"?"saved in the "+noun:"chosen by the user (current GPS)")+": "+m.gps.lat+", "+m.gps.lon+(m.gps.alt!=null?" (altitude "+m.gps.alt+" m)":"")+" — Ketchikan / Southeast Alaska.\n";
+  else s += "The "+noun+" has no GPS; location is assumed to be the Ketchikan, Southeast Alaska region.\n";
+  return s;
+}
+/* ---- auto-fill the Map log form from the Identify upload ---- */
+function ensureNoPinOption(){
+  const sel=$("#f-place"); if(!sel) return;
+  if(![...sel.options].some(o=>o.value==="__nopin__")){ const o=document.createElement("option"); o.value="__nopin__"; o.textContent="— No pin yet (place later on the map) —"; sel.insertBefore(o, sel.firstChild); }
+}
+function applyMetaToForm(){
+  const m = mergedMeta();
+  META_FORM.from = m ? (m.kind==="video"?"video":"photo") : null;
+  META_FORM.pinSrc = null; META_FORM.noPin = false;
+  ensureNoPinOption();
+  PENDING=null;
+  if(!m){ $("#pinInfo").textContent = "No GPS pin yet. Use your location, drop a pin, or pick a Ketchikan spot."; return null; }
+  if(m.t){ $("#f-date").value = metaYMD(m.t); $("#f-time").value = metaHM(m.t); }
+  const noun = metaNoun(m).toLowerCase();
+  if(m.gps){
+    setPending(m.gps.lat, m.gps.lon, m.gpsSrc==="exif" ? "from "+noun+" GPS" : "your current location");
+    META_FORM.pinSrc = m.gpsSrc==="exif" ? "exif" : "current";
+    if(MAP) MAP.setView([m.gps.lat, m.gps.lon], 13);
+    $("#f-place").value="__nopin__"; $("#otherWrap").hidden=false;
+    $("#f-other").value = m.gpsSrc==="exif" ? noun[0].toUpperCase()+noun.slice(1)+" GPS location" : "Current location";
+  } else {
+    META_FORM.noPin = true;
+    $("#f-place").value="__nopin__"; $("#otherWrap").hidden=false; $("#f-other").value="";
+    $("#pinInfo").textContent = "No GPS in "+noun+" — saved without a pin unless you use your location, drop a pin, or pick a Ketchikan spot.";
+    renderMarkers(false);
+  }
+  return m;
+}
+function metaEntryFields(ent, placeSel){
+  if(META_FORM.from){
+    const m = mergedMeta();
+    ent.fromIdentify = META_FORM.from;
+    if(m && m.t){ ent.photoDate = new Date(m.t).toISOString(); ent.photoDateSrc = m.dateSrc; }
+    ent.season = entrySeason(ent);
+    if(PENDING) ent.gpsSource = META_FORM.pinSrc || "manual";
+    else ent.gpsSource = "none";
+    if(!PENDING && (placeSel==="__nopin__" || META_FORM.noPin && !SPOT_LL[ent.place])) ent.noPin = true;
+  } else if(PENDING){ ent.gpsSource = META_FORM.pinSrc || "manual"; }
+  if(placeSel==="__nopin__" && ent.place===placeSel) ent.place = $("#f-other").value.trim() || "Ketchikan area";
+}
+function resetMetaForm(){ META_FORM.from=null; META_FORM.pinSrc=null; META_FORM.noPin=false; }
+function entryGpsLine(e){
+  if(typeof e.lat!=="number" || typeof e.lng!=="number") return e.noPin ? 'No GPS pin yet — drop a pin to place it' : '';
+  const src = e.gpsSource==="exif" ? (e.fromIdentify==="video"?"video GPS":"photo GPS") : e.gpsSource==="current" ? "your current location" : "";
+  return gpsText({lat:e.lat, lon:e.lng}) + (src ? " ("+src+")" : "");
+}
+
 /* ===================== FloraDex v0.4: Identify (multi-feature plant photo ID + offline quick-match) ===================== */
 const KEY_STORE = APP_CONFIG.storageKey + "-anthropic-key";
 const MODEL_STORE = APP_CONFIG.storageKey + "-model";
@@ -874,7 +1072,7 @@ function renderSlots(){
   $$("#slots .slot").forEach(s=>{ const pick=()=>{ if(ID.photos[+s.dataset.i]) return; openSlot(+s.dataset.i); };
     s.onclick=e=>{ if(e.target.classList.contains("x")) return; pick(); }; s.onkeydown=e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); pick(); } }; });
   $$("#slotBtns button").forEach(b=>b.onclick=()=>{ $("#slotCam").dataset.slot=b.dataset.i; $("#slotCam").click(); });
-  $$("#slots .x").forEach(x=>x.onclick=e=>{ e.stopPropagation(); ID.photos[+x.dataset.i]=null; renderSlots(); });
+  $$("#slots .x").forEach(x=>x.onclick=e=>{ e.stopPropagation(); ID.photos[+x.dataset.i]=null; META.slots[+x.dataset.i]=null; renderSlots(); renderMetaPills(); });
   updateIdButtons();
 }
 function renderCtx(){
@@ -882,7 +1080,7 @@ function renderCtx(){
   $("#ctxHab").innerHTML = mk(CTX_HAB, ID.hab, "h");
   $("#ctxSeason").innerHTML = mk(CTX_SEASON, ID.season || SEASON_OF(CUR), "s");
   $$("#ctxHab .chp").forEach(b=>b.onclick=()=>{ ID.hab = ID.hab===b.dataset.h ? "" : b.dataset.h; renderCtx(); });
-  $$("#ctxSeason .chp").forEach(b=>b.onclick=()=>{ ID.season = b.dataset.s; renderCtx(); });
+  $$("#ctxSeason .chp").forEach(b=>b.onclick=()=>{ ID.season = b.dataset.s; ID.seasonTouched=true; renderCtx(); });
 }
 function updateIdButtons(){
   const hasKey = !!getKey();
@@ -896,7 +1094,9 @@ async function setSlotPhoto(file, slot){
   if(!(/^image\//.test(file.type) || /\.(jpe?g|png|heic|webp)$/i.test(file.name))){ toast("Please choose a photo."); return; }
   let idx = slot!=null && !isNaN(slot) ? slot : ID.photos.findIndex(p=>!p);
   if(idx<0) idx=0;
-  try{ ID.photos[idx] = await shrinkImage(await fileToDataURL(file)); }catch(e){ toast(e.message); }
+  try{ ID.photos[idx] = await shrinkImage(await fileToDataURL(file)); META.slots[idx]=null; await notePhotoMeta(file, idx);
+    const m=mergedMeta(); if(m && m.season && !ID.seasonTouched){ ID.season=m.season; renderCtx(); }
+  }catch(e){ toast(e.message); }
   renderSlots();
 }
 
@@ -931,6 +1131,7 @@ function idPrompt(){
   const hab = (CTX_HAB.find(h=>h[0]===ID.hab)||[])[1] || "not given";
   const season = ID.season || SEASON_OF(CUR);
   let p = "You are a careful botanist helping a forager in Ketchikan, Southeast Alaska identify a wild plant or berry from photos. SAFETY FIRST: several edible plants here have poisonous lookalikes. Current month: "+MONTHS[CUR]+". Season: "+season+". Habitat: "+hab+".\n";
+  p += metaPromptLine("flora");
   p += "The attached image(s) are, in order: "+order.join("; ")+".\n";
   p += "Plants in this guide (id: details):\n"+plantCatalog()+"\n";
   p += "Dangerous Southeast Alaska lookalikes to check for and flag prominently whenever they are possible: Baneberry (Actaea rubra; glossy red or white berries with a dark dot, on thick stalks), False Hellebore (Veratrum viride; pleated fan-like leaves with strong parallel ribs; young shoots resemble fiddleheads), Devil's Club (Oplopanax horridus; spines; shoots are edible only when peeled carefully), Water Hemlock (Cicuta douglasii; deadly, grows in wet ground, can be confused with yarrow or other umbels), Poison Hemlock, Seaside Arrowgrass (looks like goosetongue), Bog Laurel/Bog Rosemary, and Pacific Yew (needles/red arils; toxic).\n";
@@ -985,8 +1186,8 @@ function initIdentify(){
   $("#slotPick").onchange=e=>{ const s=e.target.dataset.slot; setSlotPhoto(e.target.files[0], s===""||s==null?null:+s); e.target.value=""; };
   $("#slotCam").onchange=e=>{ const s=e.target.dataset.slot; setSlotPhoto(e.target.files[0], s===""||s==null?null:+s); e.target.value=""; };
   $("#idPhotoGo").onclick=runIdentify;
-  $("#idClear").onclick=()=>{ ID.photos=[null,null,null]; ID.result=null; $("#idResult").innerHTML=""; renderSlots(); setStatus(""); };
-  renderSlots(); renderCtx(); initQuickMatch();
+  $("#idClear").onclick=()=>{ clearMeta(); ID.seasonTouched=false; ID.season=""; renderCtx(); ID.photos=[null,null,null]; ID.result=null; $("#idResult").innerHTML=""; renderSlots(); setStatus(""); };
+  renderSlots(); renderCtx(); renderMetaPills(); initQuickMatch();
 }
 
 /* ---- Offline Feature Quick-Match ---- */
@@ -1042,7 +1243,7 @@ function loadLeaflet(){
   });
   return leafletPromise;
 }
-const entryLL = e => (typeof e.lat==="number" && typeof e.lng==="number") ? [e.lat,e.lng] : (SPOT_LL[e.place]||null);
+const entryLL = e => (typeof e.lat==="number" && typeof e.lng==="number") ? [e.lat,e.lng] : (e.noPin ? null : (SPOT_LL[e.place]||null));
 function entrySeason(e){ const m = e.date ? (+e.date.split("-")[1])-1 : CUR; return SEASON_OF(m); }
 function filteredLog(){
   const q=mapFilter.q.trim().toLowerCase();
@@ -1064,7 +1265,7 @@ function popupHTML(e){
   return '<div style="min-width:170px;max-width:230px;font-family:Georgia,serif">'+(e.thumb?'<img src="'+e.thumb+'" alt="" style="display:block;width:100%;max-height:130px;object-fit:contain;background:#efe0bd;margin-bottom:4px">':'')
    +'<b style="font-size:16px">'+esc(p?p.n:e.plant)+'</b>'+(p?' <small style="text-transform:uppercase;font-weight:700">· '+tierOf(p)+'</small>':'')+'<br><small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+'</small><br><small>📍 '+esc(e.place||"Ketchikan area")+(SPOT_LL[e.place]&&e.lat==null?' (approx. spot)':'')+'</small>'
    +(e.habitat?'<br><small>Habitat: '+esc(FHAB_LABEL[e.habitat]||e.habitat)+'</small>':'')+(e.amount?'<br><small>Amount: '+esc(e.amount)+'</small>':'')
-   +(e.notes?'<div style="margin-top:3px;font-style:italic">'+esc(e.notes)+'</div>':'')
+   +(entryGpsLine(e)?'<br><small>📍 '+esc(entryGpsLine(e))+'</small>':'')+(e.season?'<br><small>Season: '+esc(SEASON_LABEL[e.season]||e.season)+'</small>':'')+(e.notes?'<div style="margin-top:3px;font-style:italic">'+esc(e.notes)+'</div>':'')
    +'<div style="margin-top:5px">'+(p?'<button class="btn alt sm popOpen" data-id="'+esc(e.plant)+'" style="padding:2px 8px">Open in Dex</button> ':'')+'<button class="btn alt sm popDel" data-id="'+esc(e.id)+'" style="padding:2px 8px">Delete</button></div></div>';
 }
 async function initMap(){
@@ -1075,7 +1276,7 @@ async function initMap(){
   MAP = L.map(el, {scrollWheelZoom:false}).setView(KETCHIKAN, 11);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {maxZoom:18, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(MAP);
   MARKERS = L.layerGroup().addTo(MAP);
-  MAP.on("click", ev=>{ if(!PLACING) return; setPending(ev.latlng.lat, ev.latlng.lng, "Dropped pin"); stopPlacing(); });
+  MAP.on("click", ev=>{ if(!PLACING) return; setPending(ev.latlng.lat, ev.latlng.lng, "Dropped pin"); META_FORM.pinSrc="manual"; META_FORM.noPin=false; stopPlacing(); });
   el.addEventListener("click", ev=>{ const t=ev.target.closest(".popOpen,.popDel"); if(!t) return; if(t.classList.contains("popOpen")) openPlant(t.dataset.id); else deleteFind(t.dataset.id); });
   renderMarkers(true);
   setTimeout(()=>MAP.invalidateSize(), 80);
@@ -1097,7 +1298,7 @@ function stopPlacing(){ PLACING=false; $("#mapWrap").classList.remove("placing")
 function useMyLocation(cb){
   if(!navigator.geolocation){ toast("Location isn't available in this browser. Drop a pin instead."); return; }
   toast("Finding your location…");
-  navigator.geolocation.getCurrentPosition(p=>{ setPending(p.coords.latitude, p.coords.longitude, "±"+Math.round(p.coords.accuracy)+" m"); if(MAP) MAP.setView([p.coords.latitude,p.coords.longitude], 14); if(cb) cb(); },
+  navigator.geolocation.getCurrentPosition(p=>{ setPending(p.coords.latitude, p.coords.longitude, "±"+Math.round(p.coords.accuracy)+" m"); META_FORM.pinSrc="current"; META_FORM.noPin=false; if(MAP) MAP.setView([p.coords.latitude,p.coords.longitude], 14); if(cb) cb(); },
     ()=>toast("Location not available or not allowed. Drop a pin on the map instead."), {enableHighAccuracy:true, timeout:12000});
 }
 function deleteFind(id){ save(LOG_KEY, getLog().filter(e=>e.id!==id)); renderLog(); renderGuide(); toast("Find removed."); }
@@ -1110,10 +1311,11 @@ function startFindFromIdentify(id, thumb){
   showView("map");
   $("#f-plant").value=id; $("#f-date").value=today();
   const d=new Date(); $("#f-time").value=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
+  const mm=applyMetaToForm();
   if(ID.hab) $("#f-habitat").value=ID.hab;
   if(thumb) makeThumb(thumb).then(t=>{ FIND.pendingThumb=t; $("#thumbPrev").src=t; $("#thumbPrev").hidden=false; }).catch(()=>{});
   $("#logForm").scrollIntoView({behavior:"smooth", block:"start"});
-  toast("Check the details, set a location, then save.");
+  toast(mm && mm.gps ? "Filled in from your photo — check the details, then save." : mm ? "Filled in from your photo. No GPS in it, so drop a pin if you want one." : "Check the details, set a location, then save.");
 }
 function renderLog(){
   const log = filteredLog().slice().sort((a,b)=>(b.date||"").localeCompare(a.date||""));
@@ -1124,7 +1326,7 @@ function renderLog(){
   $("#mapCount").textContent = mapped+" pinned";
   $("#entries").innerHTML = log.length ? log.map(e=>{
     const p = PLANTS.find(x=>x.id===e.plant);
-    return '<div class="entry" data-id="'+esc(e.id)+'"><img src="'+(e.thumb||('img/'+(p?p.id:"blueberry")+'.webp'))+'" alt="'+(e.thumb?"Find photo":"")+'"><div class="t"><b>'+esc(p?p.n:e.plant)+'</b>'+(p?' <span class="tier '+tierOf(p)+'">'+tierOf(p)+'</span>':'')+'<small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+' · '+esc(e.place)+(e.amount?' · '+esc(e.amount):'')+(entryLL(e)?' · 📍':'')+'</small>'+(e.notes?'<div class="nt">'+esc(e.notes)+'</div>':'')+'</div>'+(entryLL(e)?'<button class="x showpin" data-id="'+esc(e.id)+'" aria-label="Show on map" style="font-size:15px">📍</button>':'')+'<button class="x del" data-id="'+esc(e.id)+'" aria-label="Delete find">×</button></div>';
+    return '<div class="entry" data-id="'+esc(e.id)+'"><img src="'+(e.thumb||('img/'+(p?p.id:"blueberry")+'.webp'))+'" alt="'+(e.thumb?"Find photo":"")+'"><div class="t"><b>'+esc(p?p.n:e.plant)+'</b>'+(p?' <span class="tier '+tierOf(p)+'">'+tierOf(p)+'</span>':'')+'<small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+' · '+esc(e.place)+(e.amount?' · '+esc(e.amount):'')+(entryLL(e)?' · 📍':'')+'</small>'+(entryGpsLine(e)?'<span class="mg2">'+esc(entryGpsLine(e))+(e.season?' · '+esc(SEASON_LABEL[e.season]||e.season):'')+'</span>':'')+(e.notes?'<div class="nt">'+esc(e.notes)+'</div>':'')+'</div>'+(entryLL(e)?'<button class="x showpin" data-id="'+esc(e.id)+'" aria-label="Show on map" style="font-size:15px">📍</button>':'')+'<button class="x del" data-id="'+esc(e.id)+'" aria-label="Delete find">×</button></div>';
   }).join("") : '<p class="empty">'+(all.length?'No finds match these filters.':'No finds yet. Log your first Ketchikan plant or berry above, or save one from Identify.')+'</p>';
   $$("#entries .del").forEach(x=>x.onclick=()=>deleteFind(x.dataset.id));
   $$("#entries .showpin").forEach(x=>x.onclick=()=>{ const e=getLog().find(y=>y.id===x.dataset.id); const ll=e&&entryLL(e); if(ll&&MAP){ MAP.setView(ll,14); $("#findmap").scrollIntoView({behavior:"smooth"}); MARKERS.eachLayer(m=>{ if(m.getLatLng && Math.abs(m.getLatLng().lat-ll[0])<1e-6) m.openPopup(); }); } });
@@ -1144,23 +1346,24 @@ function initLog(){
   $("#mapQ").oninput=e=>{ mapFilter.q=e.target.value; renderLog(); };
   $("#useLoc").onclick=()=>useMyLocation();
   $("#dropPin").onclick=()=>{ if(!MAP){ toast("The map isn't loaded. Use “Use my location” instead."); return; } PLACING=!PLACING; $("#mapWrap").classList.toggle("placing",PLACING); $("#dropPin").textContent=PLACING?"Tap the map to place your pin":"📌 Drop a pin on the map"; if(PLACING){ $("#findmap").scrollIntoView({behavior:"smooth", block:"center"}); toast("Tap the map where you found the plant."); } };
-  $("#clearPin").onclick=()=>{ PENDING=null; $("#pinInfo").textContent=NOPIN; renderMarkers(false); };
+  $("#clearPin").onclick=()=>{ PENDING=null; META_FORM.pinSrc=null; if(META_FORM.from) META_FORM.noPin=true; $("#pinInfo").textContent=NOPIN; renderMarkers(false); };
   $("#thumbBtn").onclick=()=>$("#thumbPick").click();
   $("#thumbPick").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ FIND.pendingThumb=await makeThumb(await shrinkImage(await fileToDataURL(f), 800)); $("#thumbPrev").src=FIND.pendingThumb; $("#thumbPrev").hidden=false; }catch(err){ toast(err.message);} e.target.value=""; };
   $("#logForm").onsubmit = e=>{
     e.preventDefault();
     const placeSel = $("#f-place").value, other = $("#f-other").value.trim();
-    const place = placeSel.startsWith("Other") ? (other||"Other") : placeSel;
+    const place = placeSel.startsWith("Other") ? (other||"Other") : placeSel==="__nopin__" ? (other||"Ketchikan area") : placeSel;
     const log = getLog();
     const ent = {id: Date.now().toString(36)+Math.random().toString(36).slice(2,6), plant:$("#f-plant").value, date:$("#f-date").value||today(), place, amount: $("#f-amount").value.trim(), notes: $("#f-notes").value.trim()};
     if($("#f-time").value) ent.time=$("#f-time").value;
     if($("#f-habitat").value) ent.habitat=$("#f-habitat").value;
     if(PENDING){ ent.lat=PENDING.lat; ent.lng=PENDING.lng; }
     if(FIND.pendingThumb) ent.thumb=FIND.pendingThumb;
+    metaEntryFields(ent, placeSel);
     log.push(ent);
-    if(save(LOG_KEY, log)){ toast("Find saved to your map & log."); clearFindForm(); renderLog(); renderGuide(); renderMarkers(true); }
+    if(save(LOG_KEY, log)){ toast("Find saved to your map & log."); clearFindForm(); resetMetaForm(); renderLog(); renderGuide(); renderMarkers(true); }
   };
-  $("#f-place").onchange = ()=>{ $("#otherWrap").hidden = !$("#f-place").value.startsWith("Other"); };
+  $("#f-place").onchange = ()=>{ $("#otherWrap").hidden = !($("#f-place").value.startsWith("Other")||$("#f-place").value==="__nopin__"); };
   $("#prepReset").onclick=()=>{ const s=store(PREP_KEY,{}); Object.keys(s).forEach(k=>{ if(k.startsWith(prepSeason+"-")) delete s[k]; }); save(PREP_KEY,s); renderPrep(); toast("Checklist reset."); };
 }
 
