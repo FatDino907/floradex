@@ -418,7 +418,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
   <div class="monthbar" id="monthbar"></div>
   <div class="jpage"><h2 id="calTitle"></h2><p class="note" id="calCount" style="text-align:center"></p><div class="chips" id="calNow" style="flex-wrap:wrap;justify-content:center"></div></div>
   <div class="jpage" style="overflow-x:auto"><div id="calTable"></div>
-    <div class="legend"><span><i style="background:var(--pine)"></i>Peak window</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Early / late</span><span><i></i>Out of season</span><span>⚠ caution</span></div>
+    <div class="legend"><span><i style="background:var(--pine)"></i>Peak window</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Early / late</span><span><i></i>Out of season</span><span>⚠ caution or not for eating</span></div>
   </div>
   <div class="sec"><h4><svg><use href="#i-season"/></svg>Season notes</h4><p>Spring brings fiddleheads, nettles, devil’s club shoots and then spruce and hemlock tips. Salmonberries start the summer berry run, followed by blueberries, huckleberries and nagoonberries. Fall is for highbush cranberries, bog cranberries and rose hips, which sweeten after frost.</p></div>
   </div>
@@ -1024,7 +1024,7 @@ function openPlant(id){
    '<div class="shead">'+plantBadge(p.id)+'<div><h2>'+esc(p.n)+'</h2><div class="sci">'+esc(p.s)+'</div></div></div><div class="badges"><span class="badge '+USE[u][2]+'">'+icon(u==="edible"?"leaf":"safety")+USE[u][0]+'</span>'+p.se.map(s=>'<span class="badge'+(s==="fall"?" rust":s==="winter"?" blue":"")+'">'+icon(s)+s+'</span>').join("")+'</div>'+
    '<div class="credit">'+(photo? (painted?"": "") : (p.credit?esc(p.credit):(painted?"Illustration: original Strawberry Hills botanical artwork":"Photo: "+esc(CREDITS[p.id]||""))))+'</div>'+
    (photo && painted ? '<figure class="illfig"><img src="img/'+p.id+'.webp" alt="'+esc(p.n)+' illustration" loading="lazy"><figcaption>Illustration: original Strawberry Hills botanical artwork</figcaption></figure>' : '')+
-   '<div class="sec"><h4>'+icon("calendar")+'Ketchikan foraging window</h4>'+timelineHTML(p.m)+'<div class="legend"><span><i style="background:var(--pine)"></i>Peak window</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Early / late</span><span><i></i>Out of season</span></div></div>'+
+   '<div class="sec"><h4>'+icon("calendar")+(useOf(p)==="edible"?"Ketchikan foraging window":"When you’ll see it in Ketchikan")+'</h4>'+timelineHTML(p.m)+'<div class="legend"><span><i style="background:var(--pine)"></i>'+(useOf(p)==="edible"?"Peak window":"Most noticeable")+'</span><span><i style="background:color-mix(in srgb,var(--pine) 45%,var(--paper2))"></i>Early / late</span><span><i></i>Out of season</span></div></div>'+
    '<div class="sec"><h4>'+icon("basket")+'Harvest</h4><p><b>'+esc(p.part)+'</b></p><p>'+esc(p.prep)+'</p></div>'+
    '<div class="sec"><h4>'+icon("eye")+'How to know it</h4><p>'+esc(p.fid)+'</p></div>'+
    '<div class="sec"><h4>'+icon("habitat")+'Where it grows</h4><p>'+esc(p.hab)+' '+p.spots.map(esc).join(" · ")+'</p></div>'+
@@ -1040,7 +1040,7 @@ function renderCalendar(){
   $("#monthbar").innerHTML = MONTHS.map((mn,i)=>'<button data-m="'+i+'" class="'+(i===calMonth?"on ":"")+(i===CUR?"cur":"")+'" aria-pressed="'+(i===calMonth)+'">'+ML[i]+'</button>').join("");
   $$("#monthbar button").forEach(b=>b.onclick=()=>{calMonth=+b.dataset.m; renderCalendar();});
   const here = PLANTS.filter(p=>p.m[calMonth]>0);
-  $("#calTitle").textContent = MONTHS[calMonth]+" foraging windows";
+  $("#calTitle").textContent = MONTHS[calMonth]+": plants in season";
   $("#calCount").textContent = here.length+" of "+PLANTS.length+" plants in season or showing";
   $("#calNow").innerHTML = here.sort((a,b)=>b.m[calMonth]-a.m[calMonth]).map(p=>'<button class="chp" data-id="'+p.id+'">'+esc(p.n)+(useOf(p)!=="edible"?" ⚠":"")+'</button>').join("");
   $$("#calNow .chp").forEach(b=>b.onclick=()=>openPlant(b.dataset.id));
