@@ -563,7 +563,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 </main>
 <nav class="tabs" aria-label="Main">
   <button class="tab" data-view="map" aria-pressed="true"><svg><use href="#i-map"/></svg><span>Map</span></button>
-  <button class="tab" data-view="guide" aria-pressed="false"><svg><use href="#i-leafbook"/></svg><span>Dex</span></button>
+  <button class="tab" data-view="guide" aria-pressed="false"><svg><use href="#i-leafbook"/></svg><span>FloraDex</span></button>
   <button class="tab" data-view="identify" aria-pressed="false"><svg><use href="#i-camera"/></svg><span>Identify</span></button>
   <button class="tab" data-view="settings" aria-pressed="false"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
 </nav>
@@ -1477,7 +1477,7 @@ function renderResult(){
    + (r.look?'<div class="sec"><h4>'+icon("safety")+'Lookalike warnings</h4><p>'+esc(r.look)+'</p></div>':'')
    + (r.note?'<p>'+esc(r.note)+'</p>':'')
    + (r.matches.length>1?'<div class="sec alt"><h4>Other possibilities</h4><div class="calls">'+r.matches.slice(1).map(m=>{ const x=PLANTS.find(y=>y.id===m.id); return '<button class="cm" data-id="'+m.id+'">'+plantBadge(m.id)+'<span style="flex:1"><b>'+esc(x.n)+'</b> <span class="tier '+tierOf(x)+'">'+tierOf(x)+'</span>'+(m.why?'<br><small>'+esc(m.why)+'</small>':'')+'</span>'+(m.pct!=null?'<span class="pc">'+m.pct+'%</span>':'')+'</button>'; }).join("")+'</div></div>':'')
-   + compareHTML(r, thumb) + '<div class="brow"><button class="btn" id="saveFind">📍 Save to Finds Map</button><button class="btn alt" id="openTop">Open in Dex</button></div>'
+   + compareHTML(r, thumb) + '<div class="brow"><button class="btn" id="saveFind">📍 Save to Finds Map</button><button class="btn alt" id="openTop">Open in FloraDex</button></div>'
    + '<p class="note">AI suggestions can be wrong. Never eat a wild plant or berry unless it has been identified with certainty — compare with the Dex entry first.</p></div>';
   $("#saveFind").onclick=()=>startFindFromIdentify(top.id, thumb);
   bindCompare();
