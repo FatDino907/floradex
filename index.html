@@ -1183,7 +1183,7 @@ function renderMetaPills(){
     else h+='<div class="ml"><b>No date in '+noun.toLowerCase()+'</b></div>';
     if(m.gps && m.gpsSrc==="exif") h+='<div class="ml mg">📍 '+noun+' GPS: '+gpsText(m.gps)+' (auto-pinned)'+(m.gps.alt!=null?' · '+m.gps.alt+' m':'')+'</div>';
     else if(m.gps && m.gpsSrc==="current") h+='<div class="ml mg">📍 Using your current location: '+gpsText(m.gps)+' (you chose this)</div>';
-    else h+='<div class="ml mn">No GPS in '+noun.toLowerCase()+' — tap Map to place pin manually</div>';
+    else h+='<div class="ml mn">This '+noun.toLowerCase()+' arrived without a location. '+(m.kind==="video"?"":NOGPS_TIP+" ")+'If you’re still at the plant, tap “Use current GPS”.</div>';
     h+='<div class="mb"><button type="button" class="btn alt sm metaCur">◎ Use current GPS</button>'+(META.override?'<button type="button" class="btn alt sm metaUndo">Undo current GPS</button>':'')+'</div>';
     el.innerHTML=h; el.hidden=false;
     const c=el.querySelector(".metaCur"); if(c) c.onclick=()=>{
@@ -1250,6 +1250,23 @@ function metaEntryFields(ent, placeSel){
     if(!PENDING && (placeSel==="__nopin__" || META_FORM.noPin && !SPOT_LL[ent.place])) ent.noPin = true;
   } else if(PENDING){ ent.gpsSource = META_FORM.pinSrc || "manual"; }
   if(placeSel==="__nopin__" && ent.place===placeSel) ent.place = $("#f-other").value.trim() || "Ketchikan area";
+}
+/* Photo added straight on the Log a find form: read its own date and GPS, like Identify does. A pin the user set is kept. */
+const NOGPS_TIP = "On iPhone, choose the photo from your library, tap Options in the photo picker, and turn Location on. Photos taken with the in-app camera button don’t include a location.";
+function applyPhotoToForm(m){
+  if(m.t && m.dateSrc==="exif"){ $("#f-date").value=metaYMD(m.t); $("#f-time").value=metaHM(m.t); }
+  const own = PENDING && META_FORM.pinSrc!=="exif";
+  if(own) return "kept";
+  if(m.gps){
+    ensureNoPinOption();
+    setPending(m.gps.lat, m.gps.lon, "from photo GPS"); META_FORM.pinSrc="exif"; META_FORM.noPin=false;
+    if(MAP) MAP.setView([m.gps.lat, m.gps.lon], 13);
+    $("#f-place").value="__nopin__"; $("#otherWrap").hidden=false; $("#f-other").value="Photo GPS location";
+    return "gps";
+  }
+  if(PENDING){ PENDING=null; META_FORM.pinSrc=null; if($("#f-other").value==="Photo GPS location") $("#f-other").value=""; renderMarkers(false); }
+  $("#pinInfo").textContent="This photo arrived without a location. "+NOGPS_TIP+" You can also use your location or drop a pin.";
+  return "none";
 }
 function resetMetaForm(){ META_FORM.from=null; META_FORM.pinSrc=null; META_FORM.noPin=false; }
 function entryGpsLine(e){
@@ -1710,7 +1727,7 @@ function initLog(){
   $("#dropPin").onclick=()=>{ if(!MAP){ toast("The map isn't loaded. Use “Use my location” instead."); return; } PLACING=!PLACING; $("#mapWrap").classList.toggle("placing",PLACING); $("#dropPin").textContent=PLACING?"Tap the map to place your pin":"📌 Drop a pin on the map"; if(PLACING){ $("#findmap").scrollIntoView({behavior:"smooth", block:"center"}); toast("Tap the map where you found the plant."); } };
   $("#clearPin").onclick=()=>{ PENDING=null; META_FORM.pinSrc=null; if(META_FORM.from) META_FORM.noPin=true; $("#pinInfo").textContent=NOPIN; renderMarkers(false); };
   $("#thumbBtn").onclick=()=>$("#thumbPick").click();
-  $("#thumbPick").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ FIND.pendingThumb=await makeThumb(await shrinkImage(await fileToDataURL(f), 800)); $("#thumbPrev").src=FIND.pendingThumb; $("#thumbPrev").hidden=false; }catch(err){ toast(err.message);} e.target.value=""; };
+  $("#thumbPick").onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ const pm=await photoMeta(f); FIND.pendingThumb=await makeThumb(await shrinkImage(await fileToDataURL(f), 800)); $("#thumbPrev").src=FIND.pendingThumb; $("#thumbPrev").hidden=false; const got=applyPhotoToForm(pm); toast(got==="gps"?"Photo added and pinned where it was taken.":got==="kept"?"Photo added. Your pin was kept.":"Photo added, but it has no location."); }catch(err){ toast(err.message);} e.target.value=""; };
   $("#logForm").onsubmit = e=>{
     e.preventDefault();
     const placeSel = $("#f-place").value, other = $("#f-other").value.trim();
