@@ -14,6 +14,7 @@
       const prep = lsJSON(PREP_KEY, null); if(prep && typeof prep==="object" && Object.keys(prep).length) out.push({ kind:"setting", record_id:"prep", data:{ value: prep } });
       const theme = localStorage.getItem(APP_CONFIG.storageKey + "-theme");
       if(theme) out.push({ kind:"setting", record_id:"theme", data:{ value: theme } });
+      if(window.FieldLook) window.FieldLook.readLocal().forEach(r=>out.push(r));
       return out;
     },
     async applyRemote(changes){
@@ -29,6 +30,7 @@
             if(c.deleted) return;
             const v = c.data && c.data.value; if(v){ try{ localStorage.setItem(APP_CONFIG.storageKey + "-theme", v); document.documentElement.setAttribute("data-theme", v); }catch(e){} }
           }
+          else if(c.record_id==="look"){ if(window.FieldLook) window.FieldLook.applyRemote(c); }
           else if(c.record_id==="prep" && !c.deleted && c.data && c.data.value){ const cur = lsJSON(PREP_KEY, {}); save(PREP_KEY, Object.assign({}, cur, c.data.value)); }
         }
       });

@@ -384,7 +384,49 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 .backupopt button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:10px 12px;background:none;border:0;box-shadow:none;color:var(--ink2);text-decoration:underline;cursor:pointer;font:inherit}
 .backupopt button:focus-visible,#keyOpt>summary:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:3px}
 .backupopt + .keyopt{margin-top:0}
+
+/* ===== ZAA-84 themes (unlock like ShroomDex) and release notes panel ===== */
+:root[data-theme="dark"]{--bg:#231a12;--panel:#2d2218;--paper2:#33271b;--ink:#f0e3c8;--ink2:#d9c39a;--mute:#bba886;--line:#6e5a40;--pine:#a9c08f;--red:#c46a43;--rust:#a9532f;--ochre:#d7a648;--deadly:#ff7d74;--pois:#e5915f;--unk:#dcbd5e;--notm:#a9b8c4;--berry:#e08a8f;--cedar:#c08a5a;color-scheme:dark}
+/* FloraDex plant-flavored palettes */
+:root[data-skin="moss"]{--bg:#dbe3c4;--panel:#edf1da;--paper2:#e3e9cd;--ink:#1f301c;--ink2:#3a5230;--mute:#4f5f3c;--line:#8a9a6c;--pine:#2c5a2a;--rust:#7a4620;--red:#7a4620;--ochre:#765c0e;--berry:#8a3440;--cedar:#6e4a28;color-scheme:light}
+:root[data-skin="rust"]{--bg:#ecd2b6;--panel:#f8e7d2;--paper2:#f2dcc0;--ink:#3a1d14;--ink2:#6a3218;--mute:#6e4a36;--line:#b07852;--pine:#4f5420;--rust:#9a3418;--red:#9a3418;--ochre:#85530a;--berry:#8e2a36;--cedar:#7a4424;color-scheme:light}
+:root[data-skin="gilded"]{--bg:#eee0e0;--panel:#fcf5ee;--paper2:#f6e9e2;--ink:#2a1714;--ink2:#6b4a14;--mute:#6a5236;--line:#b8963d;--pine:#2f4a30;--rust:#8e2233;--red:#8e2233;--ochre:#82600e;--berry:#8e2233;--cedar:#74462a;color-scheme:light}
+:root[data-skin="gilded"] .jpage,:root[data-skin="gilded"] .sheet{border-color:#7a5a12;box-shadow:inset 0 0 0 5px var(--panel),inset 0 0 0 7px #c9a443,inset 0 0 0 8px #7a5a12,3px 5px 0 rgba(20,12,6,.3)}
+:root[data-skin="gilded"] header h1{background:linear-gradient(180deg,#8a6414,#c9a443 45%,#6b4a0c);-webkit-background-clip:text;background-clip:text;color:transparent}
+:root[data-skin="moss"] .leaflet-tile-pane{filter:sepia(.15) saturate(.95) hue-rotate(10deg)}
+:root[data-skin="rust"] .leaflet-tile-pane{filter:sepia(.25) saturate(1.05)}
+
+.themes{margin-top:10px}
+.themes .looks{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.themes .lk{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:8px 10px;border-radius:3px;border:1.2px solid var(--line);background:var(--noise),var(--paper2);color:var(--ink);font:inherit;cursor:pointer;box-shadow:1px 2px 0 rgba(54,38,26,.14)}
+.themes .lk small{color:var(--ink2)}
+.themes .lk.on{border:2px solid var(--pine);box-shadow:inset 0 0 0 3px var(--paper2),inset 0 0 0 4px var(--pine)}
+.themes .lk[aria-disabled="true"]{border-style:dashed;cursor:default}
+.themes .lk[aria-disabled="true"] .sw{opacity:.55}
+.themes .sw{display:inline-flex;flex:0 0 auto;border:1px solid var(--ink2);border-radius:3px;overflow:hidden}
+.themes .sw i{display:block;width:16px;height:26px}
+.themes .tprog{font-size:.92em;color:var(--ink2);margin:6px 0 2px}
+.themes .tbar{height:8px;border:1px solid var(--line);border-radius:4px;background:var(--panel);overflow:hidden;margin:2px 0 4px}
+.themes .tbar i{display:block;height:100%;background:var(--pine)}
+.rnlink{margin-top:2px;margin-bottom:4px}
+#releaseHistory .sec{margin-top:10px}
+#releaseHistory h3{font-size:26px;text-align:center;margin:4px 0 6px}
+/* Night Journal: keep text readable on the lighter dark-mode accents */
+:root[data-theme="dark"] .tab[aria-pressed="true"],:root[data-theme="dark"] .chp.on,:root[data-theme="dark"] .monthbar button.on,:root[data-theme="dark"] .seg button.on,:root[data-theme="dark"] .cmp-tabs button.on{color:#231a12}
+:root[data-theme="dark"] .ribbon:not(.mig){color:#231a12;border-color:#231a12}
+:root[data-theme="dark"] .pininfo,:root[data-theme="dark"] .tilecue,:root[data-theme="dark"] .cue,:root[data-theme="dark"] .tl .lab span.cur,:root[data-theme="dark"] .metapill .mh,:root[data-theme="dark"] .metapill .mn,:root[data-theme="dark"] .callbtn .ci,:root[data-theme="dark"] .afbar b{color:#e2a07e!important}
+:root[data-theme="dark"] .badge.blue{--c:#9db8d6}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]) .tab[aria-pressed="true"],:root:not([data-theme="light"]) .chp.on,:root:not([data-theme="light"]) .monthbar button.on,:root:not([data-theme="light"]) .seg button.on,:root:not([data-theme="light"]) .cmp-tabs button.on{color:#231a12}
+:root:not([data-theme="light"]) .ribbon:not(.mig){color:#231a12;border-color:#231a12}
+:root:not([data-theme="light"]) .pininfo,:root:not([data-theme="light"]) .tilecue,:root:not([data-theme="light"]) .cue,:root:not([data-theme="light"]) .tl .lab span.cur,:root:not([data-theme="light"]) .metapill .mh,:root:not([data-theme="light"]) .metapill .mn,:root:not([data-theme="light"]) .callbtn .ci,:root:not([data-theme="light"]) .afbar b{color:#e2a07e!important}
+:root:not([data-theme="light"]) .badge.blue{--c:#9db8d6}
+}
+:root[data-theme="dark"] .badge.rust{--c:#e2a07e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.rust{--c:#e2a07e}}
 </style>
+<script>/* ZAA-84: apply saved journal theme before paint */try{(function(){var K="floradex",L=null;try{L=JSON.parse(localStorage.getItem(K+"-look")||"null")}catch(e){}var s=L&&L.skin;if(!s){var t=localStorage.getItem(K+"-theme");s=t==="dark"?"night":t==="light"?"parchment":"auto"}var r=document.documentElement;if(s==="night")r.setAttribute("data-theme","dark");else if(s!=="auto"){r.setAttribute("data-theme","light");if(s!=="parchment")r.setAttribute("data-skin",s)}})()}catch(e){}</script>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -553,7 +595,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
   <div class="jpage">
     <h2>About <span data-app-name>FloraDex</span></h2>
     <p><b data-app-name>FloraDex</b> is Elizabeth’s Southeast Alaska wild plant and berry field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and AvianDex.</p>
-    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.10)</h4><ul><li><b>New in v0.10:</b> optional login and sync with one email and password for FloraDex, AvianDex and ShroomDex Preview. The app works as before without signing in. API keys never sync.</li><li><b>Latest fixes:</b> the FloraDex and Identify tabs are merged into one FloraDex tab: identify by photo at the top, then the plant list, with leaf shape and berry or flower colour as filters on that list. The map has camera and upload buttons like ShroomDex: take one photo, or upload several and go through them one by one, each pinned from its own date and GPS and saved only after you confirm the plant. a photo added to Log a find now fills in its own date and location. After you save an identified plant, the photo area clears and is ready for the next one. The API key is a small option at the bottom of Settings. Map is the first tab and opens first.</li><li><b>New in v0.9:</b> real photos for comparing plants. Every plant page shows a real photo first, and the painting stays below it, labelled as an illustration.</li><li>51 more plants are added with real photos, so the guide now has 100 plants. Each has its growth-stage notes.</li><li>When you log a find, you pick the plant from a photo list you can search. Tap a plant to see a larger photo, key ID points and lookalike warnings before you choose it.</li><li>Identify results have a compare view: your photo beside the plant’s real photo, with buttons to switch between the possible matches and any poisonous lookalikes in the guide.</li><li>The small cartoon plant icons are replaced by each plant’s real photo or painting in the same round frame.</li><li>Poisonous plants added here, including western water hemlock, are marked not for eating. A photo match is never proof that a plant is safe to eat.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.8)</h4><ul><li><b>New in v0.8:</b> 19 more plants with paintings — deer fern, lady fern, western sword fern, licorice fern, spreading wood fern, bracken, field horsetail, Sitka alder, red elderberry, Sitka mountain-ash, rusty menziesia, copperbush, stink currant, trailing black currant, Pacific yew, five-leaved bramble, round-leaved sundew, beach pea, and purple foxglove. The guide now has 49 plants.</li><li>Each plant page has a Growth stages section: young shoot or seedling, mature flower or fruit, fall and winter, and the stage most easily confused.</li><li>Photo Identify considers growth stage, so a young shoot or a winter plant can still be matched.</li><li>Poisonous plants added here — bracken, red elderberry, Pacific yew, and purple foxglove — are marked not for eating.</li><li>More species were written and later added in v0.9 with real photos.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.7)</h4><ul><li><b>New in v0.7:</b> Salal, plus western redcedar, yellow-cedar, mountain hemlock, shore pine, red alder, black cottonwood and Pacific crabapple. Sitka spruce and western hemlock were already in the guide.</li><li>Photo ID can use Grok (xAI), Claude (Anthropic), OpenAI, Gemini (Google), or a custom OpenAI-compatible endpoint. Your saved Claude key is kept.</li><li>Optional shared email login and cloud sync. Until a Supabase project is connected, FloraDex stays local-only and keeps everything on this device.</li><li>Its own home-screen icon, so FloraDex is easy to tell apart from ShroomDex.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.6)</h4><ul><li><b>New in v0.6:</b> the Finds Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby finds.</li><li>Map · FloraDex · Settings navigation, matching the ShroomDex and AvianDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos are read like ShroomDex — the capture date, season and GPS come from the photo itself (EXIF), shown with the photo, used in the Claude prompt, and auto-pinned on the Finds Map. Your phone’s current location is never substituted.</li></ul></div>
+    
     <div class="sec"><h4><svg><use href="#i-fiddle"/></svg>Coming later</h4><ul><li>Season reminders before each foraging window opens</li><li>Links from the book’s seasonal Field Notes and recipe pages via QR codes</li></ul></div>
     <div class="sec dz"><h4><svg><use href="#i-safety"/></svg>Safety note</h4><p>Field notes and apps are aids, not guarantees. Never eat a wild mushroom, plant, or berry unless it has been identified with certainty. Harvest respectfully and only where permitted.</p></div>
     <p class="note">Windows are typical for the Ketchikan area and shift with weather from year to year.</p>
@@ -580,6 +622,9 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
     </div>
   </div>
 </details>
+<div class="backupopt rnlink" id="rnOpt"><div class="backuprow"><button type="button" id="rnBtn" aria-haspopup="dialog">Release notes</button></div></div>
+<div id="releaseHistory" hidden><h3>Release notes</h3><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.11)</h4><ul><li><b>New in v0.11:</b> journal themes you unlock as you log finds, like ShroomDex: Auto, Parchment, Night Journal, Fern Moss (unlocks at 5 finds), Berry Rust (10 finds) and Gilded Herbarium (30 finds). Pick one under Appearance in Settings. Your current look and the light / dark switch work as before.</li><li>The “In this version” boxes in Settings are now one small “Release notes” link at the very bottom of Settings. Tap it to read the full history, newest first.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.10)</h4><ul><li><b>New in v0.10:</b> optional login and sync with one email and password for FloraDex, AvianDex and ShroomDex Preview. The app works as before without signing in. API keys never sync.</li><li><b>Latest fixes:</b> the FloraDex and Identify tabs are merged into one FloraDex tab: identify by photo at the top, then the plant list, with leaf shape and berry or flower colour as filters on that list. The map has camera and upload buttons like ShroomDex: take one photo, or upload several and go through them one by one, each pinned from its own date and GPS and saved only after you confirm the plant. a photo added to Log a find now fills in its own date and location. After you save an identified plant, the photo area clears and is ready for the next one. The API key is a small option at the bottom of Settings. Map is the first tab and opens first.</li><li><b>New in v0.9:</b> real photos for comparing plants. Every plant page shows a real photo first, and the painting stays below it, labelled as an illustration.</li><li>51 more plants are added with real photos, so the guide now has 100 plants. Each has its growth-stage notes.</li><li>When you log a find, you pick the plant from a photo list you can search. Tap a plant to see a larger photo, key ID points and lookalike warnings before you choose it.</li><li>Identify results have a compare view: your photo beside the plant’s real photo, with buttons to switch between the possible matches and any poisonous lookalikes in the guide.</li><li>The small cartoon plant icons are replaced by each plant’s real photo or painting in the same round frame.</li><li>Poisonous plants added here, including western water hemlock, are marked not for eating. A photo match is never proof that a plant is safe to eat.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.8)</h4><ul><li><b>New in v0.8:</b> 19 more plants with paintings — deer fern, lady fern, western sword fern, licorice fern, spreading wood fern, bracken, field horsetail, Sitka alder, red elderberry, Sitka mountain-ash, rusty menziesia, copperbush, stink currant, trailing black currant, Pacific yew, five-leaved bramble, round-leaved sundew, beach pea, and purple foxglove. The guide now has 49 plants.</li><li>Each plant page has a Growth stages section: young shoot or seedling, mature flower or fruit, fall and winter, and the stage most easily confused.</li><li>Photo Identify considers growth stage, so a young shoot or a winter plant can still be matched.</li><li>Poisonous plants added here — bracken, red elderberry, Pacific yew, and purple foxglove — are marked not for eating.</li><li>More species were written and later added in v0.9 with real photos.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.7)</h4><ul><li><b>New in v0.7:</b> Salal, plus western redcedar, yellow-cedar, mountain hemlock, shore pine, red alder, black cottonwood and Pacific crabapple. Sitka spruce and western hemlock were already in the guide.</li><li>Photo ID can use Grok (xAI), Claude (Anthropic), OpenAI, Gemini (Google), or a custom OpenAI-compatible endpoint. Your saved Claude key is kept.</li><li>Optional shared email login and cloud sync. Until a Supabase project is connected, FloraDex stays local-only and keeps everything on this device.</li><li>Its own home-screen icon, so FloraDex is easy to tell apart from ShroomDex.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.6)</h4><ul><li><b>New in v0.6:</b> the Finds Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby finds.</li><li>Map · FloraDex · Settings navigation, matching the ShroomDex and AvianDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos are read like ShroomDex — the capture date, season and GPS come from the photo itself (EXIF), shown with the photo, used in the Claude prompt, and auto-pinned on the Finds Map. Your phone’s current location is never substituted.</li></ul></div></div>
+
 </section>
 
 </main>
@@ -593,7 +638,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ===== APP NAME (FloraDex is the official name) ===== */
-const APP_CONFIG = { name: "FloraDex", subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.10", storageKey: "floradex" };
+const APP_CONFIG = { name: "FloraDex", subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.11", storageKey: "floradex" };
 const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "cloud": "Denis Barthel, CC BY-SA 3.0, via Wikimedia Commons", "goose": "Cwmhiraeth, CC BY-SA 3.0, via Wikimedia Commons", "yarrow": "Thayne Tuason, CC BY-SA 4.0, via Wikimedia Commons", "dock": "Matt Lavin, CC BY-SA 2.0, via Wikimedia Commons", "bunch": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "thimble": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"};
 
 const PHOTOS = {"spruce":{"src":"img/photo/spruce.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"redcedar":{"src":"img/photo/redcedar.webp","credit":"Chris Light, CC BY-SA 4.0, via Wikimedia Commons"},"yellowcedar":{"src":"img/photo/yellowcedar.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"mtnhemlock":{"src":"img/photo/mtnhemlock.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"shorepine":{"src":"img/photo/shorepine.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"redalder":{"src":"img/photo/redalder_leaves.webp","credit":"Casey H. Richart, CC BY 4.0, via iNaturalist","extra":[{"src":"img/photo/redalder_cones.webp","credit":"ellyne, CC0, via iNaturalist","label":"Cones"}]},"cottonwood":{"src":"img/photo/cottonwood_leaves.webp","credit":"Hilary Rose Dawson, CC BY 4.0, via iNaturalist"},"crabapple":{"src":"img/photo/crabapple.webp","credit":"Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons"},"deerfern":{"src":"img/photo/deerfern.webp","credit":"Hans Hillewaert, CC BY-SA 4.0, via Wikimedia Commons"},"ladyfern":{"src":"img/photo/ladyfern.webp","credit":"MPF, CC BY 2.5, via Wikimedia Commons"},"swordfern":{"src":"img/photo/swordfern.webp","credit":"Jami Dwyer, CC BY-SA 2.0, via Wikimedia Commons"},"licoricefern":{"src":"img/photo/licoricefern.webp","credit":"brewbooks from near Seattle, USA, CC BY-SA 2.0, via Wikimedia Commons"},"woodfern":{"src":"img/photo/woodfern.webp","credit":"Jason Grant, CC BY 4.0, via Wikimedia Commons"},"bracken":{"src":"img/photo/bracken.webp","credit":"Chris Light, CC BY-SA 4.0, via Wikimedia Commons"},"horsetail":{"src":"img/photo/horsetail.webp","credit":"MPF, CC BY-SA 3.0, via Wikimedia Commons"},"sitkaalder":{"src":"img/photo/sitkaalder.webp","credit":"Robert Flogaus-Faust, CC BY 4.0, via Wikimedia Commons"},"redelder":{"src":"img/photo/redelder.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"sitkaash":{"src":"img/photo/sitkaash.webp","credit":"Miguel Vieira from Walnut Creek, CA, USA, CC BY 2.0, via Wikimedia Commons"},"menziesia":{"src":"img/photo/menziesia.webp","credit":"Jason Hollinger, CC BY 2.0, via Wikimedia Commons"},"copperbush":{"src":"img/photo/copperbush.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"stinkcurrant":{"src":"img/photo/stinkcurrant.webp","credit":"Extemporalist, CC0, via Wikimedia Commons"},"trailcurrant":{"src":"img/photo/trailcurrant.webp","credit":"Robert Flogaus-Faust, CC BY 4.0, via Wikimedia Commons"},"pacificyew":{"src":"img/pacificyew_b.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons","extra":[{"src":"img/photo/pacificyew.webp","credit":"Jason Hollinger, CC BY 2.0, via Wikimedia Commons","label":"Red aril"}]},"fiveleaf":{"src":"img/photo/fiveleaf.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"sundew":{"src":"img/photo/sundew.webp","credit":"Petr Dlouhý, CC BY-SA 3.0, via Wikimedia Commons"},"beachpea":{"src":"img/photo/beachpea.webp","credit":"Louis Imbeau, CC BY 4.0, via Wikimedia Commons"},"foxglove":{"src":"img/photo/foxglove.webp","credit":"Gzen92, CC BY-SA 4.0, via Wikimedia Commons"},"maidenhair":{"src":"img/maidenhair.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"beechfern":{"src":"img/beechfern.webp","credit":"User:Griensteidl, CC BY-SA 3.0, via Wikimedia Commons"},"douglasmaple":{"src":"img/douglasmaple.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"bogblueberry":{"src":"img/bogblueberry.webp","credit":"David Gaya, CC BY-SA 2.5, via Wikimedia Commons"},"waterhemlock":{"src":"img/photo/waterhemlock_plant.webp","credit":"Tom Wainwright, CC BY 4.0, via iNaturalist","extra":[{"src":"img/waterhemlock.webp","credit":"Robert H. Mohlenbrock, USDA-NRCS PLANTS Database, Public domain, via Wikimedia Commons","label":"Flower cluster"},{"src":"img/waterhemlock_b.webp","credit":"N5jrn, CC BY-SA 4.0, via Wikimedia Commons","label":"Leaf detail"}]},"lingonberry":{"src":"img/lingonberry.webp","credit":"Jonas Bergsten, Public domain, via Wikimedia Commons"},"rosespirea":{"src":"img/rosespirea.webp","credit":"Joe Mabel, CC BY 4.0, via Wikimedia Commons"},"sitkawillow":{"src":"img/sitkawillow.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"sweetgale":{"src":"img/sweetgale.webp","credit":"Hajotthu, CC BY 3.0, via Wikimedia Commons"},"claspingtwisted":{"src":"img/claspingtwisted.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"rosytwisted":{"src":"img/rosytwisted.webp","credit":"Mount Rainier National Park from Ashford, WA, United States, Public domain, via Wikimedia Commons"},"falselily":{"src":"img/falselily.webp","credit":"NPS, Public domain, via Wikimedia Commons"},"foamflower":{"src":"img/foamflower.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"goatsbeard":{"src":"img/goatsbeard.webp","credit":"George Chernilevsky, Public domain, via Wikimedia Commons"},"chocolatelily":{"src":"img/chocolatelily.webp","credit":"National Park Service, Alaska Region, Public domain, via Wikimedia Commons"},"queenscup":{"src":"img/queenscup.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"goldthread":{"src":"img/goldthread.webp","credit":"Nolan Exe, CC BY 4.0, via iNaturalist"},"streamviolet":{"src":"img/streamviolet.webp","credit":"Stan Shebs, CC BY-SA 3.0, via Wikimedia Commons"},"candyflower":{"src":"img/candyflower.webp","credit":"Guerric Haché, CC0, via Wikimedia Commons"},"youthonage":{"src":"img/youthonage.webp","credit":"brewbooks from near Seattle, USA, CC BY-SA 2.0, via Wikimedia Commons"},"fringecups":{"src":"img/fringecups.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"twinflower":{"src":"img/twinflower.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"avens":{"src":"img/avens.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"singledelight":{"src":"img/singledelight.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"boglaurel":{"src":"img/boglaurel.webp","credit":"Matt Lavin from Bozeman, Montana, USA, CC BY-SA 2.0, via Wikimedia Commons"},"crowberry":{"src":"img/crowberry.webp","credit":"Maseltov, CC BY-SA 3.0 de, via Wikimedia Commons"},"buckbean":{"src":"img/buckbean.webp","credit":"Arnstein Rønning, CC BY 3.0, via Wikimedia Commons"},"cottongrass":{"src":"img/cottongrass.webp","credit":"Kim Hansen, CC BY-SA 3.0, via Wikimedia Commons"},"deercabbage":{"src":"img/deercabbage.webp","credit":"Andy Tasler. Courtesy of USDA FS PNW Research Station, Anchorage Forestry Sciences Lab, Public domain, via Wikimedia Commons"},"bogrosemary":{"src":"img/bogrosemary.webp","credit":"Mnolf, CC BY-SA 3.0, via Wikimedia Commons"},"swampgentian":{"src":"img/swampgentian.webp","credit":"Jason Hollinger, CC BY 2.0, via Wikimedia Commons"},"butterwort":{"src":"img/butterwort.webp","credit":"Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons"},"bogorchid":{"src":"img/bogorchid.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"seasandwort":{"src":"img/seasandwort.webp","credit":"Bjoertvedt, CC BY-SA 3.0, via Wikimedia Commons"},"beachstrawberry":{"src":"img/beachstrawberry.webp","credit":"阿橋 HQ, CC BY-SA 2.0, via Wikimedia Commons"},"arrowgrass":{"src":"img/photo/arrowgrass_plant.webp","credit":"shanebustapbj, CC0, via iNaturalist","extra":[{"src":"img/photo/arrowgrass_spikes.webp","credit":"kallummcdonald, CC0, via iNaturalist","label":"Seed spikes"}]},"scotslovage":{"src":"img/scotslovage.webp","credit":"Stemonitis, CC BY-SA 3.0, via Wikimedia Commons"},"seawatch":{"src":"img/seawatch.webp","credit":"Qwert1234, CC BY-SA 4.0, via Wikimedia Commons"},"dunegrass":{"src":"img/dunegrass.webp","credit":"Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons"},"shootingstar":{"src":"img/shootingstar.webp","credit":"Stan Shebs, CC BY-SA 3.0, via Wikimedia Commons"},"columbine":{"src":"img/columbine.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"nootkalupine":{"src":"img/nootkalupine.webp","credit":"User:Jutta234, CC BY-SA 3.0, via Wikimedia Commons"},"cowparsnip":{"src":"img/cowparsnip.webp","credit":"NPS, Public domain, via Wikimedia Commons"},"kneelingangelica":{"src":"img/kneelingangelica.webp","credit":"Qwert1234, CC BY-SA 3.0, via Wikimedia Commons"},"dwarffireweed":{"src":"img/dwarffireweed.webp","credit":"Meneerke bloem, CC BY-SA 4.0, via Wikimedia Commons"},"paintbrush":{"src":"img/paintbrush.webp","credit":"pfly from Pugetopolis, CC BY-SA 2.0, via Wikimedia Commons"},"orangehawkweed":{"src":"img/orangehawkweed.webp","credit":"Jörg Hempel, CC BY-SA 3.0 de, via Wikimedia Commons"},"creepingbuttercup":{"src":"img/creepingbuttercup.webp","credit":"NPS Photo, Public domain, via Wikimedia Commons"},"oxeyedaisy":{"src":"img/oxeyedaisy.webp","credit":"Екатерина Борисова, CC BY-SA 4.0, via Wikimedia Commons"},"knotweed":{"src":"img/knotweed.webp","credit":"W.carter, CC0, via Wikimedia Commons"},"europeanash":{"src":"img/europeanash.webp","credit":"Eeno11, CC BY-SA 3.0, via Wikimedia Commons"}};
@@ -2230,7 +2275,119 @@ document.addEventListener("DOMContentLoaded", ()=>{
 });
 
 </script>
-<script src="field-sync.js?v=0.10"></script>
-<script src="field-sync-app.js?v=0.10"></script>
+<script>
+/* ===== ZAA-84: unlockable journal themes (ShroomDex tiers, unlocked by logged finds) ===== */
+(function(){
+  const KIND = "plant", NOUN = "plant", PLURAL = "plants";
+  const KEY = APP_CONFIG.storageKey, LOOK = KEY + "-look", THEME = KEY + "-theme";
+  /* ---- Theme unlocks: one small self-contained place. A future field journal can replace FieldThemeUnlock. ---- */
+  const FieldThemeUnlock = {
+    need: { moss: 5, rust: 10, gilded: 30 },          // logged finds needed, using ShroomDex's Level 5 / 10 / 30 tiers
+    count(){ let log = []; try{ log = getLog() || []; }catch(e){} return log.filter(e => e && e.plant).length; },
+    unlocked(id){ const n = this.need[id]; return !n || this.count() >= n; },
+    text(id){ const n = this.need[id]; const c = this.count(); return "Unlocks at " + n + " finds" + (c < n ? " (" + c + " so far)" : ""); }
+  };
+  window.FieldThemeUnlock = FieldThemeUnlock;
+  const SKINS = [
+    {id:"auto", n:"Auto", d:"Parchment by day, Night Journal when your phone is in dark mode", sw:["#ecdfc2","#231a12","#8c3b20"]},
+    {id:"parchment", n:"Parchment", d:"The classic field journal", sw:["#ecdfc2","#36261a","#8c3b20"]},
+    {id:"night", n:"Night Journal", d:"Lamp-lit pages for dark evenings", sw:["#231a12","#f0e3c8","#c46a43"]},
+    {id:"moss", n:"Fern Moss", d:"Deep rainforest greens, like moss under the ferns", sw:["#dbe3c4","#1f301c","#2c5a2a"]},
+    {id:"rust", n:"Berry Rust", d:"Warm autumn rust, like late berries and turning leaves", sw:["#ecd2b6","#3a1d14","#9a3418"]},
+    {id:"gilded", n:"Gilded Herbarium", d:"Cream pages with gold trim and strawberry red", sw:["#eee0e0","#2a1714","#b8963d"]}
+  ];
+  const byIdSkin = id => SKINS.find(s=>s.id===id);
+  const unlocked = s => FieldThemeUnlock.unlocked(s.id);
+  const reqTxt = s => FieldThemeUnlock.text(s.id);
+  function readLook(){
+    let L = null; try{ L = JSON.parse(localStorage.getItem(LOOK) || "null"); }catch(e){}
+    if(L && byIdSkin(L.skin)) return L;
+    let t = null; try{ t = localStorage.getItem(THEME); }catch(e){}
+    return { skin: t==="dark" ? "night" : t==="light" ? "parchment" : "auto", light: "parchment" };
+  }
+  function effectiveDark(skin){ if(skin==="night") return true; if(skin==="auto"){ const t = document.documentElement.getAttribute("data-theme"); if(t) return t==="dark"; return matchMedia("(prefers-color-scheme:dark)").matches; } return false; }
+  function apply(L){
+    const r = document.documentElement; r.removeAttribute("data-skin");
+    if(L.skin==="auto"){ /* leave the saved light/dark choice as it is */ }
+    else if(L.skin==="night") r.setAttribute("data-theme","dark");
+    else { r.setAttribute("data-theme","light"); if(L.skin!=="parchment") r.setAttribute("data-skin", L.skin); }
+  }
+  function saveLook(L){ try{ localStorage.setItem(LOOK, JSON.stringify(L)); }catch(e){} }
+  function choose(id){
+    const s = byIdSkin(id); if(!s || !unlocked(s)) return false;
+    const L = readLook(); L.skin = id; if(id!=="night" && id!=="auto") L.light = id;
+    saveLook(L);
+    const r = document.documentElement;
+    if(id==="auto"){ r.removeAttribute("data-skin"); r.removeAttribute("data-theme"); try{ localStorage.removeItem(THEME); }catch(e){} }
+    else { apply(L); try{ localStorage.setItem(THEME, id==="night" ? "dark" : "light"); }catch(e){} }
+    if(id!=="auto") apply(L);
+    renderThemes(); return true;
+  }
+  // Keep the look in step when the light/dark switch (or a synced appearance) changes data-theme.
+  function reconcile(){
+    const L = readLook(); const t = document.documentElement.getAttribute("data-theme");
+    let ch = false;
+    if(t==="dark" && L.skin!=="night"){ if(L.skin!=="auto") L.light = L.skin; L.skin = "night"; ch = true; }
+    else if(t==="light" && (L.skin==="night" || L.skin==="auto")){ L.skin = (L.light && byIdSkin(L.light) && L.light!=="night" && unlocked(byIdSkin(L.light))) ? L.light : "parchment"; ch = true; }
+    else if(!t && L.skin!=="auto"){ L.skin = "auto"; ch = true; }
+    if(ch) saveLook(L);
+    const L2 = readLook();
+    if(L2.skin!=="auto") apply(L2); else document.documentElement.removeAttribute("data-skin");
+    renderThemes();
+  }
+  function checkLocked(){
+    const L = readLook(); const s = byIdSkin(L.skin);
+    apply(readLook());
+  }
+  function esc(x){ return String(x).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+  function renderThemes(){
+    const host = document.getElementById("themePick"); if(!host) return;
+    const L = readLook();
+    const cur = L.skin==="auto" ? "auto" : L.skin;
+    const c = FieldThemeUnlock.count();
+    host.innerHTML = '<p class="tprog">' + c + ' finds logged. Themes unlock as you log more.</p>'
+      + '<div class="looks">' + SKINS.map(s=>{ const u = unlocked(s), on = cur===s.id; return '<button type="button" class="lk' + (on?' on':'') + '" data-skin-pick="' + s.id + '" ' + (u?'':'aria-disabled="true"') + ' aria-pressed="' + on + '"><span class="sw">' + s.sw.map(c=>'<i style="background:' + c + '"></i>').join("") + '</span><span><b>' + esc(s.n) + (on?' ✓':'') + '</b><br><small>' + (u ? esc(s.d || "Unlocked") : '🔒 ' + esc(reqTxt(s))) + '</small></span></button>'; }).join("") + '</div>';
+  }
+  function buildPicker(){
+    const btn = document.getElementById("themeSet"); if(!btn) return;
+    const sec = btn.closest(".sec"); if(!sec || document.getElementById("themePick")) return;
+    const wrap = document.createElement("div"); wrap.className = "themes";
+    wrap.innerHTML = '<h4 style="margin-top:12px">Journal themes</h4><div id="themePick"></div>';
+    sec.appendChild(wrap);
+    wrap.addEventListener("click", e=>{ const b = e.target.closest("[data-skin-pick]"); if(!b) return; const s = byIdSkin(b.dataset.skinPick); if(!unlocked(s)){ toast(reqTxt(s) + "."); return; } choose(s.id); toast(s.n + " theme on."); });
+  }
+  // Light/dark switch: same as before, plus keep the theme choice in step.
+  function hookSwitch(){
+    const h = ()=>{ setTimeout(reconcile, 0); };
+    ["theme","themeSet"].forEach(id=>{ const b = document.getElementById(id); if(b) b.addEventListener("click", h); });
+  }
+  window.FieldLook = {
+    readLocal(){ const out = []; let raw = null; try{ raw = localStorage.getItem(LOOK); }catch(e){} if(raw){ try{ const L = JSON.parse(raw); if(L && byIdSkin(L.skin)) out.push({ kind:"setting", record_id:"look", data:{ value: L } }); }catch(e){} } return out; },
+    applyRemote(c){ if(!c || c.deleted || !c.data || !c.data.value || !byIdSkin(c.data.value.skin)) return; const L = { skin: c.data.value.skin, light: c.data.value.light || "parchment" }; saveLook(L); if(L.skin==="auto"){ document.documentElement.removeAttribute("data-theme"); document.documentElement.removeAttribute("data-skin"); try{ localStorage.removeItem(THEME); }catch(e){} } else { try{ localStorage.setItem(THEME, L.skin==="night" ? "dark" : "light"); }catch(e){} } checkLocked(); renderThemes(); },
+    refresh(){ checkLocked(); renderThemes(); }
+  };
+  function init(){
+    buildPicker(); hookSwitch(); checkLocked(); renderThemes();
+    new MutationObserver(()=>{ const L = readLook(); const t = document.documentElement.getAttribute("data-theme"); const sk = document.documentElement.getAttribute("data-skin");
+      // synced appearance or other change: if data-theme disagrees with the chosen skin, follow data-theme
+      if(L.skin!=="auto" && ((t==="dark") !== (L.skin==="night") || !t)){ reconcile(); return; }
+      if(L.skin==="auto" && t && localStorage.getItem(LOOK)){ reconcile(); return; }
+      if(L.skin!=="auto" && L.skin!=="night" && L.skin!=="parchment" && sk!==L.skin && t!=="dark"){ apply(L); }
+    }).observe(document.documentElement, { attributes:true, attributeFilter:["data-theme"] });
+    document.querySelectorAll('.tab[data-view="settings"]').forEach(b=>b.addEventListener("click", ()=>{ checkLocked(); renderThemes(); }));
+  }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+
+<script>
+/* ZAA-84: release notes panel */
+(function(){
+  const b=document.getElementById("rnBtn"); if(!b) return;
+  b.addEventListener("click", ()=>{ const h=document.getElementById("releaseHistory"); openSheet(h.innerHTML); const sh=document.querySelector("#ovl .sheet"); if(sh){ sh.setAttribute("aria-label","Release notes"); const x=sh.querySelector(".close"); if(x) x.focus(); } });
+})();
+</script>
+<script src="field-sync.js?v=0.11"></script>
+<script src="field-sync-app.js?v=0.11"></script>
 </body>
 </html>
