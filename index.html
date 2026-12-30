@@ -173,6 +173,7 @@ textarea.f{min-height:64px;resize:vertical}
 .note{font:italic 13.5px var(--fbody);color:var(--ink2)}
 .foot{margin-top:18px;padding-top:14px;background:var(--flour) center top/150px 11px no-repeat;font:italic 12.5px var(--fbody);color:var(--ink2);text-align:center}
 .toast{position:fixed;left:50%;transform:translateX(-50%) rotate(-1deg);bottom:92px;z-index:60;max-width:86%;border-radius:2px;border:1px solid var(--ink2);background:var(--noise),var(--panel);color:var(--ink);font:italic 14px/1.4 var(--fbody);padding:8px 12px;box-shadow:2px 3px 0 rgba(54,38,26,.22)}
+.keyopt{text-align:center;margin:10px 0 6px}.keyopt>summary{display:inline-block;list-style:none;cursor:pointer;color:var(--ink2);font-size:14px;text-decoration:underline;padding:12px 14px}.keyopt>summary::-webkit-details-marker{display:none}.keyopt .jpage{text-align:left;margin-top:6px}
 details.cr summary{cursor:pointer;color:var(--ink2)}
 details.cr ul{text-align:left;padding-left:18px;margin:6px 0}
 @media (min-width:900px){
@@ -440,6 +441,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 
 <section class="view" id="v-identify" aria-label="Identify" hidden>
   <div class="fam"><h2>Identify a Plant</h2><span>leaves · flowers · berries · stem</span></div>
+  <div class="jpage" id="idSaved" role="status" tabindex="-1" hidden style="text-align:center"></div>
   <div class="jpage" id="idPhotoPane">
     <h3 style="margin-top:0">Multi-feature Photo ID</h3>
     <p class="note">Add a photo of the <b>leaf / foliage</b> (the main clue), then optionally the flowers, berries or fruit, and the stem, bark or whole plant.</p>
@@ -508,21 +510,6 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 <section class="view" id="v-settings" aria-label="Settings" hidden>
   <div class="jpage">
     <h2>Settings</h2>
-    <div class="sec" id="aiProviderCard"><h4><svg><use href="#i-camera"/></svg>Photo ID · AI provider &amp; API key</h4>
-      <p class="note">Choose which AI identifies your plant photos, then paste that provider’s own API key. Keys are saved only in this browser on this device, sent only to the provider you chose when you identify, and never included in backups. A Claude key you already saved stays saved.</p>
-      <label class="f" for="providerSel">AI provider</label>
-      <select class="f" id="providerSel"></select>
-      <p class="note" id="providerSaved"></p>
-      <div id="customFields" hidden>
-        <label class="f" for="customBase">Custom endpoint base URL</label><input class="f" id="customBase" type="url" autocomplete="off" placeholder="https://your-server.example/v1">
-        <p class="note">Use an OpenAI-compatible endpoint. FloraDex calls <i>base URL</i>/chat/completions.</p>
-      </div>
-      <label class="f" for="keyIn" id="keyLabel">API key</label><input class="f" id="keyIn" type="password" autocomplete="off" placeholder="API key">
-      <label class="f" for="modelSel">Model</label><select class="f" id="modelSel"></select>
-      <div id="modelCustomWrap" hidden><label class="f" for="modelCustom">Model name</label><input class="f" id="modelCustom" type="text" autocomplete="off" placeholder="model name"></div>
-      <div class="brow"><button class="btn" id="keySave">Save &amp; test key</button><button class="btn alt" id="keyTest">Test saved key</button><button class="btn alt" id="keyRemove">Remove key</button></div>
-      <p class="status" id="keyStatus" role="status"></p>
-    </div>
     <div class="sec" id="cloudCard"><h4><svg><use href="#i-journal"/></svg>Shared email login · cloud sync</h4>
       <p class="note" id="sbStatus" role="status">Local-only until connected. Your finds, map pins, notes and settings stay safely on this device.</p>
       <label class="f" for="sbUrl">Supabase project URL</label><input class="f" id="sbUrl" type="url" autocomplete="off" placeholder="https://your-project.supabase.co">
@@ -545,20 +532,39 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
   <div class="jpage">
     <h2>About <span data-app-name>FloraDex</span></h2>
     <p><b data-app-name>FloraDex</b> is a <b>placeholder working title</b> for Elizabeth’s Southeast Alaska Wild Plant &amp; Berry Foraging field guide. It is part of the <i>Home Sweet Strawberry Hills</i> companion app family with ShroomDex and the bird watching &amp; migration guide.</p>
-    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.9)</h4><ul><li><b>New in v0.9:</b> real photos for comparing plants. Every plant page shows a real photo first, and the painting stays below it, labelled as an illustration.</li><li>51 more plants are added with real photos, so the guide now has 100 plants. Each has its growth-stage notes.</li><li>When you log a find, you pick the plant from a photo list you can search. Tap a plant to see a larger photo, key ID points and lookalike warnings before you choose it.</li><li>Identify results have a compare view: your photo beside the plant’s real photo, with buttons to switch between the possible matches and any poisonous lookalikes in the guide.</li><li>The small cartoon plant icons are replaced by each plant’s real photo or painting in the same round frame.</li><li>Poisonous plants added here, including western water hemlock, are marked not for eating. A photo match is never proof that a plant is safe to eat.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.8)</h4><ul><li><b>New in v0.8:</b> 19 more plants with paintings — deer fern, lady fern, western sword fern, licorice fern, spreading wood fern, bracken, field horsetail, Sitka alder, red elderberry, Sitka mountain-ash, rusty menziesia, copperbush, stink currant, trailing black currant, Pacific yew, five-leaved bramble, round-leaved sundew, beach pea, and purple foxglove. The guide now has 49 plants.</li><li>Each plant page has a Growth stages section: young shoot or seedling, mature flower or fruit, fall and winter, and the stage most easily confused.</li><li>Photo Identify considers growth stage, so a young shoot or a winter plant can still be matched.</li><li>Poisonous plants added here — bracken, red elderberry, Pacific yew, and purple foxglove — are marked not for eating.</li><li>More species were written and later added in v0.9 with real photos.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.7)</h4><ul><li><b>New in v0.7:</b> Salal, plus western redcedar, yellow-cedar, mountain hemlock, shore pine, red alder, black cottonwood and Pacific crabapple. Sitka spruce and western hemlock were already in the guide.</li><li>Photo ID can use Grok (xAI), Claude (Anthropic), OpenAI, Gemini (Google), or a custom OpenAI-compatible endpoint. Your saved Claude key is kept.</li><li>Optional shared email login and cloud sync. Until a Supabase project is connected, FloraDex stays local-only and keeps everything on this device.</li><li>Its own home-screen icon, so FloraDex is easy to tell apart from ShroomDex.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.6)</h4><ul><li><b>New in v0.6:</b> the Finds Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby finds.</li><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex and BirdDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos are read like ShroomDex — the capture date, season and GPS come from the photo itself (EXIF), shown on Identify, used in the Claude prompt, and auto-pinned on the Finds Map. Your phone’s current location is never substituted.</li></ul></div>
+    <div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.9)</h4><ul><li><b>Latest fixes:</b> a photo added to Log a find now fills in its own date and location. After you save an identified plant, Identify clears and is ready for the next one. The API key is a small option at the bottom of Settings. Map is the first tab and opens first.</li><li><b>New in v0.9:</b> real photos for comparing plants. Every plant page shows a real photo first, and the painting stays below it, labelled as an illustration.</li><li>51 more plants are added with real photos, so the guide now has 100 plants. Each has its growth-stage notes.</li><li>When you log a find, you pick the plant from a photo list you can search. Tap a plant to see a larger photo, key ID points and lookalike warnings before you choose it.</li><li>Identify results have a compare view: your photo beside the plant’s real photo, with buttons to switch between the possible matches and any poisonous lookalikes in the guide.</li><li>The small cartoon plant icons are replaced by each plant’s real photo or painting in the same round frame.</li><li>Poisonous plants added here, including western water hemlock, are marked not for eating. A photo match is never proof that a plant is safe to eat.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.8)</h4><ul><li><b>New in v0.8:</b> 19 more plants with paintings — deer fern, lady fern, western sword fern, licorice fern, spreading wood fern, bracken, field horsetail, Sitka alder, red elderberry, Sitka mountain-ash, rusty menziesia, copperbush, stink currant, trailing black currant, Pacific yew, five-leaved bramble, round-leaved sundew, beach pea, and purple foxglove. The guide now has 49 plants.</li><li>Each plant page has a Growth stages section: young shoot or seedling, mature flower or fruit, fall and winter, and the stage most easily confused.</li><li>Photo Identify considers growth stage, so a young shoot or a winter plant can still be matched.</li><li>Poisonous plants added here — bracken, red elderberry, Pacific yew, and purple foxglove — are marked not for eating.</li><li>More species were written and later added in v0.9 with real photos.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.7)</h4><ul><li><b>New in v0.7:</b> Salal, plus western redcedar, yellow-cedar, mountain hemlock, shore pine, red alder, black cottonwood and Pacific crabapple. Sitka spruce and western hemlock were already in the guide.</li><li>Photo ID can use Grok (xAI), Claude (Anthropic), OpenAI, Gemini (Google), or a custom OpenAI-compatible endpoint. Your saved Claude key is kept.</li><li>Optional shared email login and cloud sync. Until a Supabase project is connected, FloraDex stays local-only and keeps everything on this device.</li><li>Its own home-screen icon, so FloraDex is easy to tell apart from ShroomDex.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.6)</h4><ul><li><b>New in v0.6:</b> the Finds Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby finds.</li><li>Dex · Identify · Map · Settings navigation, matching the ShroomDex and BirdDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos are read like ShroomDex — the capture date, season and GPS come from the photo itself (EXIF), shown on Identify, used in the Claude prompt, and auto-pinned on the Finds Map. Your phone’s current location is never substituted.</li></ul></div>
     <div class="sec"><h4><svg><use href="#i-fiddle"/></svg>Coming later</h4><ul><li>Season reminders before each foraging window opens</li><li>Links from the book’s seasonal Field Notes and recipe pages via QR codes</li></ul></div>
     <div class="sec dz"><h4><svg><use href="#i-safety"/></svg>Safety note</h4><p>Field notes and apps are aids, not guarantees. Never eat a wild mushroom, plant, or berry unless it has been identified with certainty. Harvest respectfully and only where permitted.</p></div>
     <p class="note">Windows are typical for the Ketchikan area and shift with weather from year to year.</p>
     <details class="cr"><summary>Photo credits</summary><ul id="credits"></ul><li>Spruce tips, banner &amp; logo: original Strawberry Hills artwork.</li></details>
   </div>
 </div>
+<details class="keyopt" id="keyOpt"><summary>Auto-identify key</summary>
+  <div class="jpage">
+    <div class="sec" id="aiProviderCard">
+      <p class="note">Choose which AI identifies your plant photos, then paste that provider’s own API key. Keys are saved only in this browser on this device, sent only to the provider you chose when you identify, and never included in backups. A Claude key you already saved stays saved.</p>
+      <label class="f" for="providerSel">AI provider</label>
+      <select class="f" id="providerSel"></select>
+      <p class="note" id="providerSaved"></p>
+      <div id="customFields" hidden>
+        <label class="f" for="customBase">Custom endpoint base URL</label><input class="f" id="customBase" type="url" autocomplete="off" placeholder="https://your-server.example/v1">
+        <p class="note">Use an OpenAI-compatible endpoint. FloraDex calls <i>base URL</i>/chat/completions.</p>
+      </div>
+      <label class="f" for="keyIn" id="keyLabel">API key</label><input class="f" id="keyIn" type="password" autocomplete="off" placeholder="API key">
+      <label class="f" for="modelSel">Model</label><select class="f" id="modelSel"></select>
+      <div id="modelCustomWrap" hidden><label class="f" for="modelCustom">Model name</label><input class="f" id="modelCustom" type="text" autocomplete="off" placeholder="model name"></div>
+      <div class="brow"><button class="btn" id="keySave">Save &amp; test key</button><button class="btn alt" id="keyTest">Test saved key</button><button class="btn alt" id="keyRemove">Remove key</button></div>
+      <p class="status" id="keyStatus" role="status"></p>
+    </div>
+  </div>
+</details>
 </section>
 
 </main>
 <nav class="tabs" aria-label="Main">
-  <button class="tab" data-view="guide" aria-pressed="true"><svg><use href="#i-leafbook"/></svg><span>Dex</span></button>
+  <button class="tab" data-view="map" aria-pressed="true"><svg><use href="#i-map"/></svg><span>Map</span></button>
+  <button class="tab" data-view="guide" aria-pressed="false"><svg><use href="#i-leafbook"/></svg><span>Dex</span></button>
   <button class="tab" data-view="identify" aria-pressed="false"><svg><use href="#i-camera"/></svg><span>Identify</span></button>
-  <button class="tab" data-view="map" aria-pressed="false"><svg><use href="#i-map"/></svg><span>Map</span></button>
   <button class="tab" data-view="settings" aria-pressed="false"><svg><use href="#i-gear"/></svg><span>Settings</span></button>
 </nav>
 </div>
@@ -725,7 +731,7 @@ function timelineHTML(m, labels=true){
 }
 function miniHTML(m){ return '<div class="mini" aria-hidden="true">'+m.map((v,i)=>'<i class="'+(v>=3?"k":v>=1?"p":"")+(i===CUR?" cur":"")+'"></i>').join("")+'</div>'; }
 
-let view = "guide";
+let view = "map";
 function showView(v){
   view = v;
   $$(".tab").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.view===v)));
@@ -1324,12 +1330,13 @@ function updateIdButtons(){
   const hasKey = providerReady();
   $("#idPhotoGo").disabled = !ID.photos.some(Boolean) || ID.busy;
   $("#idPhotoGo").textContent = "Identify with "+P.short;
-  $("#idKeyNote").textContent = hasKey ? P.label+" ("+(providerModel()||"model not set")+") is ready. Your key stays only on this device." : "No "+P.label+" key saved yet. Choose a provider and add its key in Settings to identify photos; the offline Quick-Match below still works.";
+  $("#idKeyNote").textContent = hasKey ? P.label+" ("+(providerModel()||"model not set")+") is ready. Your key stays only on this device." : "No "+P.label+" key saved yet. Add one with “Auto-identify key” at the bottom of Settings to identify photos; the offline Quick-Match below still works.";
 }
 function setStatus(msg, spin){ const s=$("#idStatus"); s.innerHTML = msg ? ((spin?'<span class="spin"></span>':"")+esc(msg)) : ""; }
 
 async function setSlotPhoto(file, slot){
   if(!file) return;
+  $("#idSaved").hidden=true;
   if(!(/^image\//.test(file.type) || /\.(jpe?g|png|heic|webp)$/i.test(file.name))){ toast("Please choose a photo."); return; }
   let idx = slot!=null && !isNaN(slot) ? slot : ID.photos.findIndex(p=>!p);
   if(idx<0) idx=0;
@@ -1482,10 +1489,23 @@ function initIdentify(){
   $("#slotPick").onchange=e=>{ const s=e.target.dataset.slot; setSlotPhoto(e.target.files[0], s===""||s==null?null:+s); e.target.value=""; };
   $("#slotCam").onchange=e=>{ const s=e.target.dataset.slot; setSlotPhoto(e.target.files[0], s===""||s==null?null:+s); e.target.value=""; };
   $("#idPhotoGo").onclick=runIdentify;
-  $("#idClear").onclick=()=>{ clearMeta(); ID.seasonTouched=false; ID.season=""; renderCtx(); ID.photos=[null,null,null]; ID.result=null; $("#idResult").innerHTML=""; renderSlots(); setStatus(""); };
+  $("#idClear").onclick=()=>{ resetIdentify(); $("#idSaved").hidden=true; };
   renderSlots(); renderCtx(); renderMetaPills(); initQuickMatch();
 }
 
+/* Blank Identify screen: photos, details, habitat, season, results and quick-match choices */
+function resetIdentify(){
+  clearMeta(); ID.seasonTouched=false; ID.season=""; ID.hab=""; ID.photos=[null,null,null]; ID.result=null;
+  $("#idResult").innerHTML=""; renderCtx(); renderSlots(); setStatus("");
+  ["qmLeaf","qmBerry","qmHab"].forEach(id=>$("#"+id).value=""); renderQuickMatch();
+}
+/* After saving an identified plant: back to a fresh Identify screen with a short confirmation */
+function readyForNextId(plantId){
+  resetIdentify(); showView("identify");
+  const p=PLANTS.find(x=>x.id===plantId), el=$("#idSaved");
+  el.innerHTML='<h3 style="margin-top:0">✓ '+esc(p?p.n:"Find")+' saved</h3><p class="note">Ready for your next plant. Add a photo below.</p><div class="brow" style="justify-content:center"><button type="button" class="btn alt sm" id="savedMap">See it on the map</button></div>';
+  el.hidden=false; $("#savedMap").onclick=()=>{ el.hidden=true; showView("map"); };
+}
 /* ---- Offline Feature Quick-Match ---- */
 const QM = {
  leaf:{ salal:["oval"], redcedar:["needles"], yellowcedar:["needles"], mtnhemlock:["needles"], shorepine:["needles"], redalder:["toothed","oval"], cottonwood:["toothed","oval"], crabapple:["toothed","oval"], fiddle:["fern"], spruce:["needles"], hemlock:["needles"], salmonberry:["compound"], nagoon:["compound"], blueberry:["oval"], huckle:["oval"], bunch:["oval","whorl"], bogcran:["oval","tiny"], rose:["compound","toothed"], hbcran:["lobed","toothed"], devilsclub:["lobed","huge"], thimble:["lobed","huge"], nettle:["toothed"], labtea:["oval"], skunk:["huge"], cloud:["lobed"], goose:["narrow"], seabean:["narrow","none"], fireweed:["narrow"], dock:["narrow","huge"], yarrow:["fern","feathery"], deerfern:["fern"], ladyfern:["fern"], swordfern:["fern"], licoricefern:["fern"], woodfern:["fern"], bracken:["fern"], horsetail:["none"], sitkaalder:["toothed","oval"], redelder:["compound","toothed"], sitkaash:["compound","toothed"], menziesia:["oval"], copperbush:["oval","narrow"], stinkcurrant:["lobed","toothed"], trailcurrant:["lobed","toothed"], pacificyew:["needles"], fiveleaf:["compound","toothed"], sundew:["tiny"], beachpea:["compound"], foxglove:["oval","huge"], maidenhair:["fern"], beechfern:["fern"], douglasmaple:["lobed","toothed"], bogblueberry:["oval"], waterhemlock:["compound","toothed"], lingonberry:["oval","tiny"], rosespirea:["toothed","oval"], sitkawillow:["oval"], sweetgale:["narrow","toothed"], claspingtwisted:["oval"], rosytwisted:["oval"], falselily:["oval"], foamflower:["compound","lobed"], goatsbeard:["compound","toothed"], chocolatelily:["whorl"], queenscup:["oval"], goldthread:["fern","compound"], streamviolet:["oval"], candyflower:["oval"], youthonage:["lobed","toothed"], fringecups:["lobed"], twinflower:["oval","tiny"], avens:["compound","lobed"], singledelight:["oval","tiny"], boglaurel:["oval","narrow"], crowberry:["needles","tiny"], buckbean:["compound"], cottongrass:["narrow"], deercabbage:["huge","oval"], bogrosemary:["narrow"], swampgentian:["oval","tiny"], butterwort:["oval"], bogorchid:["narrow","oval"], seasandwort:["oval","tiny"], beachstrawberry:["compound","toothed"], arrowgrass:["narrow"], scotslovage:["compound","toothed"], seawatch:["compound"], dunegrass:["narrow"], shootingstar:["oval"], columbine:["compound","lobed"], nootkalupine:["compound"], cowparsnip:["lobed","huge","compound"], kneelingangelica:["compound","toothed"], dwarffireweed:["oval","narrow"], paintbrush:["narrow"], orangehawkweed:["oval"], creepingbuttercup:["compound","lobed"], oxeyedaisy:["toothed","lobed"], knotweed:["oval","huge"], europeanash:["compound","toothed"] },
@@ -1526,7 +1546,7 @@ const SPOT_LL = {
 };
 const FHAB_LABEL = {forest:"Rainforest understory", muskeg:"Muskeg / bog", shore:"Shoreline", meadow:"Clearing / roadside", stream:"Streams / wet woods"};
 let MAP=null, MARKERS=null, PENDING=null, PLACING=false, mapFilter={plant:"all", tier:"all", season:"all", q:""}, leafletPromise=null;
-const FIND = { pendingThumb:null };
+const FIND = { pendingThumb:null, fromIdentify:false };
 function loadLeaflet(){
   if(window.L) return Promise.resolve(true);
   if(leafletPromise) return leafletPromise;
@@ -1643,11 +1663,12 @@ function useMyLocation(cb){
 function deleteFind(id){ save(LOG_KEY, getLog().filter(e=>e.id!==id)); renderLog(); renderGuide(); toast("Find removed."); }
 function clearFindForm(){
   PENDING=null; FIND.pendingThumb=null; $("#thumbPrev").hidden=true; $("#pinInfo").textContent=NOPIN;
-  $("#f-notes").value=""; $("#f-amount").value="";
+  $("#f-notes").value=""; $("#f-amount").value=""; $("#f-time").value=""; $("#f-date").value=today(); $("#f-habitat").value="";
+  $("#f-other").value=""; $("#f-place").value=SPOTS[0]; $("#otherWrap").hidden=true; FIND.fromIdentify=false;
 }
 const NOPIN = "No GPS pin yet. Use your location, drop a pin, or pick a Ketchikan spot.";
 function startFindFromIdentify(id, thumb){
-  showView("map");
+  showView("map"); FIND.fromIdentify=true;
   $("#f-plant").value=id; updatePlantPick(); $("#f-date").value=today();
   const d=new Date(); $("#f-time").value=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
   const mm=applyMetaToForm();
@@ -1740,7 +1761,7 @@ function initLog(){
     if(FIND.pendingThumb) ent.thumb=FIND.pendingThumb;
     metaEntryFields(ent, placeSel);
     log.push(ent);
-    if(save(LOG_KEY, log)){ toast("Find saved to your map & log."); clearFindForm(); resetMetaForm(); renderLog(); renderGuide(); renderMarkers(true); }
+    if(save(LOG_KEY, log)){ const fromId=FIND.fromIdentify; clearFindForm(); resetMetaForm(); renderLog(); renderGuide(); renderMarkers(true); if(fromId) readyForNextId(ent.plant); else toast("Find saved to your map & log."); }
   };
   $("#f-place").onchange = ()=>{ $("#otherWrap").hidden = !($("#f-place").value.startsWith("Other")||$("#f-place").value==="__nopin__"); };
   $("#prepReset").onclick=()=>{ const s=store(PREP_KEY,{}); Object.keys(s).forEach(k=>{ if(k.startsWith(prepSeason+"-")) delete s[k]; }); save(PREP_KEY,s); renderPrep(); toast("Checklist reset."); };
@@ -2086,7 +2107,7 @@ document.addEventListener("DOMContentLoaded", ()=>{
   $$("#dexSeg button").forEach(b=>b.onclick=()=>showDexSub(b.dataset.sub));
   $("#q").addEventListener("input", e=>{ query=e.target.value; renderGuide(); });
   $("#credits").innerHTML = PLANTS.map(p=>{ const ph=realPhoto(p.id); const bits=[]; if(ph) bits.push("Photo: "+ph.credit); if(ph && ph.extra) ph.extra.forEach(x=>bits.push("Photo ("+x.label.toLowerCase()+"): "+x.credit)); if(isPainted(p)) bits.push("Illustration: original Strawberry Hills botanical artwork"); else if(p.credit && !ph) bits.push(p.credit); return '<li>'+esc(p.n)+' — '+esc(bits.join("; ")||"") + '</li>'; }).join("")+'<li>False hellebore — '+esc(CREDITS.hellebore||"")+'</li><li>Baneberry — '+esc(CREDITS.baneberry||"")+'</li>';
-  showView("guide");
+  showView("map");
 });
 
 </script>
