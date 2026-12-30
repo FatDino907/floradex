@@ -424,6 +424,71 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 }
 :root[data-theme="dark"] .badge.rust{--c:#e2a07e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .badge.rust{--c:#e2a07e}}
+
+/* ===== Full find / sighting view ===== */
+#entries .entry{cursor:pointer}
+#entries .entry:hover{border-color:var(--ink2)}
+#entries .fv-open,#ovl .fv-species-entry{font:italic 14px var(--fbody);color:var(--pine);background:none;border:0;padding:3px 0;text-decoration:underline;text-underline-offset:2px;cursor:pointer;text-align:left}
+#ovl .fv-species-entry{display:flex;justify-content:space-between;gap:10px;width:100%;padding:7px 0;font-size:14.5px;color:var(--ink);text-decoration:none;border-bottom:1px dotted var(--line)}
+#ovl .fv-species-entry:after{content:"View";color:var(--pine);text-decoration:underline;flex:0 0 auto}
+#findView{position:fixed;inset:0;z-index:45;background:rgba(34,24,14,.62);display:flex;justify-content:center;align-items:stretch;color:var(--ink)}
+#findView .fv-page{position:relative;width:100%;height:100%;max-height:100dvh;overflow:auto;overscroll-behavior:contain;background:var(--noise),var(--panel);color:var(--ink);padding:calc(10px + env(safe-area-inset-top,0px)) 14px calc(24px + env(safe-area-inset-bottom,0px));outline:none}
+#findView .fv-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 12px;padding-bottom:8px;border-bottom:1.5px solid var(--line)}
+#findView .fv-title{font:italic 17px var(--fhead);color:var(--ink2);text-align:center}
+#findView button{font-family:inherit}
+#findView .fv-b,#ovl .fv-b,#findZoom .fv-b{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:42px;border-radius:3px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink);font:17px/1.15 var(--fhead);padding:8px 14px;box-shadow:1px 2px 0 rgba(30,20,10,.18);cursor:pointer;text-align:center}
+#findView .fv-b.primary{background:var(--pine);color:var(--panel)}
+#findView .fv-b.danger{color:var(--pine)}
+#findView .fv-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0}
+#findView .fv-species{display:flex;align-items:center;gap:12px;margin:0 0 12px;padding:8px;border:1.2px solid var(--line);border-radius:3px;background:var(--paper2)}
+#findView .fv-art{flex:0 0 76px;width:76px;height:76px;padding:3px;border:1px solid var(--line);border-radius:3px;background:#f3e7c8}
+#findView .fv-art img{display:block;width:100%;height:100%;object-fit:contain!important}
+#findView .fv-name{min-width:0;flex:1;overflow-wrap:anywhere}
+#findView h2{font:28px/1.12 var(--fhead);color:var(--ink);margin:0 0 3px;text-align:left;overflow-wrap:anywhere}
+#findView .fv-sci{font:italic 15px var(--fbody);color:var(--ink2);margin:0}
+#findView .fv-photo{margin:0;padding:5px;border:1.5px solid var(--ink2);border-radius:3px;background:var(--paper2)}
+#findView .fv-photo button{display:block;width:100%;padding:4px;border:0;background:#efe0bd;border-radius:2px;cursor:zoom-in}
+#findView .fv-photo img{display:block;width:100%;height:auto;max-height:58vh;object-fit:contain!important;margin:auto}
+#findView figcaption{font:italic 13px var(--fbody);color:var(--ink2);text-align:center;margin-top:5px}
+#findView .fv-sec{padding:10px 12px;margin:10px 0;border:1.3px solid var(--ink2);border-radius:2px;background:var(--paper2);color:var(--ink);overflow-wrap:anywhere}
+#findView .fv-sec h3{display:flex;align-items:center;gap:6px;font:italic 18px/1.3 var(--fhead);color:var(--pine);border-bottom:1px solid var(--line);padding-bottom:3px;margin:0 0 7px}
+#findView .fv-sec h3 svg{width:18px;height:18px;flex:0 0 auto}
+#findView p{margin:3px 0;color:var(--ink)}
+#findView .fv-sub{font-size:14px;color:var(--ink2)}
+#findView p.fv-sub{color:var(--ink2)}
+#findView .fv-notes{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px}
+#findView .fv-map{height:190px;margin:10px 0 8px;border:1px solid var(--ink2);border-radius:3px;background:#27392e;position:relative;z-index:0;isolation:isolate}
+#findView .fv-map.offline{height:auto;min-height:0;padding:10px;background:var(--panel);color:var(--ink)}
+#findView .fv-center{text-align:center}
+#findView .fv-link{text-decoration:underline;text-underline-offset:3px}
+#findView label{display:block;margin:12px 0 4px;font:italic 16px var(--fhead);color:var(--ink)}
+#findView input,#findView select,#findView textarea{display:block;width:100%;min-width:0;max-width:100%;padding:9px 10px;border:1.5px solid var(--ink2);border-radius:3px;background:var(--panel);color:var(--ink);font:16px/1.4 var(--fbody)}
+#findView textarea{min-height:130px;resize:vertical}
+#findView .fv-call{margin-top:10px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+#findView .callcredit{color:var(--ink2);font-size:12px}
+#findView .callcredit a{color:var(--ink2)}
+#findView .fv-error{font-weight:700;color:var(--ink);margin-top:8px}
+#ovl .fv-species-back{margin:0 46px 12px 0}
+#findZoom{position:fixed;inset:0;z-index:5100;background:#1e160f;color:#fbf1dc;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(12px + env(safe-area-inset-bottom,0px));gap:10px}
+#findZoom .fz-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;flex:0 0 auto}
+#findZoom .fz-body{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto}
+#findZoom img{display:block;width:100%;height:100%;object-fit:contain!important}
+#findZoom.actual .fz-body{display:block}
+#findZoom.actual img{width:auto;height:auto;max-width:none;margin:auto}
+body.fv-active #toast{z-index:6000}
+@media(min-width:900px){
+ #findView{align-items:center;padding:24px}
+ #findView .fv-page{max-width:1000px;height:auto;max-height:94vh;border:1.5px solid var(--ink);border-radius:8px;padding:16px 22px 24px;box-shadow:inset 0 0 0 5px var(--panel),inset 0 0 0 6px var(--line),0 4px 18px rgba(20,12,6,.4)}
+ #findView .fv-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+ #findView .fv-photo img{max-height:68vh}
+ #findView .fv-right>.fv-sec:first-child{margin-top:0}
+}
+:root[data-skin="gilded"] #findView .fv-page,:root[data-skin="gilded"] #findView .fv-photo{border-color:#9b7625}
+
+#findView .fv-map .leaflet-control-attribution{background:#f6edd8!important;color:#36261a!important;font-size:11px!important}
+#findView .fv-map .leaflet-control-attribution a{color:#36261a!important}
+
+body.fv-active #toast{pointer-events:none}
 </style>
 <script>/* ZAA-84: apply saved journal theme before paint */try{(function(){var K="floradex",L=null;try{L=JSON.parse(localStorage.getItem(K+"-look")||"null")}catch(e){}var s=L&&L.skin;if(!s){var t=localStorage.getItem(K+"-theme");s=t==="dark"?"night":t==="light"?"parchment":"auto"}var r=document.documentElement;if(s==="night")r.setAttribute("data-theme","dark");else if(s!=="auto"){r.setAttribute("data-theme","light");if(s!=="parchment")r.setAttribute("data-skin",s)}})()}catch(e){}</script>
 
@@ -623,7 +688,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
   </div>
 </details>
 <div class="backupopt rnlink" id="rnOpt"><div class="backuprow"><button type="button" id="rnBtn" aria-haspopup="dialog">Release notes</button></div></div>
-<div id="releaseHistory" hidden><h3>Release notes</h3><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.11)</h4><ul><li><b>New in v0.11:</b> journal themes you unlock as you log finds, like ShroomDex: Auto, Parchment, Night Journal, Fern Moss (unlocks at 5 finds), Berry Rust (10 finds) and Gilded Herbarium (30 finds). Pick one under Appearance in Settings. Your current look and the light / dark switch work as before.</li><li>The “In this version” boxes in Settings are now one small “Release notes” link at the very bottom of Settings. Tap it to read the full history, newest first.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.10)</h4><ul><li><b>New in v0.10:</b> optional login and sync with one email and password for FloraDex, AvianDex and ShroomDex Preview. The app works as before without signing in. API keys never sync.</li><li><b>Latest fixes:</b> the FloraDex and Identify tabs are merged into one FloraDex tab: identify by photo at the top, then the plant list, with leaf shape and berry or flower colour as filters on that list. The map has camera and upload buttons like ShroomDex: take one photo, or upload several and go through them one by one, each pinned from its own date and GPS and saved only after you confirm the plant. a photo added to Log a find now fills in its own date and location. After you save an identified plant, the photo area clears and is ready for the next one. The API key is a small option at the bottom of Settings. Map is the first tab and opens first.</li><li><b>New in v0.9:</b> real photos for comparing plants. Every plant page shows a real photo first, and the painting stays below it, labelled as an illustration.</li><li>51 more plants are added with real photos, so the guide now has 100 plants. Each has its growth-stage notes.</li><li>When you log a find, you pick the plant from a photo list you can search. Tap a plant to see a larger photo, key ID points and lookalike warnings before you choose it.</li><li>Identify results have a compare view: your photo beside the plant’s real photo, with buttons to switch between the possible matches and any poisonous lookalikes in the guide.</li><li>The small cartoon plant icons are replaced by each plant’s real photo or painting in the same round frame.</li><li>Poisonous plants added here, including western water hemlock, are marked not for eating. A photo match is never proof that a plant is safe to eat.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.8)</h4><ul><li><b>New in v0.8:</b> 19 more plants with paintings — deer fern, lady fern, western sword fern, licorice fern, spreading wood fern, bracken, field horsetail, Sitka alder, red elderberry, Sitka mountain-ash, rusty menziesia, copperbush, stink currant, trailing black currant, Pacific yew, five-leaved bramble, round-leaved sundew, beach pea, and purple foxglove. The guide now has 49 plants.</li><li>Each plant page has a Growth stages section: young shoot or seedling, mature flower or fruit, fall and winter, and the stage most easily confused.</li><li>Photo Identify considers growth stage, so a young shoot or a winter plant can still be matched.</li><li>Poisonous plants added here — bracken, red elderberry, Pacific yew, and purple foxglove — are marked not for eating.</li><li>More species were written and later added in v0.9 with real photos.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.7)</h4><ul><li><b>New in v0.7:</b> Salal, plus western redcedar, yellow-cedar, mountain hemlock, shore pine, red alder, black cottonwood and Pacific crabapple. Sitka spruce and western hemlock were already in the guide.</li><li>Photo ID can use Grok (xAI), Claude (Anthropic), OpenAI, Gemini (Google), or a custom OpenAI-compatible endpoint. Your saved Claude key is kept.</li><li>Optional shared email login and cloud sync. Until a Supabase project is connected, FloraDex stays local-only and keeps everything on this device.</li><li>Its own home-screen icon, so FloraDex is easy to tell apart from ShroomDex.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.6)</h4><ul><li><b>New in v0.6:</b> the Finds Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby finds.</li><li>Map · FloraDex · Settings navigation, matching the ShroomDex and AvianDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos are read like ShroomDex — the capture date, season and GPS come from the photo itself (EXIF), shown with the photo, used in the Claude prompt, and auto-pinned on the Finds Map. Your phone’s current location is never substituted.</li></ul></div></div>
+<div id="releaseHistory" hidden><h3>Release notes</h3><div class="sec"><h4><svg><use href="#i-leaf"/></svg>v0.12 · Dec 29, 2026</h4><ul><li><b>New in v0.12:</b> tap any find in your list, on a species page, or tap its map pin to open a full view with your photo, species, date, location, a small map and notes. Tap the photo to see it full size, or open the species page.</li><li>Edit a find’s species, date and notes, or delete it after a confirmation. Your changes and deletions sync when you are signed in. Back or Close returns you to where you were.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.11)</h4><ul><li><b>New in v0.11:</b> journal themes you unlock as you log finds, like ShroomDex: Auto, Parchment, Night Journal, Fern Moss (unlocks at 5 finds), Berry Rust (10 finds) and Gilded Herbarium (30 finds). Pick one under Appearance in Settings. Your current look and the light / dark switch work as before.</li><li>The “In this version” boxes in Settings are now one small “Release notes” link at the very bottom of Settings. Tap it to read the full history, newest first.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.10)</h4><ul><li><b>New in v0.10:</b> optional login and sync with one email and password for FloraDex, AvianDex and ShroomDex Preview. The app works as before without signing in. API keys never sync.</li><li><b>Latest fixes:</b> the FloraDex and Identify tabs are merged into one FloraDex tab: identify by photo at the top, then the plant list, with leaf shape and berry or flower colour as filters on that list. The map has camera and upload buttons like ShroomDex: take one photo, or upload several and go through them one by one, each pinned from its own date and GPS and saved only after you confirm the plant. a photo added to Log a find now fills in its own date and location. After you save an identified plant, the photo area clears and is ready for the next one. The API key is a small option at the bottom of Settings. Map is the first tab and opens first.</li><li><b>New in v0.9:</b> real photos for comparing plants. Every plant page shows a real photo first, and the painting stays below it, labelled as an illustration.</li><li>51 more plants are added with real photos, so the guide now has 100 plants. Each has its growth-stage notes.</li><li>When you log a find, you pick the plant from a photo list you can search. Tap a plant to see a larger photo, key ID points and lookalike warnings before you choose it.</li><li>Identify results have a compare view: your photo beside the plant’s real photo, with buttons to switch between the possible matches and any poisonous lookalikes in the guide.</li><li>The small cartoon plant icons are replaced by each plant’s real photo or painting in the same round frame.</li><li>Poisonous plants added here, including western water hemlock, are marked not for eating. A photo match is never proof that a plant is safe to eat.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.8)</h4><ul><li><b>New in v0.8:</b> 19 more plants with paintings — deer fern, lady fern, western sword fern, licorice fern, spreading wood fern, bracken, field horsetail, Sitka alder, red elderberry, Sitka mountain-ash, rusty menziesia, copperbush, stink currant, trailing black currant, Pacific yew, five-leaved bramble, round-leaved sundew, beach pea, and purple foxglove. The guide now has 49 plants.</li><li>Each plant page has a Growth stages section: young shoot or seedling, mature flower or fruit, fall and winter, and the stage most easily confused.</li><li>Photo Identify considers growth stage, so a young shoot or a winter plant can still be matched.</li><li>Poisonous plants added here — bracken, red elderberry, Pacific yew, and purple foxglove — are marked not for eating.</li><li>More species were written and later added in v0.9 with real photos.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.7)</h4><ul><li><b>New in v0.7:</b> Salal, plus western redcedar, yellow-cedar, mountain hemlock, shore pine, red alder, black cottonwood and Pacific crabapple. Sitka spruce and western hemlock were already in the guide.</li><li>Photo ID can use Grok (xAI), Claude (Anthropic), OpenAI, Gemini (Google), or a custom OpenAI-compatible endpoint. Your saved Claude key is kept.</li><li>Optional shared email login and cloud sync. Until a Supabase project is connected, FloraDex stays local-only and keeps everything on this device.</li><li>Its own home-screen icon, so FloraDex is easy to tell apart from ShroomDex.</li></ul></div><div class="sec"><h4><svg><use href="#i-leaf"/></svg>In this version (v0.6)</h4><ul><li><b>New in v0.6:</b> the Finds Map now matches ShroomDex — Esri satellite imagery, a red “you are here” dot, a Locate me button, and round photo pins that scale with zoom and group nearby finds.</li><li>Map · FloraDex · Settings navigation, matching the ShroomDex and AvianDex family</li><li>22 Southeast Alaska wild plants &amp; berries with painted botanical badges, red / amber / green lookalike safety badges, and Prep-Ahead &amp; Strawberry Hills kitchen pairings</li><li>Season, In season now, Habitat and Safety filters, plus the foraging calendar and prep-ahead checklists inside Dex</li><li>Identify: multi-feature photo ID (leaf, flower/berry, stem/whole plant) with Claude using your Anthropic key, plus an offline Feature Quick-Match</li><li>Ketchikan GPS Finds Map &amp; Log with GPS pins, notes and photos, saved on this device</li><li>No-crop framing so every photo and illustration sits fully inside its frame</li><li>v0.5: uploaded photos are read like ShroomDex — the capture date, season and GPS come from the photo itself (EXIF), shown with the photo, used in the Claude prompt, and auto-pinned on the Finds Map. Your phone’s current location is never substituted.</li></ul></div></div>
 
 </section>
 
@@ -638,7 +703,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 <div class="toast" id="toast" hidden></div>
 <script>
 /* ===== APP NAME (FloraDex is the official name) ===== */
-const APP_CONFIG = { name: "FloraDex", subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.11", storageKey: "floradex" };
+const APP_CONFIG = { name: "FloraDex", subtitle: "Southeast Alaska Wild Plants & Berries · Ketchikan", version: "0.12", storageKey: "floradex" };
 const CREDITS = {"rufous": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "eagle": "Andy Morffew from Itchen Abbas, Hampshire, UK, CC BY 2.0, via Wikimedia Commons", "varied": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "wren": "Eleanor Briccetti, CC BY-SA 2.0, via Wikimedia Commons", "crane": "JeffreyGammon, CC BY 4.0, via Wikimedia Commons", "murrelet": "Oregon State University, CC BY-SA 2.0, via Wikimedia Commons", "heron": "DallasPenner, CC BY-SA 4.0, via Wikimedia Commons", "jay": "Noel Reynolds, CC BY 2.0, via Wikimedia Commons", "raven": "Frank Schulenburg, CC BY-SA 4.0, via Wikimedia Commons", "chickadee": "VJAnderson, CC BY-SA 4.0, via Wikimedia Commons", "scoter": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "harlequin": "Chuck Homler d/b/a Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "siskin": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "dipper": "Polinova, CC BY-SA 4.0, via Wikimedia Commons", "kingfisher": "JeffreyGammon, CC BY-SA 4.0, via Wikimedia Commons", "hermit": "Rhododendrites, CC BY-SA 4.0, via Wikimedia Commons", "junco": "Cephas, CC BY-SA 3.0, via Wikimedia Commons", "kinglet": "Chuck Homler, Focus On Wildlife, CC BY-SA 4.0, via Wikimedia Commons", "fiddle": "The Cosmonaut, CC BY-SA 2.5 ca, via Wikimedia Commons", "salmonberry": "CC0, via Wikimedia Commons", "blueberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "huckle": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "bogcran": "Christian Fischer, CC BY-SA 3.0, via Wikimedia Commons", "hbcran": "Dave Powell, USDA Forest Service, Public domain, via Wikimedia Commons", "nagoon": "Ztaffanb, Public domain, via Wikimedia Commons", "rose": "Walter Siegmund, CC BY 2.5, via Wikimedia Commons", "devilsclub": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "fireweed": "kallerna, CC BY-SA 3.0, via Wikimedia Commons", "hemlock": "The original uploader was Menchi at English Wikipedia., CC BY-SA 3.0, via Wikimedia Commons", "seabean": "jkirkhart35, CC BY 2.0, via Wikimedia Commons", "nettle": "Frank Vincentz, CC BY-SA 3.0, via Wikimedia Commons", "labtea": "Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons", "skunk": "Martin Bravenboer, Public domain, via Wikimedia Commons", "hellebore": "User:SB_Johnny, CC BY-SA 3.0, via Wikimedia Commons", "baneberry": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "cloud": "Denis Barthel, CC BY-SA 3.0, via Wikimedia Commons", "goose": "Cwmhiraeth, CC BY-SA 3.0, via Wikimedia Commons", "yarrow": "Thayne Tuason, CC BY-SA 4.0, via Wikimedia Commons", "dock": "Matt Lavin, CC BY-SA 2.0, via Wikimedia Commons", "bunch": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons", "thimble": "Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"};
 
 const PHOTOS = {"spruce":{"src":"img/photo/spruce.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"redcedar":{"src":"img/photo/redcedar.webp","credit":"Chris Light, CC BY-SA 4.0, via Wikimedia Commons"},"yellowcedar":{"src":"img/photo/yellowcedar.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"mtnhemlock":{"src":"img/photo/mtnhemlock.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"shorepine":{"src":"img/photo/shorepine.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"redalder":{"src":"img/photo/redalder_leaves.webp","credit":"Casey H. Richart, CC BY 4.0, via iNaturalist","extra":[{"src":"img/photo/redalder_cones.webp","credit":"ellyne, CC0, via iNaturalist","label":"Cones"}]},"cottonwood":{"src":"img/photo/cottonwood_leaves.webp","credit":"Hilary Rose Dawson, CC BY 4.0, via iNaturalist"},"crabapple":{"src":"img/photo/crabapple.webp","credit":"Krzysztof Ziarnek, Kenraiz, CC BY-SA 4.0, via Wikimedia Commons"},"deerfern":{"src":"img/photo/deerfern.webp","credit":"Hans Hillewaert, CC BY-SA 4.0, via Wikimedia Commons"},"ladyfern":{"src":"img/photo/ladyfern.webp","credit":"MPF, CC BY 2.5, via Wikimedia Commons"},"swordfern":{"src":"img/photo/swordfern.webp","credit":"Jami Dwyer, CC BY-SA 2.0, via Wikimedia Commons"},"licoricefern":{"src":"img/photo/licoricefern.webp","credit":"brewbooks from near Seattle, USA, CC BY-SA 2.0, via Wikimedia Commons"},"woodfern":{"src":"img/photo/woodfern.webp","credit":"Jason Grant, CC BY 4.0, via Wikimedia Commons"},"bracken":{"src":"img/photo/bracken.webp","credit":"Chris Light, CC BY-SA 4.0, via Wikimedia Commons"},"horsetail":{"src":"img/photo/horsetail.webp","credit":"MPF, CC BY-SA 3.0, via Wikimedia Commons"},"sitkaalder":{"src":"img/photo/sitkaalder.webp","credit":"Robert Flogaus-Faust, CC BY 4.0, via Wikimedia Commons"},"redelder":{"src":"img/photo/redelder.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"sitkaash":{"src":"img/photo/sitkaash.webp","credit":"Miguel Vieira from Walnut Creek, CA, USA, CC BY 2.0, via Wikimedia Commons"},"menziesia":{"src":"img/photo/menziesia.webp","credit":"Jason Hollinger, CC BY 2.0, via Wikimedia Commons"},"copperbush":{"src":"img/photo/copperbush.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"stinkcurrant":{"src":"img/photo/stinkcurrant.webp","credit":"Extemporalist, CC0, via Wikimedia Commons"},"trailcurrant":{"src":"img/photo/trailcurrant.webp","credit":"Robert Flogaus-Faust, CC BY 4.0, via Wikimedia Commons"},"pacificyew":{"src":"img/pacificyew_b.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons","extra":[{"src":"img/photo/pacificyew.webp","credit":"Jason Hollinger, CC BY 2.0, via Wikimedia Commons","label":"Red aril"}]},"fiveleaf":{"src":"img/photo/fiveleaf.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"sundew":{"src":"img/photo/sundew.webp","credit":"Petr Dlouhý, CC BY-SA 3.0, via Wikimedia Commons"},"beachpea":{"src":"img/photo/beachpea.webp","credit":"Louis Imbeau, CC BY 4.0, via Wikimedia Commons"},"foxglove":{"src":"img/photo/foxglove.webp","credit":"Gzen92, CC BY-SA 4.0, via Wikimedia Commons"},"maidenhair":{"src":"img/maidenhair.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"beechfern":{"src":"img/beechfern.webp","credit":"User:Griensteidl, CC BY-SA 3.0, via Wikimedia Commons"},"douglasmaple":{"src":"img/douglasmaple.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"bogblueberry":{"src":"img/bogblueberry.webp","credit":"David Gaya, CC BY-SA 2.5, via Wikimedia Commons"},"waterhemlock":{"src":"img/photo/waterhemlock_plant.webp","credit":"Tom Wainwright, CC BY 4.0, via iNaturalist","extra":[{"src":"img/waterhemlock.webp","credit":"Robert H. Mohlenbrock, USDA-NRCS PLANTS Database, Public domain, via Wikimedia Commons","label":"Flower cluster"},{"src":"img/waterhemlock_b.webp","credit":"N5jrn, CC BY-SA 4.0, via Wikimedia Commons","label":"Leaf detail"}]},"lingonberry":{"src":"img/lingonberry.webp","credit":"Jonas Bergsten, Public domain, via Wikimedia Commons"},"rosespirea":{"src":"img/rosespirea.webp","credit":"Joe Mabel, CC BY 4.0, via Wikimedia Commons"},"sitkawillow":{"src":"img/sitkawillow.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"sweetgale":{"src":"img/sweetgale.webp","credit":"Hajotthu, CC BY 3.0, via Wikimedia Commons"},"claspingtwisted":{"src":"img/claspingtwisted.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"rosytwisted":{"src":"img/rosytwisted.webp","credit":"Mount Rainier National Park from Ashford, WA, United States, Public domain, via Wikimedia Commons"},"falselily":{"src":"img/falselily.webp","credit":"NPS, Public domain, via Wikimedia Commons"},"foamflower":{"src":"img/foamflower.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"goatsbeard":{"src":"img/goatsbeard.webp","credit":"George Chernilevsky, Public domain, via Wikimedia Commons"},"chocolatelily":{"src":"img/chocolatelily.webp","credit":"National Park Service, Alaska Region, Public domain, via Wikimedia Commons"},"queenscup":{"src":"img/queenscup.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"goldthread":{"src":"img/goldthread.webp","credit":"Nolan Exe, CC BY 4.0, via iNaturalist"},"streamviolet":{"src":"img/streamviolet.webp","credit":"Stan Shebs, CC BY-SA 3.0, via Wikimedia Commons"},"candyflower":{"src":"img/candyflower.webp","credit":"Guerric Haché, CC0, via Wikimedia Commons"},"youthonage":{"src":"img/youthonage.webp","credit":"brewbooks from near Seattle, USA, CC BY-SA 2.0, via Wikimedia Commons"},"fringecups":{"src":"img/fringecups.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"twinflower":{"src":"img/twinflower.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"avens":{"src":"img/avens.webp","credit":"Walter Siegmund, CC BY 2.5, via Wikimedia Commons"},"singledelight":{"src":"img/singledelight.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"boglaurel":{"src":"img/boglaurel.webp","credit":"Matt Lavin from Bozeman, Montana, USA, CC BY-SA 2.0, via Wikimedia Commons"},"crowberry":{"src":"img/crowberry.webp","credit":"Maseltov, CC BY-SA 3.0 de, via Wikimedia Commons"},"buckbean":{"src":"img/buckbean.webp","credit":"Arnstein Rønning, CC BY 3.0, via Wikimedia Commons"},"cottongrass":{"src":"img/cottongrass.webp","credit":"Kim Hansen, CC BY-SA 3.0, via Wikimedia Commons"},"deercabbage":{"src":"img/deercabbage.webp","credit":"Andy Tasler. Courtesy of USDA FS PNW Research Station, Anchorage Forestry Sciences Lab, Public domain, via Wikimedia Commons"},"bogrosemary":{"src":"img/bogrosemary.webp","credit":"Mnolf, CC BY-SA 3.0, via Wikimedia Commons"},"swampgentian":{"src":"img/swampgentian.webp","credit":"Jason Hollinger, CC BY 2.0, via Wikimedia Commons"},"butterwort":{"src":"img/butterwort.webp","credit":"Ivar Leidus, CC BY-SA 4.0, via Wikimedia Commons"},"bogorchid":{"src":"img/bogorchid.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"seasandwort":{"src":"img/seasandwort.webp","credit":"Bjoertvedt, CC BY-SA 3.0, via Wikimedia Commons"},"beachstrawberry":{"src":"img/beachstrawberry.webp","credit":"阿橋 HQ, CC BY-SA 2.0, via Wikimedia Commons"},"arrowgrass":{"src":"img/photo/arrowgrass_plant.webp","credit":"shanebustapbj, CC0, via iNaturalist","extra":[{"src":"img/photo/arrowgrass_spikes.webp","credit":"kallummcdonald, CC0, via iNaturalist","label":"Seed spikes"}]},"scotslovage":{"src":"img/scotslovage.webp","credit":"Stemonitis, CC BY-SA 3.0, via Wikimedia Commons"},"seawatch":{"src":"img/seawatch.webp","credit":"Qwert1234, CC BY-SA 4.0, via Wikimedia Commons"},"dunegrass":{"src":"img/dunegrass.webp","credit":"Ryan Hodnett, CC BY-SA 4.0, via Wikimedia Commons"},"shootingstar":{"src":"img/shootingstar.webp","credit":"Stan Shebs, CC BY-SA 3.0, via Wikimedia Commons"},"columbine":{"src":"img/columbine.webp","credit":"Walter Siegmund, CC BY-SA 3.0, via Wikimedia Commons"},"nootkalupine":{"src":"img/nootkalupine.webp","credit":"User:Jutta234, CC BY-SA 3.0, via Wikimedia Commons"},"cowparsnip":{"src":"img/cowparsnip.webp","credit":"NPS, Public domain, via Wikimedia Commons"},"kneelingangelica":{"src":"img/kneelingangelica.webp","credit":"Qwert1234, CC BY-SA 3.0, via Wikimedia Commons"},"dwarffireweed":{"src":"img/dwarffireweed.webp","credit":"Meneerke bloem, CC BY-SA 4.0, via Wikimedia Commons"},"paintbrush":{"src":"img/paintbrush.webp","credit":"pfly from Pugetopolis, CC BY-SA 2.0, via Wikimedia Commons"},"orangehawkweed":{"src":"img/orangehawkweed.webp","credit":"Jörg Hempel, CC BY-SA 3.0 de, via Wikimedia Commons"},"creepingbuttercup":{"src":"img/creepingbuttercup.webp","credit":"NPS Photo, Public domain, via Wikimedia Commons"},"oxeyedaisy":{"src":"img/oxeyedaisy.webp","credit":"Екатерина Борисова, CC BY-SA 4.0, via Wikimedia Commons"},"knotweed":{"src":"img/knotweed.webp","credit":"W.carter, CC0, via Wikimedia Commons"},"europeanash":{"src":"img/europeanash.webp","credit":"Eeno11, CC BY-SA 3.0, via Wikimedia Commons"}};
@@ -807,7 +872,7 @@ function openSheet(html){
   const ov=$("#ovl"); ov.innerHTML='<div class="sheet" role="dialog" aria-modal="true"><button class="close" aria-label="Close">×</button>'+html+'</div>';
   ov.hidden=false; document.body.style.overflow="hidden"; $(".close",ov).onclick=closeSheet; $(".sheet",ov).scrollTop=0;
 }
-function closeSheet(){ $("#ovl").hidden=true; $("#ovl").innerHTML=""; document.body.style.overflow=""; }
+function closeSheet(){ if(window.FindView && window.FindView.interceptClose()) return; $("#ovl").hidden=true; $("#ovl").innerHTML=""; document.body.style.overflow=""; }
 document.addEventListener("keydown", e=>{ if(e.key==="Escape" && !$("#ovl").hidden) closeSheet(); });
 
 function initCommon(){
@@ -1106,7 +1171,7 @@ function openPlant(id){
    '<div class="sec '+(p.safe==="danger"||u!=="edible"?"dz":"warn")+'"><h4>'+icon("safety")+'Lookalike safety</h4><div class="safeline">'+safetyBadges(p,true)+'</div><p>'+esc(p.look)+'</p>'+looks.map(l=>'<div class="look">'+(l.img?'<img src="'+l.img+'" alt="'+esc(l.n)+'" loading="lazy">':'')+'<div><b>'+esc(l.n)+'</b> <i>('+esc(l.s)+')</i><br>'+esc(l.note)+'</div></div>').join("")+'</div>'+
    growthHTML(p)+
    '<div class="sec kitchen"><h4>'+icon("kitchen")+'Prep-ahead & Strawberry Hills kitchen pairings</h4><p>'+esc(p.kitchen)+'</p>'+(p.pair?'<p class="pair"><b>Kitchen pairing:</b> '+esc(p.pair)+'</p>':'')+'<p class="pair"><b>Prep ahead:</b> '+esc(p.prep)+'</p></div>'+
-   (logs.length?'<div class="sec"><h4>'+icon("journal")+'Your foraging log ('+logs.length+')</h4>'+logs.map(e=>'<p>• '+fmtDate(e.date)+' · '+esc(e.place)+(e.amount?' · '+esc(e.amount):'')+'</p>').join("")+'</div>':'')+
+   (logs.length?'<div class="sec" data-fv-species="'+esc(p.id)+'"><h4>'+icon("journal")+'Your foraging log ('+logs.length+')</h4><div class="fv-species-items">'+window.FindView.speciesList(logs)+'</div></div>':'')+
    '<div class="brow"><button class="btn" id="logThis">Log a harvest</button><button class="btn alt" id="closeThis">Close</button></div>');
   $("#logThis").onclick=()=>{ closeSheet(); showView("map"); $("#f-plant").value=id; updatePlantPick(); $("#f-date").value=today(); $("#logForm").scrollIntoView({behavior:"smooth", block:"start"}); };
   $("#closeThis").onclick=closeSheet;
@@ -1651,7 +1716,7 @@ function popupHTML(e){
    +'<b style="font-size:16px">'+esc(p?p.n:e.plant)+'</b>'+(p?' <small style="text-transform:uppercase;font-weight:700">· '+tierOf(p)+'</small>':'')+'<br><small>'+fmtDate(e.date)+(e.time?' · '+esc(e.time):'')+'</small><br><small>📍 '+esc(e.place||"Ketchikan area")+(SPOT_LL[e.place]&&e.lat==null?' (approx. spot)':'')+'</small>'
    +(e.habitat?'<br><small>Habitat: '+esc(FHAB_LABEL[e.habitat]||e.habitat)+'</small>':'')+(e.amount?'<br><small>Amount: '+esc(e.amount)+'</small>':'')
    +(entryGpsLine(e)?'<br><small>📍 '+esc(entryGpsLine(e))+'</small>':'')+(e.season?'<br><small>Season: '+esc(SEASON_LABEL[e.season]||e.season)+'</small>':'')+(e.notes?'<div style="margin-top:3px;font-style:italic">'+esc(e.notes)+'</div>':'')
-   +'<div style="margin-top:5px">'+(p?'<button class="btn alt sm popOpen" data-id="'+esc(e.plant)+'" style="padding:2px 8px">Open in Dex</button> ':'')+'<button class="btn alt sm popDel" data-id="'+esc(e.id)+'" style="padding:2px 8px">Delete</button></div></div>';
+   +'<div style="margin-top:7px"><button type="button" class="btn alt sm popView" data-id="'+esc(e.id)+'">View find</button></div><div style="margin-top:5px">'+(p?'<button class="btn alt sm popOpen" data-id="'+esc(e.plant)+'" style="padding:2px 8px">Open in Dex</button> ':'')+'<button class="btn alt sm popDel" data-id="'+esc(e.id)+'" style="padding:2px 8px">Delete</button></div></div>';
 }
 async function initMap(){
   const ok = await loadLeaflet();
@@ -1668,7 +1733,7 @@ async function initMap(){
   $("#locMe").onclick = ()=>{ LOC_USER=true; try{ MAP.locate({setView:true, maxZoom:16}); }catch(err){ LOC_USER=false; } };
   locateQuietly();
   MAP.on("click", ev=>{ if(!PLACING) return; setPending(ev.latlng.lat, ev.latlng.lng, "Dropped pin"); META_FORM.pinSrc="manual"; META_FORM.noPin=false; stopPlacing(); });
-  el.addEventListener("click", ev=>{ const c=ev.target.closest(".cli"); if(c){ const e=getLog().find(y=>y.id===c.dataset.eid); if(e){ MAP.closePopup(); openEntryPopup(e); } return; } const t=ev.target.closest(".popOpen,.popDel"); if(!t) return; if(t.classList.contains("popOpen")) openPlant(t.dataset.id); else deleteFind(t.dataset.id); });
+  el.addEventListener("click", ev=>{ const c=ev.target.closest(".cli"); if(c){ const e=getLog().find(y=>y.id===c.dataset.eid); if(e){ MAP.closePopup(); window.FindView.open(e.id,"map"); } return; } const t=ev.target.closest(".popOpen,.popDel"); if(!t) return; if(t.classList.contains("popOpen")) openPlant(t.dataset.id); else deleteFind(t.dataset.id); });
   renderMarkers(true);
   setTimeout(()=>MAP.invalidateSize(), 80);
 }
@@ -1694,7 +1759,7 @@ function renderMarkers(fit){
     const la=G.reduce((a,x)=>a+x.ll[0],0)/G.length, lo=G.reduce((a,x)=>a+x.ll[1],0)/G.length;
     const m=L.marker([la,lo],{icon:pinIcon(e, G.length, z), title:(PLANTS.find(x=>x.id===e.plant)||{}).n||""});
     m._ids = G.map(x=>x.e.id); m._lls = G.map(x=>x.ll);
-    if(G.length===1) m.bindPopup(popupHTML(e));
+    if(G.length===1) m.on("click", ()=>{ if(PLACING) return; window.FindView.open(e.id,"map"); });
     else {
       const b=L.latLngBounds(G.map(x=>x.ll));
       const spread = z < MAP.getMaxZoom()-1 && b.getNorthEast().distanceTo(b.getSouthWest()) > 5;
@@ -1726,7 +1791,7 @@ function useMyLocation(cb){
   navigator.geolocation.getCurrentPosition(p=>{ setPending(p.coords.latitude, p.coords.longitude, "±"+Math.round(p.coords.accuracy)+" m"); META_FORM.pinSrc="current"; META_FORM.noPin=false; if(MAP) MAP.setView([p.coords.latitude,p.coords.longitude], 14); if(cb) cb(); },
     ()=>toast("Location not available or not allowed. Drop a pin on the map instead."), {enableHighAccuracy:true, timeout:12000});
 }
-function deleteFind(id){ save(LOG_KEY, getLog().filter(e=>e.id!==id)); renderLog(); renderGuide(); toast("Find removed."); }
+function deleteFind(id){ return window.FindView.remove(id,false); }
 function clearFindForm(){
   PENDING=null; FIND.pendingThumb=null; $("#thumbPrev").hidden=true; $("#pinInfo").textContent=NOPIN;
   $("#f-notes").value=""; $("#f-amount").value=""; $("#f-time").value=""; $("#f-date").value=today(); $("#f-habitat").value="";
@@ -2387,7 +2452,480 @@ document.addEventListener("DOMContentLoaded", ()=>{
   b.addEventListener("click", ()=>{ const h=document.getElementById("releaseHistory"); openSheet(h.innerHTML); const sh=document.querySelector("#ovl .sheet"); if(sh){ sh.setAttribute("aria-label","Release notes"); const x=sh.querySelector(".close"); if(x) x.focus(); } });
 })();
 </script>
-<script src="field-sync.js?v=0.11"></script>
-<script src="field-sync-app.js?v=0.11"></script>
+
+<script>
+/* ===== Full find / sighting view ===== */
+(function(){
+"use strict";
+const plant = APP_CONFIG.storageKey === "floradex";
+const C = plant
+ ? {field:"plant", list:PLANTS, noun:"find", plural:"Finds", map:"#findmap", render:()=>renderLog(), species:id=>openPlant(id), art:p=>isPainted(p)?"img/"+p.id+".webp":displaySrc(p.id)}
+ : {field:"bird", list:BIRDS, noun:"sighting", plural:"Sightings", map:"#sightmap", render:()=>renderJournal(), species:id=>openBird(id), art:p=>birdThumb(p.id)};
+const cap = s => s.charAt(0).toUpperCase()+s.slice(1);
+const $f = (s,r=document)=>r.querySelector(s);
+const find = id => getLog().find(e=>e && String(e.id)===String(id));
+const speciesOf = e => C.list.find(p=>p.id===e[C.field]);
+const nameOf = e => { const p=speciesOf(e); return p?p.n:String(e[C.field]||"Unknown species"); };
+let root=null, mini=null, active=null;
+const parents=[];
+const ovl=document.getElementById("ovl");
+let savedOverflow="";
+
+function dateText(d){
+ try{ if(d && /^\d{4}-\d{2}-\d{2}/.test(d)) return fmtDate(d); }catch(e){}
+ return d?String(d):"No date saved";
+}
+function syncSoon(){
+ try{
+   if(window.__fieldSync && window.FieldSync && FieldSync.readSession()){
+     Promise.resolve(window.__fieldSync.sync("change")).catch(()=>{});
+   }
+ }catch(e){}
+}
+function refreshAll(){
+ C.render(); renderGuide(); renderMarkers(false);
+ try{ if(window.FieldLook) window.FieldLook.refresh(); }catch(e){}
+ syncSoon();
+}
+function destroyMap(){ if(mini){ try{mini.remove();}catch(e){} mini=null; } }
+function ensureRoot(){
+ if(root) return;
+ root=document.createElement("div");
+ root.id="findView"; root.hidden=true;
+ root.innerHTML='<div class="fv-page" role="dialog" aria-modal="true" tabindex="-1"></div>';
+ document.body.appendChild(root);
+ root.addEventListener("click", onClick);
+}
+function page(){ return root.querySelector(".fv-page"); }
+function closeZoom(){
+ const z=document.getElementById("findZoom");
+ if(z){ z.remove(); const b=active&&root&&root.querySelector("[data-fv=zoom]"); if(b) b.focus({preventScroll:true}); }
+}
+function zoom(e){
+ if(!e || !e.thumb) return;
+ closeZoom();
+ const z=document.createElement("div"); z.id="findZoom";
+ z.setAttribute("role","dialog"); z.setAttribute("aria-modal","true"); z.setAttribute("aria-label","Full-size photo");
+ z.innerHTML='<div class="fz-top"><button type="button" class="fv-b" data-z="actual">Actual size</button><button type="button" class="fv-b" data-z="close">Close photo</button></div><div class="fz-body"><img src="'+esc(e.thumb)+'" alt="'+esc("Your photo of "+nameOf(e))+'"></div>';
+ document.body.appendChild(z);
+ const img=z.querySelector("img"), body=z.querySelector(".fz-body");
+ const toggle=()=>{
+   const actual=!z.classList.contains("actual");
+   z.classList.toggle("actual",actual);
+   z.querySelector('[data-z="actual"]').textContent=actual?"Fit to screen":"Actual size";
+   if(actual){
+     const w=img.naturalWidth||img.width, h=img.naturalHeight||img.height;
+     // Show the saved image at its own dimensions, enlarging small saved photos enough to inspect.
+     const scale=Math.max(1, Math.min(2, (body.clientWidth*1.5)/Math.max(1,w)));
+     img.style.width=Math.round(w*scale)+"px"; img.style.height=Math.round(h*scale)+"px";
+   }else{ img.style.width=""; img.style.height=""; }
+ };
+ z.addEventListener("click",ev=>{
+   const b=ev.target.closest("[data-z]");
+   if(b&&b.dataset.z==="close"){closeZoom();return;}
+   if((b&&b.dataset.z==="actual")||ev.target===img){toggle();return;}
+   if(ev.target===body) closeZoom();
+ });
+ z.querySelector('[data-z="close"]').focus({preventScroll:true});
+}
+function updateLock(){
+ const on=!!active;
+ document.body.classList.toggle("fv-active",on);
+ const app=document.getElementById("app");
+ if(app) app.inert=on;
+ if(on){ document.body.style.overflow="hidden"; }
+ else { document.body.style.overflow=(!ovl.hidden)? "hidden":savedOverflow; }
+}
+function snapshot(){
+ // Preserve the underlying species page and any find beneath it.
+ return active;
+}
+function open(id, origin){
+ const e=find(id); if(!e){ toast("This "+C.noun+" is no longer saved."); return; }
+ ensureRoot();
+ if(active && active.mode==="view" && String(active.id)===String(id) && !active.species) return;
+ if(active){
+   // Opened another entry from a species page.
+   destroyMap();
+   active.scroll=page().scrollTop;
+   active.childSheet={nodes:Array.from(ovl.childNodes), scroll:(ovl.querySelector(".sheet")||{}).scrollTop||0, hidden:ovl.hidden};
+   parents.push(active);
+ }
+ const first=!active && !parents.length;
+ if(first) savedOverflow=document.body.style.overflow;
+ const fromSpecies=!active && !ovl.hidden;
+ if(fromSpecies && !plant) stopCall();
+ active={
+   id:e.id, mode:"view", species:false, scroll:0,
+   x:window.scrollX, y:window.scrollY,
+   focus:document.activeElement,
+   origin:origin||"list",
+   fromSpecies:fromSpecies
+ };
+ if(fromSpecies){
+   active.savedSheet={nodes:Array.from(ovl.childNodes),scroll:(ovl.querySelector(".sheet")||{}).scrollTop||0,hidden:false};
+ }
+ if(!ovl.hidden) ovl.hidden=true;
+ if(MAP){ try{ MAP.closePopup(); }catch(err){} }
+ root.hidden=false;
+ updateLock();
+ render();
+ page().scrollTop=0;
+ page().focus({preventScroll:true});
+}
+function restoreSheet(s){
+ if(!s) return;
+ ovl.replaceChildren(...s.nodes);
+ ovl.hidden=s.hidden;
+ const sh=ovl.querySelector(".sheet"); if(sh) sh.scrollTop=s.scroll||0;
+}
+function finish(opts={}){
+ if(!active) return;
+ const a=active;
+ closeZoom(); destroyMap();
+ if(!plant) stopCall();
+ if(a.species || opts.leaveAll){
+   // The species page may currently be shown.
+ }
+ if(parents.length && !opts.leaveAll){
+   active=parents.pop();
+   const p=active;
+   if(find(p.id)){
+     if(p.childSheet && !p.childSheet.hidden){
+       restoreSheet(p.childSheet);
+       p.childSheet=null;
+       p.species=true;
+       root.hidden=true;
+       render(); page().scrollTop=p.scroll||0;
+       refreshSpeciesList();
+     }else{
+       root.hidden=false; p.species=false; render(); page().scrollTop=p.scroll||0;
+     }
+     updateLock();
+     return;
+   }
+   // Parent find was deleted elsewhere: continue closing.
+   return finish(opts);
+ }
+ parents.length=0;
+ active=null;
+ root.hidden=true; page().innerHTML="";
+ if(a.fromSpecies && !opts.leaveAll){
+   restoreSheet(a.savedSheet);
+   refreshSpeciesList();
+ }else if(a.species || opts.leaveAll || a.fromSpecies){
+   ovl.hidden=true; ovl.innerHTML="";
+ }
+ updateLock();
+ if(!opts.noScroll){
+   window.scrollTo(a.x,a.y);
+   let target=a.focus;
+   if(!target || !target.isConnected){
+     target=Array.from(document.querySelectorAll("#entries .entry")).find(el=>String(el.dataset.id)===String(a.id));
+     if(target) target=target.querySelector(".fv-open");
+   }
+   if(target && target.focus && !opts.noFocus) try{target.focus({preventScroll:true});}catch(e){}
+   requestAnimationFrame(()=>{ if(!active) window.scrollTo(a.x,a.y); });
+ }
+}
+function locationHTML(e){
+ const ll=entryLL(e);
+ const gps=typeof e.lat==="number" && typeof e.lng==="number";
+ let loc=e.place||"No location saved";
+ let detail="";
+ if(gps) detail=entryGpsLine(e);
+ else if(ll) detail="Approximate location at this named spot";
+ else detail="No map location saved";
+ let h='<p><b>'+esc(loc)+'</b></p><p class="fv-sub">'+esc(detail)+'</p>';
+ if(ll) h+='<div class="fv-map" aria-label="Map showing where this '+C.noun+' was logged"></div><div class="fv-center"><button type="button" class="fv-b" data-fv="map">Show on map</button></div>';
+ return h;
+}
+async function addMap(){
+ const el=root.querySelector(".fv-map"); const e=active&&find(active.id);
+ if(!el||!e) return;
+ const ll=entryLL(e); if(!ll) return;
+ const ok=await loadLeaflet();
+ if(!el.isConnected || !active || String(active.id)!==String(e.id)) return;
+ if(!ok){ el.className="fv-map offline"; el.textContent="The map is unavailable offline. Your saved location is shown above."; return; }
+ try{
+   mini=L.map(el,{scrollWheelZoom:false,zoomControl:true,dragging:true,keyboard:true}).setView(ll,15);
+   L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",{maxZoom:19,maxNativeZoom:18,crossOrigin:true,attribution:'Imagery © Esri, Maxar, Earthstar Geographics, and the GIS User Community'}).addTo(mini);
+   L.circleMarker(ll,{radius:10,color:"#fff8e8",weight:3,fillColor:"#8c3b20",fillOpacity:1}).addTo(mini);
+   const m=mini;
+   requestAnimationFrame(()=>{if(mini===m) m.invalidateSize();});
+ }catch(err){ destroyMap(); el.className="fv-map offline"; el.textContent="The map could not load. Your saved location is shown above."; }
+}
+function render(){
+ if(!active) return;
+ destroyMap();
+ const e=find(active.id);
+ if(!e){ finish(); toast("This "+C.noun+" is no longer saved."); return; }
+ const p=speciesOf(e), name=nameOf(e);
+ const editing=active.mode==="edit", deleting=active.mode==="delete";
+ page().setAttribute("aria-label",cap(C.noun)+": "+name);
+ let h='<div class="fv-top"><button type="button" class="fv-b" data-fv="back">← Back</button><span class="fv-title">'+(editing?"Edit "+C.noun:"Your "+C.noun)+'</span><button type="button" class="fv-b" data-fv="close">Close</button></div>';
+ h+='<div class="fv-species">'+(p?'<div class="fv-art"><img src="'+esc(C.art(p))+'" alt="'+esc(name+(plant?(isPainted(p)?" illustration":" species image"):" species image"))+'"></div>':'')+'<div class="fv-name"><h2>'+esc(name)+'</h2>'+(p?'<p class="fv-sci">'+esc(p.s||"")+'</p>':'')+'</div></div>';
+ if(editing){
+   const items=C.list.slice().sort((a,b)=>a.n.localeCompare(b.n));
+   h+='<form class="fv-edit"><div class="fv-sec"><label for="fv-species" style="margin-top:0">'+(plant?"Plant or berry":"Bird")+'</label><select id="fv-species">'+(p?'':'<option value="'+esc(e[C.field]||"")+'">'+esc(name)+'</option>')+items.map(x=>'<option value="'+esc(x.id)+'"'+(x.id===e[C.field]?" selected":"")+'>'+esc(x.n)+'</option>').join("")+'</select>'
+    +'<label for="fv-date">Date</label><input id="fv-date" type="date" required value="'+esc(e.date||"")+'">'
+    +'<label for="fv-notes">Notes</label><textarea id="fv-notes">'+esc(e.notes||"")+'</textarea><p class="fv-error" id="fv-error" role="alert" hidden></p></div>'
+    +'<div class="fv-actions"><button type="submit" class="fv-b primary">Save changes</button><button type="button" class="fv-b" data-fv="cancel">Cancel</button></div></form>';
+ }else{
+   const extra=[];
+   if(e.habitat){ const labels=plant?FHAB_LABEL:HAB_LABEL; extra.push("Habitat: "+(labels[e.habitat]||e.habitat)); }
+   if(e.amount) extra.push("Amount: "+e.amount);
+   if(e.count!=null && e.count!=="") extra.push("Number seen: "+e.count);
+   const season=e.season||(e.date?entrySeason(e):"");
+   if(season) extra.push("Season: "+(SEASON_LABEL[season]||season));
+   h+='<div class="fv-grid"><div class="fv-left">'
+    +(e.thumb?'<figure class="fv-photo"><button type="button" data-fv="zoom" aria-label="View your photo full size"><img src="'+esc(e.thumb)+'" alt="'+esc("Your photo of "+name)+'"></button><figcaption>Tap the photo to see it full size</figcaption></figure>':'<div class="fv-sec"><p class="fv-sub">No photo was saved with this '+C.noun+'.</p></div>')
+    +(!plant&&p&&BIRD_AUDIO_CREDITS[p.id]?'<div class="fv-call">'+callBtnHTML(p.id,"Hear Call","sm")+callCreditHTML(p.id)+'</div>':'')
+    +'</div><div class="fv-right">'
+    +'<div class="fv-sec"><h3>'+icon("calendar")+'Date and location</h3><p>'+esc(dateText(e.date))+(e.time?' · '+esc(e.time):'')+'</p>'+locationHTML(e)+'</div>'
+    +(extra.length?'<div class="fv-sec"><h3>'+icon(plant?"leaf":"feather")+'Details</h3>'+extra.map(x=>'<p>'+esc(x)+'</p>').join("")+'</div>':'')
+    +'<div class="fv-sec"><h3>'+icon("journal")+'Notes</h3><p class="fv-notes'+(e.notes?'':' fv-sub')+'">'+esc(e.notes||"No notes added.")+'</p></div>'
+    +(p?'<div class="fv-actions"><button type="button" class="fv-b fv-link" data-fv="species">View '+esc(name)+' in '+esc(APP_CONFIG.name)+'</button></div>':'')
+    +'</div></div>';
+   if(deleting){
+     h+='<div class="fv-sec fv-delete" role="alertdialog" aria-label="Confirm deletion"><h3>Delete this '+C.noun+'?</h3><p>Delete '+esc(name)+(e.date?' from '+esc(dateText(e.date)):'')+(e.thumb?' and its saved photo':'')+'? This cannot be undone.</p><div class="fv-actions"><button type="button" class="fv-b primary" data-fv="delete-yes">Delete '+C.noun+'</button><button type="button" class="fv-b" data-fv="cancel">Keep it</button></div></div>';
+   }else{
+     h+='<div class="fv-actions"><button type="button" class="fv-b primary" data-fv="edit">Edit '+C.noun+'</button><button type="button" class="fv-b danger" data-fv="delete">Delete</button></div>';
+   }
+ }
+ page().innerHTML=h;
+ if(editing){
+   page().querySelector("form").addEventListener("submit",saveEdit);
+ }else{
+   addMap();
+ }
+ if(deleting){
+   const d=page().querySelector(".fv-delete");
+   d.scrollIntoView({block:"nearest"});
+   d.querySelector('[data-fv="cancel"]').focus({preventScroll:true});
+ }
+}
+function saveEdit(ev){
+ ev.preventDefault();
+ if(!active) return;
+ const log=getLog();
+ const i=log.findIndex(e=>e&&String(e.id)===String(active.id));
+ if(i<0){finish();toast("This "+C.noun+" is no longer saved.");return;}
+ const q=s=>page().querySelector(s).value;
+ const sp=q("#fv-species"), date=q("#fv-date"), notes=q("#fv-notes").trim();
+ const err=page().querySelector("#fv-error");
+ const fail=t=>{err.textContent=t;err.hidden=false;};
+ if(!date || !/^\d{4}-\d{2}-\d{2}$/.test(date)){fail("Choose a date.");return;}
+ const before=active.base||log[i];
+ const next=Object.assign({},log[i]);
+ if(sp!==String(before[C.field]??"")){
+   if(!C.list.some(x=>x.id===sp)){fail("Choose a species.");return;}
+   next[C.field]=sp;
+ }
+ if(date!==String(before.date||"") || !log[i].date){
+   next.date=date;
+   if(next.season) next.season=entrySeason(next);
+ }
+ if(notes!==String(before.notes||"").trim()) next.notes=notes;
+ log[i]=next;
+ if(!save(LOG_KEY,log)){fail("Could not save on this device. Your changes are still here; try again.");return;}
+ active.mode="view"; delete active.base;
+ refreshAll(); render(); page().scrollTop=0;
+ toast(cap(C.noun)+" updated.");
+}
+function remove(id, confirmed){
+ const e=find(id); if(!e) return false;
+ if(!confirmed && !window.confirm("Delete this "+C.noun+(e.thumb?" and its photo":"")+" ("+nameOf(e)+(e.date?", "+dateText(e.date):"")+ ")? This cannot be undone.")) return false;
+ const ok=save(LOG_KEY,getLog().filter(x=>x && String(x.id)!==String(id)));
+ if(!ok) return false;
+ if(MAP){try{MAP.closePopup();}catch(err){}}
+ refreshAll();
+ toast(cap(C.noun)+" removed.");
+ if(active && String(active.id)===String(id)) finish();
+ return true;
+}
+function entryLine(e){
+ const parts=[dateText(e.date),e.place];
+ if(e.amount) parts.push(e.amount);
+ if(e.count!=null && e.count!=="") parts.push(e.count+" seen");
+ return parts.filter(Boolean).join(" · ");
+}
+function speciesList(logs){
+ return logs.map(e=>'<button type="button" class="fv-species-entry" data-fv-entry="'+esc(e.id)+'">'+esc(entryLine(e))+'</button>').join("");
+}
+function refreshSpeciesList(){
+ if(ovl.hidden) return;
+ const box=ovl.querySelector("[data-fv-species]"); if(!box) return;
+ const logs=getLog().filter(e=>e[C.field]===box.dataset.fvSpecies);
+ const hold=box.querySelector(".fv-species-items");
+ if(hold) hold.innerHTML=logs.length?speciesList(logs):'<p>No '+C.plural.toLowerCase()+' saved for this species.</p>';
+}
+function openSpecies(){
+ const e=find(active.id), p=e&&speciesOf(e); if(!p) return;
+ active.scroll=page().scrollTop;
+ active.species=true;
+ root.hidden=true;
+ if(!plant) stopCall();
+ C.species(p.id);
+ const sh=ovl.querySelector(".sheet");
+ if(!sh){backFromSpecies();return;}
+ const b=document.createElement("button");
+ b.type="button"; b.className="fv-b fv-species-back";
+ b.textContent="← Back to "+C.noun;
+ b.onclick=backFromSpecies;
+ sh.insertBefore(b,sh.firstChild);
+ const log=sh.querySelector("#logThis");
+ if(log){
+   const fn=log.onclick;
+   log.onclick=function(ev){
+     // Leave the find view and use the existing logging form.
+     active.leaveToLog=true;
+     const savedY=window.scrollY;
+     const top=parents.length?parents[0]:active;
+     destroyMap(); closeZoom();
+     parents.length=0; active=null;
+     root.hidden=true; page().innerHTML="";
+     updateLock();
+     if(fn) fn.call(this,ev);
+   };
+ }
+ b.focus({preventScroll:true});
+}
+function backFromSpecies(){
+ if(!active) return;
+ if(!plant) stopCall();
+ active.species=false;
+ ovl.hidden=true; ovl.innerHTML="";
+ root.hidden=false;
+ render(); updateLock();
+ if(active){page().scrollTop=active.scroll||0;requestAnimationFrame(()=>{if(active&&mini){mini.invalidateSize();page().scrollTop=active.scroll||0;}});page().focus({preventScroll:true});}
+}
+async function showOnMap(){
+ const e=find(active.id); if(!e) return;
+ const ll=entryLL(e); if(!ll) return;
+ const id=e.id;
+ finish({leaveAll:true,noScroll:true,noFocus:true});
+ // Clear filters only if they would hide this entry.
+ if(!filteredLog().some(x=>String(x.id)===String(id))){
+   Object.keys(mapFilter).forEach(k=>{
+     const def=k==="q"?"":"all";
+     if(typeof mapFilter[k]==="string") mapFilter[k]=def;
+   });
+   ["#"+(plant?"mapPlant":"mapBird"),"#mapTier","#mapSeason"].forEach(s=>{const x=document.querySelector(s);if(x)x.value="all";});
+   const q=document.getElementById("mapQ"); if(q)q.value="";
+   toast("Filters cleared to show this "+C.noun+".");
+ }
+ showView("map");
+ await initMap();
+ const cur=find(id); if(!cur) return;
+ C.render();
+ if(MAP){
+   const target=document.querySelector(C.map);
+   if(target) target.scrollIntoView({block:"center",behavior:"auto"});
+   MAP.invalidateSize();
+   MAP.setView(ll,Math.max(MAP.getZoom(),15),{animate:false});
+   renderMarkers(false);
+   L.popup().setLatLng(ll).setContent(popupHTML(cur)).openOn(MAP);
+ }else toast("The map is unavailable offline.");
+}
+function onClick(ev){
+ const b=ev.target.closest("[data-fv]"); if(!b||!active)return;
+ const action=b.dataset.fv, e=find(active.id);
+ if(action==="close"){finish();return;}
+ if(action==="back"){
+   if(active.mode!=="view"){const top=active.scroll||0;active.mode="view";render();page().scrollTop=top;return;}
+   finish();return;
+ }
+ if(action==="cancel"){const top=active.mode==="delete"?(active.scroll||0):0;active.mode="view";render();page().scrollTop=top;return;}
+ if(!e){finish();return;}
+ if(action==="zoom") zoom(e);
+ else if(action==="species") openSpecies();
+ else if(action==="map") showOnMap();
+ else if(action==="edit"){active.scroll=page().scrollTop;active.base=Object.assign({},e);active.mode="edit";render();page().scrollTop=0;page().querySelector("#fv-species").focus({preventScroll:true});}
+ else if(action==="delete"){active.scroll=page().scrollTop;active.mode="delete";render();}
+ else if(action==="delete-yes") remove(e.id,true);
+}
+function changed(){
+ if(!active)return;
+ if(!find(active.id)){
+   if(active.species){ if(!plant)stopCall(); ovl.hidden=true;ovl.innerHTML="";active.species=false; }
+   const id=active.id;
+   finish();
+   toast("This "+C.noun+" was removed on another device.");
+   return;
+ }
+ if(active.mode==="view"){
+   const sig=JSON.stringify(find(active.id));
+   if(sig!==active.sig){const top=page().scrollTop;active.sig=sig;render();page().scrollTop=top;closeZoom();}
+ }
+ if(active && active.species) refreshSpeciesList();
+}
+const baseRender=render;
+render=function(){baseRender();if(active)active.sig=JSON.stringify(find(active.id));};
+
+function decorate(){
+ document.querySelectorAll("#entries .entry[data-id]").forEach(el=>{
+   if(el.querySelector(".fv-open"))return;
+   const e=find(el.dataset.id); if(!e)return;
+   const b=document.createElement("button");
+   b.type="button";b.className="fv-open";b.textContent="View "+C.noun;
+   b.setAttribute("aria-label","View "+C.noun+": "+nameOf(e)+(e.date?", "+dateText(e.date):""));
+   (el.querySelector(".t")||el).appendChild(b);
+ });
+}
+document.addEventListener("click",ev=>{
+ const se=ev.target.closest("[data-fv-entry]");
+ if(se){open(se.dataset.fvEntry,"species");return;}
+ const pv=ev.target.closest(".popView");
+ if(pv){ev.preventDefault();if(MAP)MAP.closePopup();open(pv.dataset.id,"map");return;}
+ const row=ev.target.closest("#entries .entry[data-id]");
+ if(row && !ev.target.closest(".showpin,.del")){
+   const sel=window.getSelection && window.getSelection();
+   if(sel && String(sel).length && !ev.target.closest("button"))return;
+   open(row.dataset.id,"list");
+ }
+});
+document.addEventListener("keydown",ev=>{
+ if(!active)return;
+ const z=document.getElementById("findZoom");
+ if(ev.key==="Escape"){
+   ev.preventDefault();ev.stopImmediatePropagation();
+   if(z){closeZoom();return;}
+   if(active.species){
+     // Existing zoom overlay on a species page.
+     const old=document.getElementById("zoomOv");
+     if(old){old.remove();return;}
+     backFromSpecies();return;
+   }
+   finish();return;
+ }
+ if(ev.key==="Tab"){
+   const scope=z||(active.species?ovl:root);
+   const f=Array.from(scope.querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),a[href],summary,[tabindex="0"]')).filter(x=>x.getClientRects().length);
+   if(!f.length)return;
+   const first=f[0],last=f[f.length-1];
+   if(ev.shiftKey && (document.activeElement===first || !scope.contains(document.activeElement))){ev.preventDefault();last.focus();}
+   else if(!ev.shiftKey && (document.activeElement===last || !scope.contains(document.activeElement))){ev.preventDefault();first.focus();}
+ }
+},true);
+
+window.FindView={
+ open,remove,changed,speciesList,decorate,
+ interceptClose(){
+   if(active && active.species){backFromSpecies();return true;}
+   return false;
+ }
+};
+function init(){
+ const entries=document.getElementById("entries");
+ if(entries){new MutationObserver(decorate).observe(entries,{childList:true});decorate();}
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+window.addEventListener("storage",ev=>{if(ev.key===LOG_KEY)changed();});
+})();
+</script>
+
+<script src="field-sync.js?v=0.12"></script>
+<script src="field-sync-app.js?v=0.12"></script>
 </body>
 </html>

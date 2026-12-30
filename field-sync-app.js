@@ -41,7 +41,7 @@
       // Used only when switching this device to a different account; a backup copy is saved first by the sync engine.
       save(LOG_KEY, []);
     },
-    afterApply(){ try{ renderLog(); }catch(e){} try{ renderJournal(); }catch(e){} try{ renderGuide(); }catch(e){} try{ renderPrep(); }catch(e){} try{ renderMarkers(false); }catch(e){} }
+    afterApply(){ try{ if(window.FindView) window.FindView.changed(); }catch(e){} try{ renderLog(); }catch(e){} try{ renderJournal(); }catch(e){} try{ renderGuide(); }catch(e){} try{ renderPrep(); }catch(e){} try{ renderMarkers(false); }catch(e){} }
   };
   const css = document.createElement("style");
   css.textContent = ".fgs{margin-top:14px}.fgs-h{font-family:var(--fhead,inherit);color:var(--red,#9e2b3a);margin:0 0 6px;font-size:1.05em}.fgs-note{font-size:.92em;margin:6px 0}.fgs-small{font-size:.82em;opacity:.85}.fgs-notice{font-weight:bold}.fgs-l{display:block;margin:8px 0 2px;font-size:.92em}.fgs-i{display:block;width:100%;box-sizing:border-box;margin-top:3px;padding:8px;border:1px solid var(--line,#8f9c72);border-radius:8px;background:var(--panel,#fffdf6);color:inherit;font:inherit}.fgs-brow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.fgs-btn{font:inherit;font-size:.92em;padding:7px 14px;border-radius:999px;border:1.5px solid var(--red,#9e2b3a);background:var(--red,#9e2b3a);color:#fff8ee;cursor:pointer}.fgs-btn.alt{background:transparent;color:var(--red,#9e2b3a)}.fgs-link{font:italic inherit;font-size:.88em;background:none;border:0;text-decoration:underline;color:inherit;cursor:pointer;padding:6px}.fgs-choice{margin-top:10px;padding:8px 10px;border:1px dashed var(--line,#8f9c72);border-radius:10px}";
