@@ -379,6 +379,11 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
 .featrow .btn{flex:0 0 auto}
 .tile .qmhit{font:700 11px var(--fbody);color:var(--pine);margin-top:2px}
 .tile .qmwarn{font-size:12px;color:var(--berry);margin-top:2px;line-height:1.25}
+.backupopt{text-align:center;margin:10px 0 0;font:italic 13px var(--fbody);color:var(--ink2)}
+.backupopt .backuprow{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 2px}
+.backupopt button{display:inline-flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;padding:10px 12px;background:none;border:0;box-shadow:none;color:var(--ink2);text-decoration:underline;cursor:pointer;font:inherit}
+.backupopt button:focus-visible,#keyOpt>summary:focus-visible{outline:3px solid var(--ink);outline-offset:-3px;border-radius:3px}
+.backupopt + .keyopt{margin-top:0}
 </style>
 </head>
 <body>
@@ -533,7 +538,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
   <div class="jpage">
     <h3 style="margin-top:0">Finds</h3>
     <div id="entries"></div>
-    <p class="note" style="text-align:center">Backups (export / import) are in Settings.</p>
+    <p class="note" style="text-align:center">Backups (export / import) are at the bottom of Settings, just above “Auto-identify key”.</p>
     <p class="note" style="text-align:center">Saved only on this device (offline). Export a backup before clearing browser data.</p>
   </div>
 </section>
@@ -551,12 +556,6 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
       <div class="brow"><button class="btn sm" id="sbMagic">Email me a sign-in link</button><button class="btn alt sm" id="sbPassword">Sign in with password</button><button class="btn alt sm" id="sbSync">Sync now</button><button class="btn alt sm" id="sbSignOut">Sign out</button></div>
       <p class="note">Sync merges cloud finds with this device. It never erases finds already saved here. API keys are not uploaded.</p>
     </div>
-    <div class="sec"><h4><svg><use href="#i-journal"/></svg>Backup · export / import</h4>
-      <p class="note">Finds, map pins, photos, foraging-log entries and prep checklists are saved on this device. Export a backup to keep them safe or move them to another device.</p>
-      <div class="brow"><button class="btn alt sm" id="backupExport">Export backup (JSON)</button><button class="btn alt sm" id="backupImport">Import backup</button><button class="btn alt sm" id="exportBtn">Export finds log only</button></div>
-      <input type="file" id="backupFile" accept="application/json,.json" hidden>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-    </div>
     <div class="sec"><h4><svg><use href="#i-moon"/></svg>Appearance</h4><div class="brow"><button class="btn alt sm" id="themeSet">Switch light / dark journal</button></div></div>
   </div>
 <div id="aboutBlock" aria-label="About">
@@ -570,6 +569,7 @@ svg.sbadge,svg.logo,header svg,.tab svg,.seg button svg,.slot svg{overflow:visib
     <details class="cr"><summary>Photo credits</summary><ul id="credits"></ul><li>Spruce tips, banner &amp; logo: original Strawberry Hills artwork.</li></details>
   </div>
 </div>
+<div class="backupopt" id="backupOpt" role="group" aria-label="Backup"><div class="backuprow"><button type="button" id="backupExport">Export backup</button><span aria-hidden="true">·</span><button type="button" id="backupImport">Import backup</button></div><div class="backuprow"><button type="button" id="exportBtn">Export finds log only</button></div><input type="file" id="backupFile" accept="application/json,.json" hidden><input type="file" id="importFile" accept="application/json,.json" hidden></div>
 <details class="keyopt" id="keyOpt"><summary>Auto-identify key</summary>
   <div class="jpage">
     <div class="sec" id="aiProviderCard">
