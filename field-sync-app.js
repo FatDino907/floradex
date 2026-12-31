@@ -8,6 +8,7 @@
   const lsJSON = (k, d)=>{ try{ const v = JSON.parse(localStorage.getItem(k)); return v==null ? d : v; }catch(e){ return d; } };
   const adapter = {
     app: APP,
+    sharedOddities: true,
     async readLocal(){
       const out = [];
       getLog().forEach(e=>{ if(!e || !e.id) return; const s = splitEntry(e); out.push({ kind:"find", record_id:String(e.id), data:s.data, photos:s.photos, born: bornOf(e.id) }); });
