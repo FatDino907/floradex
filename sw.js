@@ -1,6 +1,6 @@
-/* floradex v0.18: offline app files and self-hosted fonts. */
-const PREFIX="floradex-offline-", CACHE=PREFIX+'v0.18-text-fonts';
-const FILES=["./", "./index.html", "./field-sync.js?v=0.18", "./field-oddities.js?v=0.18", "./field-sync-app.js?v=0.18", "./fonts/fell.woff2", "./fonts/fell-italic.woff2", "./fonts/atkinson-hyperlegible-latin-400-italic.woff2", "./fonts/atkinson-hyperlegible-latin-400-normal.woff2", "./fonts/atkinson-hyperlegible-latin-700-normal.woff2", "./fonts/caveat-latin-600-normal.woff2", "./fonts/source-sans-3-latin-400-italic.woff2", "./fonts/source-sans-3-latin-400-normal.woff2", "./fonts/source-sans-3-latin-700-normal.woff2"];
+/* floradex v0.19: offline app files and self-hosted fonts. */
+const PREFIX="floradex-offline-", CACHE=PREFIX+'v0.19-holly';
+const FILES=["./", "./index.html", "./field-sync.js?v=0.19", "./field-oddities.js?v=0.19", "./field-sync-app.js?v=0.19", "./fonts/fell.woff2", "./fonts/fell-italic.woff2", "./fonts/atkinson-hyperlegible-latin-400-italic.woff2", "./fonts/atkinson-hyperlegible-latin-400-normal.woff2", "./fonts/atkinson-hyperlegible-latin-700-normal.woff2", "./fonts/caveat-latin-600-normal.woff2", "./fonts/source-sans-3-latin-400-italic.woff2", "./fonts/source-sans-3-latin-400-normal.woff2", "./fonts/source-sans-3-latin-700-normal.woff2"];
 self.addEventListener('install',e=>e.waitUntil(
  caches.open(CACHE).then(c=>c.addAll(FILES.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())
 ));
